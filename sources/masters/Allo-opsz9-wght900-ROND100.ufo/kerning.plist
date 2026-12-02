@@ -4281,7 +4281,7 @@
       <key>iocyrillic.ss05</key>
       <integer>-76</integer>
       <key>ljecyrillic</key>
-      <integer>6</integer>
+      <integer>7</integer>
       <key>quotedblbase</key>
       <integer>0</integer>
       <key>quotedblbase.ss05</key>
@@ -4374,7 +4374,7 @@
       <key>iocyrillic.ss05</key>
       <integer>-76</integer>
       <key>ljecyrillic</key>
-      <integer>6</integer>
+      <integer>7</integer>
       <key>quotedblbase</key>
       <integer>0</integer>
       <key>quotedblbase.ss05</key>

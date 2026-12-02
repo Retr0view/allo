@@ -32,6 +32,8 @@
     <string>a.sups.glif</string>
     <key>ae</key>
     <string>ae.glif</string>
+    <key>afii10029</key>
+    <string>afii10029.glif</string>
     <key>afii10047</key>
     <string>afii10047.glif</string>
     <key>afii10051</key>
@@ -96,6 +98,8 @@
     <string>e.glif</string>
     <key>ecyrillic</key>
     <string>ecyrillic.glif</string>
+    <key>elcyrillic</key>
+    <string>elcyrillic.glif</string>
     <key>eng</key>
     <string>eng.glif</string>
     <key>eogonek</key>

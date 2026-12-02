@@ -4302,7 +4302,7 @@
       <key>iocyrillic.ss05</key>
       <integer>-70</integer>
       <key>ljecyrillic</key>
-      <integer>19</integer>
+      <integer>20</integer>
       <key>quotedblbase</key>
       <integer>20</integer>
       <key>quotedblbase.ss05</key>
@@ -4395,7 +4395,7 @@
       <key>iocyrillic.ss05</key>
       <integer>-70</integer>
       <key>ljecyrillic</key>
-      <integer>19</integer>
+      <integer>20</integer>
       <key>quotedblbase</key>
       <integer>20</integer>
       <key>quotedblbase.ss05</key>
@@ -9436,7 +9436,7 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
-      <integer>19</integer>
+      <integer>20</integer>
       <key>quotedblbase</key>
       <integer>20</integer>
       <key>quotedblbase.ss05</key>

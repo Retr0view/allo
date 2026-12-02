@@ -8,6 +8,8 @@
     <string>E_ng.glif</string>
     <key>_part.bottom_lfthook</key>
     <string>_part.bottom_lfthook.glif</string>
+    <key>afii10029</key>
+    <string>afii10029.glif</string>
     <key>afii10058</key>
     <string>afii10058.glif</string>
     <key>caroncomb</key>
@@ -16,6 +18,8 @@
     <string>circumflexcomb.glif</string>
     <key>circumflexhookcomb.cn</key>
     <string>circumflexhookcomb.cn.glif</string>
+    <key>elcyrillic</key>
+    <string>elcyrillic.glif</string>
     <key>ljecyrillic</key>
     <string>ljecyrillic.glif</string>
     <key>ogonekcomb</key>

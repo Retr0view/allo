@@ -7,10 +7,12 @@
   <anchor x="637" y="1097" name="top"/>
   <outline>
     <contour>
-      <point x="42" y="19.81"/>
-      <point x="82.64" y="-24.51"/>
+      <point x="42" y="35.37"/>
+      <point x="61.76" y="2.97"/>
+      <point x="91.05" y="-11.43" type="curve"/>
+      <point x="103.76" y="-17.67"/>
+      <point x="120.95" y="-20.22"/>
       <point x="133.72" y="-18.79" type="curve"/>
-      <point x="133.72" y="-18.79" type="line"/>
       <point x="342.29" y="4.55"/>
       <point x="413.11" y="255.97"/>
       <point x="435" y="631" type="curve"/>
@@ -38,9 +40,11 @@
       <point x="250.79" y="368.06"/>
       <point x="220.02" y="211.75"/>
       <point x="132.44" y="172.89" type="curve"/>
-      <point x="132.44" y="172.89" type="line"/>
-      <point x="87.34" y="152.88"/>
-      <point x="42" y="120.56"/>
+      <point x="123.37" y="168.86"/>
+      <point x="109.88" y="162.12"/>
+      <point x="99.28" y="155.5" type="curve"/>
+      <point x="67.5" y="135.66"/>
+      <point x="42" y="108.23"/>
       <point x="42" y="71.21" type="curve"/>
       <point x="42" y="71.21" type="line"/>
     </contour>

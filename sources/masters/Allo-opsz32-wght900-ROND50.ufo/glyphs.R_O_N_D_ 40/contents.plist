@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>afii10029</key>
+    <string>afii10029.glif</string>
+    <key>afii10058</key>
+    <string>afii10058.glif</string>
+    <key>elcyrillic</key>
+    <string>elcyrillic.glif</string>
+    <key>ljecyrillic</key>
+    <string>ljecyrillic.glif</string>
+  </dict>
+</plist>

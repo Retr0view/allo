@@ -10,7 +10,9 @@
       <point x="64" y="0"/>
       <point x="64" y="0"/>
       <point x="64.00999999999999" y="0" type="curve"/>
-      <point x="104" y="0" type="line"/>
+      <point x="64.02000000000001" y="0"/>
+      <point x="86.01" y="0"/>
+      <point x="104" y="0" type="curve"/>
       <point x="440" y="0"/>
       <point x="618" y="229"/>
       <point x="685" y="801" type="curve"/>
@@ -38,7 +40,9 @@
       <point x="272" y="543"/>
       <point x="248" y="326"/>
       <point x="104" y="326" type="curve"/>
-      <point x="64.00999999999999" y="326" type="line"/>
+      <point x="86.01" y="326"/>
+      <point x="64.02000000000001" y="326"/>
+      <point x="64.00999999999999" y="326" type="curve"/>
       <point x="64" y="326"/>
       <point x="64" y="326"/>
       <point x="64" y="325.99" type="curve"/>
