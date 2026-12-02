@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tsecyrillic" format="2">
-  <advance width="1012"/>
+  <advance width="1009"/>
   <unicode hex="0446"/>
   <anchor x="884" y="0" name="cyrtic"/>
   <anchor x="498" y="0" name="cyrtic_center"/>
@@ -10,21 +10,19 @@
       <point x="112" y="0"/>
       <point x="112" y="0"/>
       <point x="112.01" y="0" type="curve"/>
-      <point x="978" y="0" type="line"/>
-      <point x="978" y="-320" type="line"/>
-      <point x="978" y="-320"/>
-      <point x="978" y="-320"/>
-      <point x="978" y="-320" type="curve"/>
-      <point x="978" y="-320"/>
-      <point x="1023" y="-320"/>
-      <point x="1023" y="-320" type="curve"/>
-      <point x="1023" y="-320"/>
-      <point x="1023" y="-320"/>
-      <point x="1023" y="-320" type="curve"/>
-      <point x="1023" y="45.99" type="line"/>
-      <point x="1023" y="46"/>
-      <point x="1023" y="46"/>
-      <point x="1022.99" y="46" type="curve"/>
+      <point x="975" y="0" type="line"/>
+      <point x="975" y="-319.99" type="line"/>
+      <point x="975" y="-320"/>
+      <point x="975" y="-320"/>
+      <point x="975.01" y="-320" type="curve"/>
+      <point x="1019.99" y="-320" type="line"/>
+      <point x="1020" y="-320"/>
+      <point x="1020" y="-320"/>
+      <point x="1020" y="-319.99" type="curve"/>
+      <point x="1020" y="45.99" type="line"/>
+      <point x="1020" y="46"/>
+      <point x="1020" y="46"/>
+      <point x="1019.99" y="46" type="curve"/>
       <point x="884" y="46" type="line"/>
       <point x="884" y="1035" type="line"/>
       <point x="884" y="1035"/>

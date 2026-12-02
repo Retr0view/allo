@@ -441,10 +441,6 @@
       <integer>0</integer>
       <key>Softsign-cy</key>
       <integer>0</integer>
-      <key>Te-cy</key>
-      <integer>-69</integer>
-      <key>Tshe-cy</key>
-      <integer>-69</integer>
       <key>Yi-cy</key>
       <integer>0</integer>
       <key>Yi-cy.ss05</key>
@@ -491,16 +487,12 @@
       <integer>0</integer>
       <key>afii10040</key>
       <integer>0</integer>
-      <key>afii10044</key>
-      <integer>-69</integer>
       <key>afii10045</key>
       <integer>0</integer>
       <key>afii10048</key>
       <integer>0</integer>
       <key>afii10049</key>
       <integer>0</integer>
-      <key>afii10051</key>
-      <integer>-69</integer>
       <key>afii10052</key>
       <integer>0</integer>
       <key>afii10054</key>
@@ -608,9 +600,9 @@
       <key>iucyrillic.BGR</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>65</integer>
+      <integer>64</integer>
       <key>jecyrillic.ss05</key>
-      <integer>65</integer>
+      <integer>64</integer>
       <key>kacyrillic</key>
       <integer>0</integer>
       <key>kacyrillic.BGR</key>
@@ -638,9 +630,9 @@
       <key>period.ss05</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>8</integer>
+      <integer>11</integer>
       <key>quotedblbase.ss05</key>
-      <integer>8</integer>
+      <integer>11</integer>
       <key>semicolon</key>
       <integer>0</integer>
       <key>semicolon.ss05</key>
@@ -1246,9 +1238,9 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>48</integer>
+      <integer>47</integer>
       <key>jecyrillic.ss05</key>
-      <integer>48</integer>
+      <integer>47</integer>
       <key>ljecyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
@@ -1256,10 +1248,6 @@
       <key>quotedblbase.ss05</key>
       <integer>0</integer>
       <key>slash</key>
-      <integer>0</integer>
-      <key>yi-cy</key>
-      <integer>0</integer>
-      <key>yi-cy.ss05</key>
       <integer>0</integer>
     </dict>
     <key>afii10021.BGR</key>
@@ -1847,34 +1835,22 @@
     </dict>
     <key>afii10040</key>
     <dict>
-      <key>Zhe-cy</key>
-      <integer>0</integer>
-      <key>Zhe-cy.BGR</key>
-      <integer>0</integer>
-      <key>afii10017</key>
-      <integer>0</integer>
-      <key>afii10029.BGR</key>
-      <integer>0</integer>
-      <key>afii10039</key>
-      <integer>0</integer>
       <key>decyrillic</key>
       <integer>15</integer>
-      <key>elcyrillic.BGR</key>
-      <integer>0</integer>
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>78</integer>
+      <integer>77</integer>
       <key>jecyrillic.ss05</key>
-      <integer>78</integer>
+      <integer>77</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
       <integer>23</integer>
       <key>quotedblbase</key>
-      <integer>21</integer>
+      <integer>24</integer>
       <key>quotedblbase.ss05</key>
-      <integer>21</integer>
+      <integer>24</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>
@@ -2837,9 +2813,9 @@
       <key>iocyrillic.ss05</key>
       <integer>-20</integer>
       <key>jecyrillic</key>
-      <integer>75</integer>
+      <integer>76</integer>
       <key>jecyrillic.ss05</key>
-      <integer>75</integer>
+      <integer>76</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ocyrillic</key>
@@ -2847,9 +2823,9 @@
       <key>parenright</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>18</integer>
+      <integer>21</integer>
       <key>quotedblbase.ss05</key>
-      <integer>18</integer>
+      <integer>21</integer>
       <key>semicolon</key>
       <integer>0</integer>
       <key>semicolon.ss05</key>
@@ -8170,15 +8146,15 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>87</integer>
+      <integer>88</integer>
       <key>jecyrillic.ss05</key>
-      <integer>87</integer>
+      <integer>88</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>30</integer>
+      <integer>33</integer>
       <key>quotedblbase.ss05</key>
-      <integer>30</integer>
+      <integer>33</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>
@@ -8654,15 +8630,15 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>79</integer>
+      <integer>80</integer>
       <key>jecyrillic.ss05</key>
-      <integer>79</integer>
+      <integer>80</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>22</integer>
+      <integer>25</integer>
       <key>quotedblbase.ss05</key>
-      <integer>22</integer>
+      <integer>25</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>

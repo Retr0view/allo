@@ -36,18 +36,18 @@
       <point x="170" y="0"/>
       <point x="170" y="0"/>
       <point x="170.01" y="0" type="curve"/>
-      <point x="635" y="0" type="line"/>
-      <point x="635" y="-320" type="line"/>
-      <point x="635" y="-320"/>
-      <point x="635" y="-320"/>
-      <point x="635" y="-320" type="curve"/>
-      <point x="635" y="-320"/>
-      <point x="813" y="-320"/>
-      <point x="813" y="-320" type="curve"/>
-      <point x="813" y="-320"/>
-      <point x="813" y="-320"/>
-      <point x="813" y="-320" type="curve"/>
-      <point x="813.83" y="0" type="line"/>
+      <point x="630" y="0" type="line"/>
+      <point x="630" y="-320" type="line"/>
+      <point x="630" y="-320"/>
+      <point x="630" y="-320"/>
+      <point x="630" y="-320" type="curve"/>
+      <point x="630" y="-320"/>
+      <point x="818" y="-320"/>
+      <point x="818" y="-320" type="curve"/>
+      <point x="818" y="-320"/>
+      <point x="818" y="-320"/>
+      <point x="818" y="-320" type="curve"/>
+      <point x="818" y="0" type="line"/>
       <point x="1277.99" y="0" type="line"/>
     </contour>
   </outline>

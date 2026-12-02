@@ -10,18 +10,18 @@
       <point x="165" y="0"/>
       <point x="165" y="0"/>
       <point x="165.01" y="0" type="curve"/>
-      <point x="516" y="0" type="line"/>
-      <point x="516" y="-320" type="line"/>
-      <point x="516" y="-320"/>
-      <point x="516" y="-320"/>
-      <point x="516" y="-320" type="curve"/>
-      <point x="516" y="-320"/>
-      <point x="694" y="-320"/>
-      <point x="694" y="-320" type="curve"/>
-      <point x="694" y="-320"/>
-      <point x="694" y="-320"/>
-      <point x="694" y="-320" type="curve"/>
-      <point x="694.83" y="0" type="line"/>
+      <point x="517" y="0" type="line"/>
+      <point x="517" y="-320" type="line"/>
+      <point x="517" y="-320"/>
+      <point x="517" y="-320"/>
+      <point x="517" y="-320" type="curve"/>
+      <point x="517" y="-320"/>
+      <point x="695" y="-320"/>
+      <point x="695" y="-320" type="curve"/>
+      <point x="695" y="-320"/>
+      <point x="695" y="-320"/>
+      <point x="695" y="-320" type="curve"/>
+      <point x="695" y="0" type="line"/>
       <point x="1043.99" y="0" type="line"/>
       <point x="1044" y="0"/>
       <point x="1044" y="0"/>

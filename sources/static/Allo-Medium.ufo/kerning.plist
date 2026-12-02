@@ -447,10 +447,6 @@
       <integer>0</integer>
       <key>Softsign-cy</key>
       <integer>0</integer>
-      <key>Te-cy</key>
-      <integer>-87</integer>
-      <key>Tshe-cy</key>
-      <integer>-87</integer>
       <key>Yi-cy</key>
       <integer>0</integer>
       <key>Yi-cy.ss05</key>
@@ -497,16 +493,12 @@
       <integer>0</integer>
       <key>afii10040</key>
       <integer>0</integer>
-      <key>afii10044</key>
-      <integer>-87</integer>
       <key>afii10045</key>
       <integer>0</integer>
       <key>afii10048</key>
       <integer>0</integer>
       <key>afii10049</key>
       <integer>0</integer>
-      <key>afii10051</key>
-      <integer>-87</integer>
       <key>afii10052</key>
       <integer>0</integer>
       <key>afii10054</key>
@@ -614,9 +606,9 @@
       <key>iucyrillic.BGR</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>27</integer>
+      <real>31.5</real>
       <key>jecyrillic.ss05</key>
-      <integer>27</integer>
+      <real>31.5</real>
       <key>kacyrillic</key>
       <integer>0</integer>
       <key>kacyrillic.BGR</key>
@@ -1285,10 +1277,6 @@
       <integer>0</integer>
       <key>slash</key>
       <integer>0</integer>
-      <key>yi-cy</key>
-      <integer>0</integer>
-      <key>yi-cy.ss05</key>
-      <integer>0</integer>
     </dict>
     <key>afii10021.BGR</key>
     <dict>
@@ -1875,26 +1863,14 @@
     </dict>
     <key>afii10040</key>
     <dict>
-      <key>Zhe-cy</key>
-      <integer>0</integer>
-      <key>Zhe-cy.BGR</key>
-      <integer>0</integer>
-      <key>afii10017</key>
-      <integer>0</integer>
-      <key>afii10029.BGR</key>
-      <integer>0</integer>
-      <key>afii10039</key>
-      <integer>0</integer>
       <key>decyrillic</key>
-      <integer>0</integer>
-      <key>elcyrillic.BGR</key>
       <integer>0</integer>
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>41</integer>
+      <integer>45</integer>
       <key>jecyrillic.ss05</key>
-      <integer>41</integer>
+      <integer>45</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
@@ -2860,9 +2836,9 @@
       <key>iocyrillic.ss05</key>
       <real>-33.5</real>
       <key>jecyrillic</key>
-      <real>44.5</real>
+      <integer>44</integer>
       <key>jecyrillic.ss05</key>
-      <real>44.5</real>
+      <integer>44</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ocyrillic</key>
@@ -8318,9 +8294,9 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>32</integer>
+      <integer>36</integer>
       <key>jecyrillic.ss05</key>
-      <integer>32</integer>
+      <integer>36</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
@@ -8802,9 +8778,9 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>41</integer>
+      <integer>45</integer>
       <key>jecyrillic.ss05</key>
-      <integer>41</integer>
+      <integer>45</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>

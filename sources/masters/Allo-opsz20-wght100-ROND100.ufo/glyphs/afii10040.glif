@@ -1,25 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="afii10040" format="2">
-  <advance width="1321"/>
+  <advance width="1380"/>
   <unicode hex="0426"/>
   <anchor x="1184" y="0" name="cyrtic"/>
   <anchor x="692" y="0" name="cyrtic_center"/>
   <anchor x="690" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="1277.0225010782472" y="-310.22682249664507"/>
-      <point x="1287.9814570386916" y="-320.15203329247277"/>
-      <point x="1299.999998839019" y="-320.0000000053551" type="curve"/>
-      <point x="1299.999998839019" y="-320.0000000053551"/>
-      <point x="1299.999998839019" y="-320.0000000053551"/>
-      <point x="1299.999998839019" y="-320.0000000053551" type="curve"/>
-      <point x="1311.7243165408488" y="-319.8516886220746"/>
-      <point x="1322.9929720138048" y="-310.44542752681065"/>
-      <point x="1323" y="-295.62000000567184" type="curve"/>
-      <point x="1323" y="13.38" type="line"/>
-      <point x="1323" y="37.47"/>
-      <point x="1314.47" y="46"/>
-      <point x="1290.38" y="46" type="curve"/>
+      <point x="1280" y="-309.93"/>
+      <point x="1290.07" y="-320"/>
+      <point x="1302.5" y="-320" type="curve"/>
+      <point x="1302.5" y="-320" type="line"/>
+      <point x="1314.93" y="-320"/>
+      <point x="1325" y="-309.93"/>
+      <point x="1325" y="-297.5" type="curve"/>
+      <point x="1325" y="23.5" type="line"/>
+      <point x="1325" y="35.93"/>
+      <point x="1314.93" y="46"/>
+      <point x="1302.5" y="46" type="curve"/>
       <point x="1184" y="46" type="line"/>
       <point x="1184" y="1481.090000005553" type="line"/>
       <point x="1183.9947207984656" y="1495.437947628703"/>
@@ -47,8 +45,8 @@
       <point x="196" y="8.53"/>
       <point x="204.53" y="0"/>
       <point x="228.62" y="0" type="curve"/>
-      <point x="1277" y="0" type="line"/>
-      <point x="1277" y="-295.6200000056764" type="line"/>
+      <point x="1280" y="0" type="line"/>
+      <point x="1280" y="-297.5" type="line"/>
     </contour>
   </outline>
 </glyph>

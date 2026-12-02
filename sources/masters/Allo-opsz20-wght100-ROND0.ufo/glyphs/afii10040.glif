@@ -1,25 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="afii10040" format="2">
-  <advance width="1321"/>
+  <advance width="1380"/>
   <unicode hex="0426"/>
   <anchor x="1184" y="0" name="cyrtic"/>
   <anchor x="692" y="0" name="cyrtic_center"/>
   <anchor x="690" y="1490" name="top"/>
   <outline>
     <contour>
-      <point x="1277" y="-320"/>
-      <point x="1277" y="-320"/>
-      <point x="1277" y="-320" type="curve"/>
-      <point x="1277" y="-320"/>
-      <point x="1323" y="-320"/>
-      <point x="1323" y="-320" type="curve"/>
-      <point x="1323" y="-320"/>
-      <point x="1323" y="-320"/>
-      <point x="1323" y="-320" type="curve"/>
-      <point x="1323" y="45.99" type="line"/>
-      <point x="1323" y="46"/>
-      <point x="1323" y="46"/>
-      <point x="1322.99" y="46" type="curve"/>
+      <point x="1280" y="-320"/>
+      <point x="1280" y="-320"/>
+      <point x="1280.01" y="-320" type="curve"/>
+      <point x="1324.99" y="-320" type="line"/>
+      <point x="1325" y="-320"/>
+      <point x="1325" y="-320"/>
+      <point x="1325" y="-319.99" type="curve"/>
+      <point x="1325" y="45.99" type="line"/>
+      <point x="1325" y="46"/>
+      <point x="1325" y="46"/>
+      <point x="1324.99" y="46" type="curve"/>
       <point x="1184" y="46" type="line"/>
       <point x="1184" y="1490" type="line"/>
       <point x="1184" y="1490"/>
@@ -47,8 +45,8 @@
       <point x="196" y="0"/>
       <point x="196" y="0"/>
       <point x="196.01" y="0" type="curve"/>
-      <point x="1277" y="0" type="line"/>
-      <point x="1277" y="-320" type="line"/>
+      <point x="1280" y="0" type="line"/>
+      <point x="1280" y="-319.99" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="shchacyrillic" format="2">
-  <advance width="1644"/>
+  <advance width="1653"/>
   <unicode hex="0449"/>
   <anchor x="1484" y="0" name="cyrtic"/>
   <anchor x="809" y="1097" name="top"/>
@@ -13,21 +13,19 @@
       <point x="134" y="0"/>
       <point x="134" y="0"/>
       <point x="134.01" y="0" type="curve"/>
-      <point x="1451" y="0" type="line"/>
-      <point x="1451" y="-320" type="line"/>
-      <point x="1451" y="-320"/>
-      <point x="1451" y="-320"/>
-      <point x="1451" y="-320" type="curve"/>
-      <point x="1451" y="-320"/>
-      <point x="1625" y="-320"/>
-      <point x="1625" y="-320" type="curve"/>
-      <point x="1625" y="-320"/>
-      <point x="1625" y="-320"/>
-      <point x="1625" y="-320" type="curve"/>
-      <point x="1625" y="162.99" type="line"/>
-      <point x="1625" y="163"/>
-      <point x="1625" y="163"/>
-      <point x="1624.99" y="163" type="curve"/>
+      <point x="1460" y="0" type="line"/>
+      <point x="1460" y="-319.99" type="line"/>
+      <point x="1460" y="-320"/>
+      <point x="1460" y="-320"/>
+      <point x="1460.01" y="-320" type="curve"/>
+      <point x="1633.99" y="-320" type="line"/>
+      <point x="1634" y="-320"/>
+      <point x="1634" y="-320"/>
+      <point x="1634" y="-319.99" type="curve"/>
+      <point x="1634" y="162.99" type="line"/>
+      <point x="1634" y="163"/>
+      <point x="1634" y="163"/>
+      <point x="1633.99" y="163" type="curve"/>
       <point x="1483" y="163" type="line"/>
       <point x="1483" y="1090" type="line"/>
       <point x="1483" y="1090"/>

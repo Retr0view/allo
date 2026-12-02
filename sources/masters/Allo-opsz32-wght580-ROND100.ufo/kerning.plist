@@ -452,10 +452,6 @@
       <integer>0</integer>
       <key>Softsign-cy</key>
       <integer>0</integer>
-      <key>Te-cy</key>
-      <integer>-83</integer>
-      <key>Tshe-cy</key>
-      <integer>-83</integer>
       <key>Yi-cy</key>
       <integer>0</integer>
       <key>Yi-cy.ss05</key>
@@ -502,16 +498,12 @@
       <integer>0</integer>
       <key>afii10040</key>
       <integer>0</integer>
-      <key>afii10044</key>
-      <integer>-83</integer>
       <key>afii10045</key>
       <integer>0</integer>
       <key>afii10048</key>
       <integer>0</integer>
       <key>afii10049</key>
       <integer>0</integer>
-      <key>afii10051</key>
-      <integer>-83</integer>
       <key>afii10052</key>
       <integer>0</integer>
       <key>afii10054</key>
@@ -535,7 +527,7 @@
       <key>becyrillic.SRB</key>
       <integer>0</integer>
       <key>braceright</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>bracketright</key>
       <integer>0</integer>
       <key>colon</key>
@@ -547,7 +539,7 @@
       <key>comma.ss05</key>
       <integer>0</integer>
       <key>decyrillic</key>
-      <integer>27</integer>
+      <integer>29</integer>
       <key>decyrillic.BGR</key>
       <integer>0</integer>
       <key>djecyrillic</key>
@@ -563,7 +555,7 @@
       <key>eight</key>
       <integer>0</integer>
       <key>elcyrillic</key>
-      <integer>0</integer>
+      <integer>2</integer>
       <key>elcyrillic.BGR</key>
       <integer>0</integer>
       <key>emcyrillic</key>
@@ -619,9 +611,9 @@
       <key>iucyrillic.BGR</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>107</integer>
+      <integer>113</integer>
       <key>jecyrillic.ss05</key>
-      <integer>107</integer>
+      <integer>113</integer>
       <key>kacyrillic</key>
       <integer>0</integer>
       <key>kacyrillic.BGR</key>
@@ -631,7 +623,7 @@
       <key>kjecyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
-      <integer>32</integer>
+      <integer>34</integer>
       <key>njecyrillic</key>
       <integer>0</integer>
       <key>ocyrillic</key>
@@ -649,9 +641,9 @@
       <key>period.ss05</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>33</integer>
+      <integer>34</integer>
       <key>quotedblbase.ss05</key>
-      <integer>33</integer>
+      <integer>34</integer>
       <key>semicolon</key>
       <integer>0</integer>
       <key>semicolon.ss05</key>
@@ -693,9 +685,9 @@
       <key>vecyrillic.BGR</key>
       <integer>0</integer>
       <key>yi-cy</key>
-      <integer>6</integer>
+      <integer>0</integer>
       <key>yi-cy.ss05</key>
-      <integer>6</integer>
+      <integer>0</integer>
       <key>zhecyrillic</key>
       <integer>0</integer>
       <key>zhecyrillic.BGR</key>
@@ -1279,20 +1271,16 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>79</integer>
+      <integer>78</integer>
       <key>jecyrillic.ss05</key>
-      <integer>79</integer>
+      <integer>78</integer>
       <key>ljecyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>1</integer>
+      <integer>0</integer>
       <key>quotedblbase.ss05</key>
-      <integer>1</integer>
+      <integer>0</integer>
       <key>slash</key>
-      <integer>0</integer>
-      <key>yi-cy</key>
-      <integer>0</integer>
-      <key>yi-cy.ss05</key>
       <integer>0</integer>
     </dict>
     <key>afii10021.BGR</key>
@@ -1880,34 +1868,22 @@
     </dict>
     <key>afii10040</key>
     <dict>
-      <key>Zhe-cy</key>
-      <integer>0</integer>
-      <key>Zhe-cy.BGR</key>
-      <integer>0</integer>
-      <key>afii10017</key>
-      <integer>0</integer>
-      <key>afii10029.BGR</key>
-      <integer>0</integer>
-      <key>afii10039</key>
-      <integer>0</integer>
       <key>decyrillic</key>
-      <integer>3</integer>
-      <key>elcyrillic.BGR</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>84</integer>
+      <integer>89</integer>
       <key>jecyrillic.ss05</key>
-      <integer>84</integer>
+      <integer>89</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
-      <integer>8</integer>
+      <integer>11</integer>
       <key>quotedblbase</key>
-      <integer>9</integer>
+      <integer>11</integer>
       <key>quotedblbase.ss05</key>
-      <integer>9</integer>
+      <integer>11</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>
@@ -2896,9 +2872,9 @@
       <key>parenright</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>29</integer>
+      <integer>30</integer>
       <key>quotedblbase.ss05</key>
-      <integer>29</integer>
+      <integer>30</integer>
       <key>semicolon</key>
       <integer>0</integer>
       <key>semicolon.ss05</key>
@@ -8550,15 +8526,15 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>89</integer>
+      <integer>97</integer>
       <key>jecyrillic.ss05</key>
-      <integer>89</integer>
+      <integer>97</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>15</integer>
+      <integer>17</integer>
       <key>quotedblbase.ss05</key>
-      <integer>15</integer>
+      <integer>17</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>
@@ -9036,15 +9012,15 @@
       <key>iacyrillic</key>
       <integer>0</integer>
       <key>jecyrillic</key>
-      <integer>84</integer>
+      <integer>92</integer>
       <key>jecyrillic.ss05</key>
-      <integer>84</integer>
+      <integer>92</integer>
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>quotedblbase</key>
-      <integer>10</integer>
+      <integer>12</integer>
       <key>quotedblbase.ss05</key>
-      <integer>10</integer>
+      <integer>12</integer>
       <key>slash</key>
       <integer>0</integer>
       <key>zhecyrillic</key>

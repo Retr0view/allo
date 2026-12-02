@@ -441,10 +441,6 @@
       <integer>0</integer>
       <key>Softsign-cy</key>
       <integer>0</integer>
-      <key>Te-cy</key>
-      <integer>-59</integer>
-      <key>Tshe-cy</key>
-      <integer>-59</integer>
       <key>Yi-cy</key>
       <integer>0</integer>
       <key>Yi-cy.ss05</key>
@@ -491,16 +487,12 @@
       <integer>0</integer>
       <key>afii10040</key>
       <integer>0</integer>
-      <key>afii10044</key>
-      <integer>-59</integer>
       <key>afii10045</key>
       <integer>0</integer>
       <key>afii10048</key>
       <integer>0</integer>
       <key>afii10049</key>
       <integer>0</integer>
-      <key>afii10051</key>
-      <integer>-59</integer>
       <key>afii10052</key>
       <integer>0</integer>
       <key>afii10054</key>
@@ -1257,10 +1249,6 @@
       <integer>26</integer>
       <key>slash</key>
       <integer>0</integer>
-      <key>yi-cy</key>
-      <integer>0</integer>
-      <key>yi-cy.ss05</key>
-      <integer>0</integer>
     </dict>
     <key>afii10021.BGR</key>
     <dict>
@@ -1847,19 +1835,7 @@
     </dict>
     <key>afii10040</key>
     <dict>
-      <key>Zhe-cy</key>
-      <integer>0</integer>
-      <key>Zhe-cy.BGR</key>
-      <integer>0</integer>
-      <key>afii10017</key>
-      <integer>9</integer>
-      <key>afii10029.BGR</key>
-      <integer>9</integer>
-      <key>afii10039</key>
-      <integer>0</integer>
       <key>decyrillic</key>
-      <integer>17</integer>
-      <key>elcyrillic.BGR</key>
       <integer>0</integer>
       <key>iacyrillic</key>
       <integer>0</integer>
@@ -1870,13 +1846,13 @@
       <key>khacyrillic</key>
       <integer>0</integer>
       <key>ljecyrillic</key>
-      <integer>37</integer>
+      <integer>17</integer>
       <key>quotedblbase</key>
-      <integer>80</integer>
+      <integer>60</integer>
       <key>quotedblbase.ss05</key>
-      <integer>80</integer>
+      <integer>60</integer>
       <key>slash</key>
-      <integer>7</integer>
+      <integer>0</integer>
       <key>zhecyrillic</key>
       <integer>0</integer>
       <key>zhecyrillic.BGR</key>

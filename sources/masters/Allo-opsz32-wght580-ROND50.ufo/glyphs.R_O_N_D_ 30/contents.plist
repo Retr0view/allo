@@ -88,6 +88,8 @@
     <string>commaaccentrotate.cn.ss05.glif</string>
     <key>copyright</key>
     <string>copyright.glif</string>
+    <key>decyrillic</key>
+    <string>decyrillic.glif</string>
     <key>djecyrillic</key>
     <string>djecyrillic.glif</string>
     <key>dollar</key>
