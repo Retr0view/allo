@@ -84,6 +84,8 @@
     <string>ecyrillic.glif</string>
     <key>eng</key>
     <string>eng.glif</string>
+    <key>eogonek</key>
+    <string>eogonek.glif</string>
     <key>ereversedcyrillic</key>
     <string>ereversedcyrillic.glif</string>
     <key>esh</key>

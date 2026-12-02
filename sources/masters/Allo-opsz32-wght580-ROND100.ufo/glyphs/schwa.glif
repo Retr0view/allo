@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="schwa" format="2">
-  <advance width="1080.2"/>
+  <advance width="1080"/>
   <unicode hex="0259"/>
-  <anchor x="581.56" y="1056.0" name="top"/>
-  <anchor x="587.16" y="0.0" name="cedilla"/>
-  <anchor x="809.12" y="18.0" name="ogonek"/>
-  <anchor x="583.72" y="0.0" name="bottom"/>
+  <anchor x="582" y="1056" name="top"/>
+  <anchor x="587" y="0" name="cedilla"/>
+  <anchor x="809" y="18" name="ogonek"/>
+  <anchor x="584" y="0" name="bottom"/>
   <outline>
     <component base="eturn"/>
   </outline>

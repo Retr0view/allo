@@ -4021,8 +4021,6 @@
     </dict>
     <key>iecyrillic</key>
     <dict>
-      <key>elcyrillic.BGR</key>
-      <integer>-59</integer>
       <key>hardsigncyrillic</key>
       <integer>-20</integer>
       <key>tecyrillic</key>
@@ -4104,8 +4102,6 @@
       <integer>-108</integer>
       <key>afii10051</key>
       <integer>-111</integer>
-      <key>elcyrillic.BGR</key>
-      <integer>-59</integer>
       <key>quotedblleft</key>
       <integer>-116</integer>
       <key>quotedblleft.ss05</key>
@@ -4129,8 +4125,6 @@
       <integer>-108</integer>
       <key>afii10051</key>
       <integer>-111</integer>
-      <key>elcyrillic.BGR</key>
-      <integer>-59</integer>
       <key>quotedblleft</key>
       <integer>-116</integer>
       <key>quotedblleft.ss05</key>
@@ -8880,11 +8874,6 @@
       <integer>0</integer>
       <key>tshecyrillic</key>
       <integer>67</integer>
-    </dict>
-    <key>uni0450</key>
-    <dict>
-      <key>elcyrillic.BGR</key>
-      <integer>-59</integer>
     </dict>
     <key>uni045D</key>
     <dict>

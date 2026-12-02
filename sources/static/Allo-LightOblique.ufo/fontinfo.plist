@@ -15,7 +15,7 @@
     <key>italicAngle</key>
     <integer>-9</integer>
     <key>openTypeHeadCreated</key>
-    <string>2026/12/02 00:26:27</string>
+    <string>2026/12/02 05:51:56</string>
     <key>openTypeHeadFlags</key>
     <array>
       <integer>0</integer>
@@ -171,7 +171,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>200</integer>
+    <integer>201</integer>
     <key>xHeight</key>
     <integer>1118</integer>
   </dict>
