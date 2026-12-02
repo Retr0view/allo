@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.dieresis_yi.ss05" format="2">
+  <advance width="1245.72"/>
+  <anchor x="622.86" y="1118.0" name="_top"/>
+  <anchor x="622.86" y="1563.38" name="top"/>
+  <outline>
+    <contour>
+      <point x="513.7" y="1271.84"/>
+      <point x="579.74" y="1337.72"/>
+      <point x="579.74" y="1417.84" type="curve" smooth="yes"/>
+      <point x="579.74" y="1497.96"/>
+      <point x="513.7" y="1563.38"/>
+      <point x="431.96000000000004" y="1563.38" type="curve" smooth="yes"/>
+      <point x="350.22" y="1563.38"/>
+      <point x="283.72" y="1497.96"/>
+      <point x="283.72" y="1417.84" type="curve" smooth="yes"/>
+      <point x="283.72" y="1337.72"/>
+      <point x="350.22" y="1271.84"/>
+      <point x="431.96000000000004" y="1271.84" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="895.5" y="1271.84"/>
+      <point x="961.54" y="1337.72"/>
+      <point x="961.54" y="1417.84" type="curve" smooth="yes"/>
+      <point x="961.54" y="1497.96"/>
+      <point x="895.5" y="1563.38"/>
+      <point x="813.7600000000002" y="1563.38" type="curve" smooth="yes"/>
+      <point x="732.02" y="1563.38"/>
+      <point x="665.52" y="1497.96"/>
+      <point x="665.52" y="1417.84" type="curve" smooth="yes"/>
+      <point x="665.52" y="1337.72"/>
+      <point x="732.02" y="1271.84"/>
+      <point x="813.7600000000002" y="1271.84" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

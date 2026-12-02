@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ge-cy" format="2">
+  <advance width="1153"/>
+  <unicode hex="0413"/>
+  <anchor x="350" y="745" name="cross"/>
+  <anchor x="481" y="0" name="cyrtic"/>
+  <anchor x="614" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="1115" y="1454.9656811838981"/>
+      <point x="1079.95864585272" y="1489.9927249211776"/>
+      <point x="996.7000000275361" y="1490" type="curve"/>
+      <point x="221.91" y="1490" type="line"/>
+      <point x="115.61" y="1490"/>
+      <point x="78" y="1452.39"/>
+      <point x="78" y="1346.09" type="curve"/>
+      <point x="78" y="132.5099999669963" type="line"/>
+      <point x="78.02689362327042" y="32.74498656155186"/>
+      <point x="119.95896739371592" y="-9.24"/>
+      <point x="219.74999996681206" y="-9.24" type="curve"/>
+      <point x="274.42996671278" y="-9.24"/>
+      <point x="286.5806044543917" y="-9.24"/>
+      <point x="341.2500000331879" y="-9.24" type="curve"/>
+      <point x="441.0217402081656" y="-9.24"/>
+      <point x="482.9906185346409" y="32.74733224489561"/>
+      <point x="483" y="132.50999996699423" type="curve"/>
+      <point x="483" y="1152" type="line"/>
+      <point x="996.7000000275439" y="1152" type="line"/>
+      <point x="1079.9628371155654" y="1152.038626137366"/>
+      <point x="1115" y="1186.9997745837245"/>
+      <point x="1115" y="1270.2999999723024" type="curve"/>
+      <point x="1115" y="1315.938595537956"/>
+      <point x="1115" y="1326.0803305843115"/>
+      <point x="1115" y="1371.7000000276976" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

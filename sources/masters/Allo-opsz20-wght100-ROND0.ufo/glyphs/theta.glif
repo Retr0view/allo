@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="theta" format="2">
+  <advance width="1143"/>
+  <unicode hex="03B8"/>
+  <outline>
+    <contour>
+      <point x="848.0" y="-16.0"/>
+      <point x="1030.0" y="270.0"/>
+      <point x="1030.0" y="713.0" type="curve"/>
+      <point x="1030.0" y="777.0" type="line"/>
+      <point x="1030.0" y="1220.0"/>
+      <point x="848.0" y="1506.0"/>
+      <point x="571.0" y="1506.0" type="curve"/>
+      <point x="295.0" y="1506.0"/>
+      <point x="113.0" y="1220.0"/>
+      <point x="113.0" y="777.0" type="curve"/>
+      <point x="113.0" y="713.0" type="line"/>
+      <point x="113.0" y="270.0"/>
+      <point x="295.0" y="-16.0"/>
+      <point x="571.0" y="-16.0" type="curve"/>
+    </contour>
+    <contour>
+      <point x="159.0" y="777.0" type="line"/>
+      <point x="159.0" y="1195.0"/>
+      <point x="321.0" y="1460.0"/>
+      <point x="571.0" y="1460.0" type="curve"/>
+      <point x="822.0" y="1460.0"/>
+      <point x="984.0" y="1195.0"/>
+      <point x="984.0" y="777.0" type="curve"/>
+      <point x="984.0" y="768.0" type="line"/>
+      <point x="159.0" y="768.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="321.0" y="30.0"/>
+      <point x="159.0" y="295.0"/>
+      <point x="159.0" y="713.0" type="curve"/>
+      <point x="159.0" y="722.0" type="line"/>
+      <point x="984.0" y="722.0" type="line"/>
+      <point x="984.0" y="713.0" type="line"/>
+      <point x="984.0" y="295.0"/>
+      <point x="822.0" y="30.0"/>
+      <point x="571.0" y="30.0" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

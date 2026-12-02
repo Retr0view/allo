@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="j.ss05" format="2">
+  <advance width="461"/>
+  <anchor x="514" y="0" name="_right"/>
+  <anchor x="205" y="-442" name="bottom"/>
+  <anchor x="233" y="628" name="cross"/>
+  <anchor x="234" y="1507" name="top"/>
+  <outline>
+    <component base="jdotless"/>
+    <component base="dotaccentcomb.ss05" xOffset="58" yOffset="46.72"/>
+  </outline>
+</glyph>

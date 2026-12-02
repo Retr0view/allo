@@ -70,8 +70,8 @@ def drop_unreachable(tt):
 
 
 WIN_PAST = ("circumflexacutecomb.cn", "circumflexgravecomb.cn", "circumflexhookcomb.cn", "circumflextildecomb.cn",
-            "breveacutecomb.cn", "brevegravecomb.cn", "brevetildecomb.cn", "brevecomb_hookabovecomb", "dotbelow", "dotbelowcomb",
-            "cedillacomb")
+            "breveacutecomb.cn", "brevegravecomb.cn", "brevetildecomb.cn", "brevecomb_hookabovecomb", "dotbelow", "dotbelowcomb", "dotbelow.ss05", "dotbelowcomb.ss05",
+            "cedillacomb", "verticallinelowmod")
 WIN_PAST_LIMIT = (2300, 560)
 
 

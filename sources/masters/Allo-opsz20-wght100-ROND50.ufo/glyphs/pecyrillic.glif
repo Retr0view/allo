@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pecyrillic" format="2">
+  <advance width="1097"/>
+  <unicode hex="043F"/>
+  <anchor x="162" y="1090.0" name="cyrtic"/>
+  <anchor x="548" y="1090.0" name="cyrtic_center"/>
+  <anchor x="548" y="1081.0" name="top"/>
+  <outline>
+    <contour>
+      <point x="934" y="1085.74"/>
+      <point x="929.74" y="1090"/>
+      <point x="917.69" y="1090" type="curve"/>
+      <point x="178.31" y="1090" type="line"/>
+      <point x="166.26" y="1090"/>
+      <point x="162" y="1085.74"/>
+      <point x="162" y="1073.69" type="curve"/>
+      <point x="162" y="7.6999999962512415" type="line"/>
+      <point x="162.00054207654134" y="-3.6309981599075005"/>
+      <point x="166.76847767922408" y="-8.4"/>
+      <point x="178.09999999627235" y="-8.4" type="curve"/>
+      <point x="184.30860458710555" y="-8.4"/>
+      <point x="185.69163971674394" y="-8.4"/>
+      <point x="191.9000000037695" y="-8.4" type="curve"/>
+      <point x="203.23107643414417" y="-8.4"/>
+      <point x="207.99986278094732" y="-3.630943761966682"/>
+      <point x="208.00000000000003" y="7.699999996251416" type="curve"/>
+      <point x="208" y="1044" type="line"/>
+      <point x="889" y="1044" type="line"/>
+      <point x="889" y="7.349999996332912" type="line"/>
+      <point x="889.0005413176426" y="-3.734673593800105"/>
+      <point x="893.6648029778491" y="-8.4"/>
+      <point x="904.7499999963534" y="-8.4" type="curve"/>
+      <point x="910.8233807514882" y="-8.4"/>
+      <point x="912.176869969944" y="-8.4"/>
+      <point x="918.2500000036875" y="-8.4" type="curve"/>
+      <point x="929.3347394029297" y="-8.4"/>
+      <point x="933.9998741927448" y="-3.7346177646371395"/>
+      <point x="934.0000000000001" y="7.349999996333379" type="curve"/>
+      <point x="934" y="1073.69" type="line"/>
+    </contour>
+  </outline>
+</glyph>

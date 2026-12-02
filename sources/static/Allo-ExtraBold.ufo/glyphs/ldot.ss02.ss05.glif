@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ldot.ss02.ss05" format="2">
+  <advance width="1048.28"/>
+  <outline>
+    <component base="l.ss02"/>
+    <component base="periodcentered.ss05" xOffset="415.48" yOffset="39.28"/>
+  </outline>
+</glyph>

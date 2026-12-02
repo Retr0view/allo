@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="verticallinelowmod" format="2">
+  <advance width="358.12"/>
+  <unicode hex="02CC"/>
+  <outline>
+    <component base="linevert" yOffset="-1606.58"/>
+  </outline>
+</glyph>

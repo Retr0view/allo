@@ -26,6 +26,12 @@
     <string>a.sups.glif</string>
     <key>ae</key>
     <string>ae.glif</string>
+    <key>afii10047</key>
+    <string>afii10047.glif</string>
+    <key>afii10051</key>
+    <string>afii10051.glif</string>
+    <key>afii10053</key>
+    <string>afii10053.glif</string>
     <key>aogonek</key>
     <string>aogonek.glif</string>
     <key>aogonek.1</key>
@@ -34,14 +40,14 @@
     <string>approxequal.glif</string>
     <key>asciitilde</key>
     <string>asciitilde.glif</string>
+    <key>becyrillic.SRB</key>
+    <string>becyrillic.S_R_B_.glif</string>
     <key>braceleft</key>
     <string>braceleft.glif</string>
     <key>braceright</key>
     <string>braceright.glif</string>
     <key>breveacutecomb.cn</key>
     <string>breveacutecomb.cn.glif</string>
-    <key>brevecomb</key>
-    <string>brevecomb.glif</string>
     <key>brevecomb_hookabovecomb</key>
     <string>brevecomb_hookabovecomb.glif</string>
     <key>brevegravecomb.cn</key>
@@ -58,22 +64,38 @@
     <string>circumflextildecomb.cn.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
+    <key>comma.ss05</key>
+    <string>comma.ss05.glif</string>
     <key>commaaccentrotate.cn</key>
     <string>commaaccentrotate.cn.glif</string>
+    <key>commaaccentrotate.cn.ss05</key>
+    <string>commaaccentrotate.cn.ss05.glif</string>
     <key>copyright</key>
     <string>copyright.glif</string>
+    <key>djecyrillic</key>
+    <string>djecyrillic.glif</string>
     <key>dollar</key>
     <string>dollar.glif</string>
     <key>dollar.ss04</key>
     <string>dollar.ss04.glif</string>
     <key>e</key>
     <string>e.glif</string>
+    <key>ecyrillic</key>
+    <string>ecyrillic.glif</string>
     <key>eng</key>
     <string>eng.glif</string>
+    <key>ereversedcyrillic</key>
+    <string>ereversedcyrillic.glif</string>
+    <key>esh</key>
+    <string>esh.glif</string>
     <key>eth</key>
     <string>eth.glif</string>
+    <key>eturn</key>
+    <string>eturn.glif</string>
     <key>euro</key>
     <string>euro.glif</string>
+    <key>ezh</key>
+    <string>ezh.glif</string>
     <key>f</key>
     <string>f.glif</string>
     <key>f.short</key>
@@ -106,6 +128,8 @@
     <string>hryvnia.glif</string>
     <key>iogonek</key>
     <string>iogonek.glif</string>
+    <key>iogonek.ss05</key>
+    <string>iogonek.ss05.glif</string>
     <key>jdotless</key>
     <string>jdotless.glif</string>
     <key>micro</key>
@@ -122,16 +146,26 @@
     <string>ogonek.a.glif</string>
     <key>ohorntilde</key>
     <string>ohorntilde.glif</string>
+    <key>oopen</key>
+    <string>oopen.glif</string>
     <key>ordfeminine</key>
     <string>ordfeminine.glif</string>
     <key>question</key>
     <string>question.glif</string>
+    <key>question.ss05</key>
+    <string>question.ss05.glif</string>
     <key>questiondown</key>
     <string>questiondown.glif</string>
+    <key>questiondown.ss05</key>
+    <string>questiondown.ss05.glif</string>
     <key>quoteleft</key>
     <string>quoteleft.glif</string>
+    <key>quoteleft.ss05</key>
+    <string>quoteleft.ss05.glif</string>
     <key>quoteright</key>
     <string>quoteright.glif</string>
+    <key>quoteright.ss05</key>
+    <string>quoteright.ss05.glif</string>
     <key>r</key>
     <string>r.glif</string>
     <key>s</key>
@@ -170,5 +204,9 @@
     <string>uni09F_3.glif</string>
     <key>uogonek</key>
     <string>uogonek.glif</string>
+    <key>zecyrillic</key>
+    <string>zecyrillic.glif</string>
+    <key>zecyrillic.BGR</key>
+    <string>zecyrillic.B_G_R_.glif</string>
   </dict>
 </plist>

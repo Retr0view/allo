@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="icyrillic" format="2">
+  <advance width="533.86"/>
+  <unicode hex="0456"/>
+  <anchor x="268.78" y="0.0" name="bottom"/>
+  <anchor x="265.54" y="603.1" name="cross"/>
+  <anchor x="415.1" y="0.0" name="ogonek"/>
+  <anchor x="266.08000000000004" y="1611.94" name="top"/>
+  <outline>
+    <component base="i"/>
+  </outline>
+</glyph>

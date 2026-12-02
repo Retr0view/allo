@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="decyrillic.BGR" format="2">
+  <advance width="1163"/>
+  <anchor x="571" y="-427" name="bottom"/>
+  <anchor x="935" y="565" name="cross"/>
+  <anchor x="559" y="1056" name="top"/>
+  <anchor x="1073" y="1056" name="topr"/>
+  <outline>
+    <component base="g"/>
+  </outline>
+</glyph>

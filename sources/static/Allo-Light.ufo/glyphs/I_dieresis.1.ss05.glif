@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idieresis.1.ss05" format="2">
+  <advance width="581.6666666666667"/>
+  <anchor x="416.6666666666667" y="0.0" name="bottom"/>
+  <anchor x="416.33333333333337" y="768.6666666666667" name="cross"/>
+  <anchor x="741.0000000000001" y="0.0" name="ogonek"/>
+  <anchor x="760.6666666666667" y="0.0" name="right"/>
+  <anchor x="116.00000000000001" y="1490.0" name="tonos"/>
+  <anchor x="417.33333333333337" y="1886.3333333333335" name="top"/>
+  <outline>
+    <component base="I.1"/>
+    <component base="dieresiscomb.ss05" xOffset="-171.33333333333331" yOffset="372.0"/>
+  </outline>
+</glyph>

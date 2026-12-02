@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="colon.case.ss05" format="2">
+  <advance width="660.88"/>
+  <outline>
+    <component base="colon.ss05" yOffset="220.70000000000005"/>
+  </outline>
+</glyph>

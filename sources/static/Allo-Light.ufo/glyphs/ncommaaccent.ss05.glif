@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ncommaaccent.ss05" format="2">
+  <advance width="1183.3333333333335"/>
+  <anchor x="591.6666666666667" y="0.0" name="bottom"/>
+  <anchor x="1022.6666666666667" y="0.0" name="bottomr"/>
+  <anchor x="161.33333333333334" y="0.0" name="lfthook"/>
+  <anchor x="592.3333333333334" y="1118.0" name="top"/>
+  <anchor x="302.0" y="1118.0" name="topr"/>
+  <outline>
+    <component base="n"/>
+    <component base="commaaccent.ss05" xOffset="316.33333333333337"/>
+  </outline>
+</glyph>

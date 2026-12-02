@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10032" format="2">
+  <advance width="1531.6666666666665"/>
+  <unicode hex="041E"/>
+  <anchor x="767.0" y="0.0" name="bottom"/>
+  <anchor x="767.0" y="745.0" name="center"/>
+  <anchor x="1401.6666666666667" y="744.0" name="ogonek"/>
+  <anchor x="278.0" y="1490.0" name="tonos"/>
+  <anchor x="767.0" y="1490.0" name="top"/>
+  <anchor x="777.6666666666667" y="1510.0" name="tophorn"/>
+  <outline>
+    <component base="O"/>
+  </outline>
+</glyph>

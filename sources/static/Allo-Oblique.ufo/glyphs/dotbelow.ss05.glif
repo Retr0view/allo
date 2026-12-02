@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotbelow.ss05" format="2">
+  <anchor x="233" y="0" name="_bottom"/>
+  <outline>
+    <contour>
+      <point x="224.63099688057423" y="-302.0" type="curve" smooth="yes"/>
+      <point x="235.08436994199366" y="-236.0"/>
+      <point x="187.47874527919407" y="-183.0"/>
+      <point x="118.47874527919409" y="-183.0" type="curve" smooth="yes"/>
+      <point x="51.47874527919409" y="-183.0"/>
+      <point x="-12.915630058006343" y="-236.0"/>
+      <point x="-23.369003119425727" y="-302.0" type="curve" smooth="yes"/>
+      <point x="-33.822376180845126" y="-368.0"/>
+      <point x="13.783248481954445" y="-421.0"/>
+      <point x="80.78324848195446" y="-421.0" type="curve" smooth="yes"/>
+      <point x="149.78324848195444" y="-421.0"/>
+      <point x="214.17762381915486" y="-368.0"/>
+    </contour>
+  </outline>
+</glyph>

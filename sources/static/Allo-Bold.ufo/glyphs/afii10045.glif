@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10045" format="2">
+  <advance width="1846.3600000000001"/>
+  <unicode hex="042B"/>
+  <anchor x="1568.94" y="779.2600000000002" name="cross"/>
+  <anchor x="1568.94" y="0.0" name="bottom"/>
+  <anchor x="1721.2600000000002" y="0.0" name="ogonek"/>
+  <anchor x="1742.6600000000003" y="0.0" name="right"/>
+  <anchor x="1418.78" y="1490.0" name="tonos"/>
+  <anchor x="883.24" y="1490.0" name="top"/>
+  <outline>
+    <component base="Softsign-cy"/>
+    <component base="I" xOffset="1293.6000000000001"/>
+  </outline>
+</glyph>

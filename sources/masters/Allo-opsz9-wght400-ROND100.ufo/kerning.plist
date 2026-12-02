@@ -2,6 +2,334 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>Che-cy</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>Ge-cy</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>-199</integer>
+      <key>afii10025</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-277</integer>
+      <key>afii10038</key>
+      <integer>-119</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-60</integer>
+      <key>afii10049</key>
+      <integer>-80</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-60</integer>
+      <key>afii10058</key>
+      <integer>-277</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-179</integer>
+      <key>comma</key>
+      <integer>-169</integer>
+      <key>comma.ss05</key>
+      <integer>-169</integer>
+      <key>decyrillic</key>
+      <integer>-189</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-199</integer>
+      <key>iacyrillic</key>
+      <integer>-199</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>-149</integer>
+      <key>khacyrillic</key>
+      <integer>-179</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-169</integer>
+      <key>period.ss05</key>
+      <integer>-169</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quotedblright</key>
+      <integer>0</integer>
+      <key>quotedblright.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteright</key>
+      <integer>0</integer>
+      <key>quoteright.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>-90</integer>
+      <key>six</key>
+      <integer>-68</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-221</integer>
+      <key>uni045D.BGR</key>
+      <integer>-149</integer>
+      <key>ushortcyrillic</key>
+      <integer>-127</integer>
+      <key>yericyrillic</key>
+      <integer>-109</integer>
+      <key>yi-cy</key>
+      <integer>184</integer>
+      <key>yi-cy.ss05</key>
+      <integer>184</integer>
+      <key>zero</key>
+      <integer>-68</integer>
+      <key>zhecyrillic</key>
+      <integer>-199</integer>
+    </dict>
+    <key>Geupturn-cy</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>-199</integer>
+      <key>afii10025</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-277</integer>
+      <key>afii10038</key>
+      <integer>-119</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-60</integer>
+      <key>afii10049</key>
+      <integer>-80</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-60</integer>
+      <key>afii10058</key>
+      <integer>-277</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-179</integer>
+      <key>comma</key>
+      <integer>-169</integer>
+      <key>comma.ss05</key>
+      <integer>-169</integer>
+      <key>decyrillic</key>
+      <integer>-189</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-199</integer>
+      <key>iacyrillic</key>
+      <integer>-199</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>-149</integer>
+      <key>khacyrillic</key>
+      <integer>-179</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-169</integer>
+      <key>period.ss05</key>
+      <integer>-169</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quotedblright</key>
+      <integer>0</integer>
+      <key>quotedblright.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteright</key>
+      <integer>0</integer>
+      <key>quoteright.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>-90</integer>
+      <key>six</key>
+      <integer>-68</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-221</integer>
+      <key>uni045D.BGR</key>
+      <integer>-149</integer>
+      <key>ushortcyrillic</key>
+      <integer>-127</integer>
+      <key>yericyrillic</key>
+      <integer>-109</integer>
+      <key>yi-cy</key>
+      <integer>184</integer>
+      <key>yi-cy.ss05</key>
+      <integer>184</integer>
+      <key>zero</key>
+      <integer>-68</integer>
+      <key>zhecyrillic</key>
+      <integer>-199</integer>
+    </dict>
+    <key>Ii-cy</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>Kacyr</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-99</integer>
+      <key>Te-cy</key>
+      <integer>-60</integer>
+      <key>U-cy</key>
+      <integer>-40</integer>
+      <key>acyrillic</key>
+      <integer>-60</integer>
+      <key>afii10032</key>
+      <integer>-99</integer>
+      <key>afii10035</key>
+      <integer>-99</integer>
+      <key>afii10038</key>
+      <integer>-129</integer>
+      <key>afii10044</key>
+      <integer>-60</integer>
+      <key>afii10049</key>
+      <integer>-74</integer>
+      <key>afii10053</key>
+      <integer>-99</integer>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>becyrillic</key>
+      <integer>-89</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-198</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-40</integer>
+      <key>emcyrillic</key>
+      <integer>-40</integer>
+      <key>encyrillic</key>
+      <integer>-40</integer>
+      <key>ercyrillic</key>
+      <integer>-40</integer>
+      <key>ge-cy</key>
+      <integer>-40</integer>
+      <key>gheupturncyrillic</key>
+      <integer>-40</integer>
+      <key>guillemetright</key>
+      <integer>-50</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-159</integer>
+      <key>iacyrillic</key>
+      <integer>-60</integer>
+      <key>icyrillic</key>
+      <integer>-40</integer>
+      <key>icyrillic.ss05</key>
+      <integer>-40</integer>
+      <key>iicyrillic</key>
+      <integer>-40</integer>
+      <key>iishortcyrillic</key>
+      <integer>-40</integer>
+      <key>iucyrillic</key>
+      <integer>-40</integer>
+      <key>kacyrillic</key>
+      <integer>-40</integer>
+      <key>khacyrillic</key>
+      <integer>-50</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>pecyrillic</key>
+      <integer>-40</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>shacyrillic</key>
+      <integer>-40</integer>
+      <key>shchacyrillic</key>
+      <integer>-40</integer>
+      <key>softsigncyrillic</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-159</integer>
+      <key>tsecyrillic</key>
+      <integer>-40</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>vecyrillic</key>
+      <integer>-40</integer>
+      <key>yericyrillic</key>
+      <integer>-40</integer>
+      <key>yi-cy</key>
+      <integer>7</integer>
+      <key>yi-cy.ss05</key>
+      <integer>7</integer>
+      <key>zhecyrillic</key>
+      <integer>-40</integer>
+    </dict>
+    <key>Kacyr.BGR</key>
+    <dict>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-198</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
     <key>Lacute</key>
     <dict>
       <key>asciitilde</key>
@@ -23,7 +351,17 @@
       <key>public.kern2.Y</key>
       <integer>-68</integer>
     </dict>
+    <key>Ldot.ss05</key>
+    <dict>
+      <key>public.kern2.Y</key>
+      <integer>-68</integer>
+    </dict>
     <key>Ldotbelow</key>
+    <dict>
+      <key>public.kern2.asciicircum</key>
+      <integer>-92</integer>
+    </dict>
+    <key>Ldotbelow.ss05</key>
     <dict>
       <key>public.kern2.asciicircum</key>
       <integer>-92</integer>
@@ -40,10 +378,328 @@
       <key>public.kern2.quotedblleft</key>
       <integer>-68</integer>
     </dict>
+    <key>Ocircumflexdotbelow.ss05</key>
+    <dict>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-68</integer>
+    </dict>
     <key>Odotbelow</key>
     <dict>
       <key>public.kern2.quotedblleft</key>
       <integer>-68</integer>
+    </dict>
+    <key>Odotbelow.ss05</key>
+    <dict>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-68</integer>
+    </dict>
+    <key>Pe-cy</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>Sha-cy</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>Shcha-cy</key>
+    <dict>
+      <key>Ge-cy</key>
+      <integer>0</integer>
+      <key>Geupturn-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>0</integer>
+      <key>Kacyr</key>
+      <integer>0</integer>
+      <key>Kacyr.BGR</key>
+      <integer>0</integer>
+      <key>Pe-cy</key>
+      <integer>0</integer>
+      <key>Sha-cy</key>
+      <integer>0</integer>
+      <key>Shcha-cy</key>
+      <integer>0</integer>
+      <key>Softsign-cy</key>
+      <integer>0</integer>
+      <key>Te-cy</key>
+      <integer>-69</integer>
+      <key>Tshe-cy</key>
+      <integer>-69</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10018</key>
+      <integer>0</integer>
+      <key>afii10019</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>50</integer>
+      <key>afii10021.BGR</key>
+      <integer>50</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10027</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>50</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10030</key>
+      <integer>0</integer>
+      <key>afii10031</key>
+      <integer>0</integer>
+      <key>afii10034</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10040</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>-69</integer>
+      <key>afii10045</key>
+      <integer>0</integer>
+      <key>afii10048</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>-69</integer>
+      <key>afii10052</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10055</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>50</integer>
+      <key>afii10059</key>
+      <integer>0</integer>
+      <key>afii10061</key>
+      <integer>0</integer>
+      <key>afii10145</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>colon</key>
+      <integer>0</integer>
+      <key>colon.ss05</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>0</integer>
+      <key>comma.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>dzhecyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>0</integer>
+      <key>efcyrillic</key>
+      <integer>0</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>emcyrillic</key>
+      <integer>0</integer>
+      <key>encyrillic</key>
+      <integer>0</integer>
+      <key>ercyrillic</key>
+      <integer>0</integer>
+      <key>escyrillic</key>
+      <integer>0</integer>
+      <key>exclam</key>
+      <integer>0</integer>
+      <key>exclam.ss05</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>four</key>
+      <integer>0</integer>
+      <key>ge-cy</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>gheupturncyrillic</key>
+      <integer>0</integer>
+      <key>gjecyrillic</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>0</integer>
+      <key>iicyrillic</key>
+      <integer>0</integer>
+      <key>iicyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iishortcyrillic</key>
+      <integer>0</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iucyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>kacyrillic</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>kjecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>njecyrillic</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>0</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
+      <key>parenright</key>
+      <integer>0</integer>
+      <key>pecyrillic</key>
+      <integer>0</integer>
+      <key>pecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>0</integer>
+      <key>period.ss05</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>shacyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>shchacyrillic</key>
+      <integer>0</integer>
+      <key>shchacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>tecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>three</key>
+      <integer>0</integer>
+      <key>tsecyrillic</key>
+      <integer>0</integer>
+      <key>tsecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>two</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni040D</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>0</integer>
+      <key>uni045D</key>
+      <integer>0</integer>
+      <key>uni045D.BGR</key>
+      <integer>0</integer>
+      <key>vecyrillic</key>
+      <integer>0</integer>
+      <key>vecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>Softsign-cy</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-50</integer>
+      <key>afii10049</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-60</integer>
+      <key>tecyrillic</key>
+      <integer>-60</integer>
     </dict>
     <key>Tbar</key>
     <dict>
@@ -70,6 +726,85 @@
       <key>public.kern2.z</key>
       <integer>-68</integer>
     </dict>
+    <key>Te-cy</key>
+    <dict>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>-40</integer>
+      <key>afii10025</key>
+      <integer>-70</integer>
+      <key>afii10029</key>
+      <integer>-277</integer>
+      <key>afii10038</key>
+      <integer>-139</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-60</integer>
+      <key>afii10049</key>
+      <integer>-70</integer>
+      <key>afii10053</key>
+      <integer>-60</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-179</integer>
+      <key>comma</key>
+      <integer>-169</integer>
+      <key>comma.ss05</key>
+      <integer>-169</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hyphen</key>
+      <integer>-219</integer>
+      <key>hyphennobreak</key>
+      <integer>-219</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>-149</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-169</integer>
+      <key>period.ss05</key>
+      <integer>-169</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quotedblright</key>
+      <integer>0</integer>
+      <key>quotedblright.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteright</key>
+      <integer>0</integer>
+      <key>quoteright.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>-90</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-221</integer>
+      <key>uni045D.BGR</key>
+      <integer>-149</integer>
+      <key>ushortcyrillic</key>
+      <integer>-127</integer>
+      <key>yericyrillic</key>
+      <integer>-129</integer>
+      <key>yi-cy</key>
+      <integer>184</integer>
+      <key>yi-cy.ss05</key>
+      <integer>184</integer>
+      <key>zero</key>
+      <integer>-68</integer>
+    </dict>
     <key>Thorn</key>
     <dict>
       <key>public.kern2.A</key>
@@ -89,10 +824,1442 @@
       <key>public.kern2.quotedblleft</key>
       <integer>-115</integer>
     </dict>
+    <key>U-cy</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>-70</integer>
+      <key>afii10025</key>
+      <integer>-50</integer>
+      <key>afii10038</key>
+      <integer>-99</integer>
+      <key>afii10049</key>
+      <integer>-89</integer>
+      <key>comma</key>
+      <integer>-258</integer>
+      <key>comma.ss05</key>
+      <integer>-258</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-165</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-80</integer>
+      <key>khacyrillic</key>
+      <integer>-80</integer>
+      <key>period</key>
+      <integer>-258</integer>
+      <key>period.ss05</key>
+      <integer>-258</integer>
+      <key>tecyrillic</key>
+      <integer>-80</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>ucyrillic</key>
+      <integer>-60</integer>
+      <key>uni0450</key>
+      <integer>-165</integer>
+      <key>zhecyrillic</key>
+      <integer>-99</integer>
+    </dict>
+    <key>Yi-cy</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>160</integer>
+      <key>Yi-cy.1</key>
+      <integer>143</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>143</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>160</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketleft</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>40</integer>
+      <key>yi-cy.ss05</key>
+      <integer>40</integer>
+    </dict>
+    <key>Yi-cy.1</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>143</integer>
+      <key>Yi-cy.1</key>
+      <integer>199</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>199</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>143</integer>
+      <key>afii10055.1</key>
+      <integer>19</integer>
+      <key>public.kern2.idieresis</key>
+      <integer>139</integer>
+    </dict>
+    <key>Yi-cy.1.ss05</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>143</integer>
+      <key>Yi-cy.1</key>
+      <integer>199</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>199</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>143</integer>
+      <key>afii10055.1</key>
+      <integer>19</integer>
+      <key>public.kern2.idieresis</key>
+      <integer>139</integer>
+    </dict>
+    <key>Yi-cy.ss05</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>160</integer>
+      <key>Yi-cy.1</key>
+      <integer>143</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>143</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>160</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketleft</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>40</integer>
+      <key>yi-cy.ss05</key>
+      <integer>40</integer>
+    </dict>
+    <key>Zhe-cy</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-80</integer>
+      <key>Tshe-cy</key>
+      <integer>-80</integer>
+      <key>U-cy</key>
+      <integer>-70</integer>
+      <key>afii10032</key>
+      <integer>-99</integer>
+      <key>afii10035</key>
+      <integer>-99</integer>
+      <key>afii10044</key>
+      <integer>-80</integer>
+      <key>afii10047</key>
+      <integer>-69</integer>
+      <key>afii10049</key>
+      <integer>-70</integer>
+      <key>afii10051</key>
+      <integer>-80</integer>
+      <key>afii10053</key>
+      <integer>-99</integer>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-69</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>-50</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-149</integer>
+      <key>iacyrillic</key>
+      <integer>-40</integer>
+      <key>less</key>
+      <integer>-103</integer>
+      <key>less.case</key>
+      <integer>-103</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>public.kern2.guillemetleft</key>
+      <integer>-103</integer>
+      <key>public.kern2.hyphen</key>
+      <integer>-219</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>ucyrillic</key>
+      <integer>-129</integer>
+      <key>yi-cy</key>
+      <integer>26</integer>
+      <key>yi-cy.ss05</key>
+      <integer>26</integer>
+    </dict>
+    <key>Zhe-cy.BGR</key>
+    <dict>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-198</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
     <key>_zero_percent</key>
     <dict>
       <key>public.kern2.fraction</key>
       <integer>-79</integer>
+    </dict>
+    <key>acyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+    </dict>
+    <key>acyrillic.1</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>afii10017</key>
+    <dict>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-60</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>-60</integer>
+      <key>efcyrillic</key>
+      <integer>-60</integer>
+      <key>escyrillic</key>
+      <integer>-60</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-80</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>-60</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>-60</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-264</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-264</integer>
+      <key>quoteleft</key>
+      <integer>-264</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-264</integer>
+      <key>tecyrillic</key>
+      <integer>-89</integer>
+    </dict>
+    <key>afii10018</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-60</integer>
+      <key>U-cy</key>
+      <integer>-40</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>-60</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-40</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-50</integer>
+      <key>khacyrillic</key>
+      <integer>-40</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-50</integer>
+      <key>ucyrillic</key>
+      <integer>-40</integer>
+      <key>zhecyrillic</key>
+      <integer>-40</integer>
+    </dict>
+    <key>afii10019</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-115</integer>
+      <key>Tshe-cy</key>
+      <integer>-115</integer>
+      <key>U-cy</key>
+      <integer>-40</integer>
+      <key>Zhe-cy</key>
+      <integer>-40</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>-115</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-40</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-87</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-87</integer>
+      <key>quoteleft</key>
+      <integer>-87</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-87</integer>
+      <key>tecyrillic</key>
+      <integer>-40</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10021</key>
+    <dict>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10021.BGR</key>
+    <dict>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10022</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>0</integer>
+      <key>comma.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10023</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>0</integer>
+      <key>comma.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10023.ss05</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>0</integer>
+      <key>comma.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10025</key>
+    <dict>
+      <key>U-cy</key>
+      <integer>-40</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>guillemetleft</key>
+      <integer>-68</integer>
+      <key>guilsinglleft</key>
+      <integer>-68</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-40</integer>
+      <key>quotedblbase</key>
+      <integer>-103</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-103</integer>
+      <key>tecyrillic</key>
+      <integer>-40</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10027</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10029</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10029.BGR</key>
+    <dict>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-264</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-264</integer>
+      <key>quoteleft</key>
+      <integer>-264</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-264</integer>
+    </dict>
+    <key>afii10030</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10031</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10032</key>
+    <dict>
+      <key>afii10021</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-60</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>-80</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-68</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-68</integer>
+      <key>quoteleft</key>
+      <integer>-68</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-68</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10034</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>U-cy</key>
+      <integer>-50</integer>
+      <key>Zhe-cy</key>
+      <integer>-80</integer>
+      <key>afii10021</key>
+      <integer>-50</integer>
+      <key>afii10029</key>
+      <integer>-70</integer>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>-60</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>-195</integer>
+      <key>comma</key>
+      <integer>-199</integer>
+      <key>comma.ss05</key>
+      <integer>-199</integer>
+      <key>decyrillic</key>
+      <integer>-70</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-80</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>nine</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-199</integer>
+      <key>period.ss05</key>
+      <integer>-199</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>ucyrillic</key>
+      <integer>0</integer>
+      <key>ushortcyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-40</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10035</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-70</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>Zhe-cy</key>
+      <integer>-60</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>-50</integer>
+      <key>afii10039</key>
+      <integer>-50</integer>
+      <key>afii10044</key>
+      <integer>-60</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>-89</integer>
+      <key>comma.ss05</key>
+      <integer>-89</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-50</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-40</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-89</integer>
+      <key>period.ss05</key>
+      <integer>-89</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-40</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-40</integer>
+    </dict>
+    <key>afii10038</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-139</integer>
+      <key>afii10021</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-60</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>public.kern2.quotedblbase</key>
+      <integer>-103</integer>
+      <key>quotedblbase</key>
+      <integer>-103</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-103</integer>
+      <key>quotedblleft</key>
+      <integer>-68</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-68</integer>
+      <key>quoteleft</key>
+      <integer>-68</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-68</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>ucyrillic</key>
+      <integer>0</integer>
+      <key>ushortcyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-50</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10039</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-80</integer>
+      <key>Tshe-cy</key>
+      <integer>-80</integer>
+      <key>afii10029</key>
+      <integer>-40</integer>
+      <key>afii10044</key>
+      <integer>-80</integer>
+      <key>afii10049</key>
+      <integer>-50</integer>
+      <key>afii10051</key>
+      <integer>-80</integer>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-99</integer>
+      <key>hyphen</key>
+      <integer>-129</integer>
+      <key>hyphennobreak</key>
+      <integer>-129</integer>
+      <key>iacyrillic</key>
+      <integer>-40</integer>
+      <key>khacyrillic</key>
+      <integer>-40</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>ucyrillic</key>
+      <integer>-80</integer>
+      <key>zhecyrillic</key>
+      <integer>-50</integer>
+    </dict>
+    <key>afii10040</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>24</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>24</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10044</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-50</integer>
+      <key>afii10049</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-60</integer>
+      <key>tecyrillic</key>
+      <integer>-60</integer>
+    </dict>
+    <key>afii10045</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10047</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-60</integer>
+      <key>Tshe-cy</key>
+      <integer>-60</integer>
+      <key>afii10021</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-60</integer>
+      <key>afii10044</key>
+      <integer>-68</integer>
+      <key>afii10051</key>
+      <integer>-60</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>-80</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-68</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-68</integer>
+      <key>quoteleft</key>
+      <integer>-68</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-68</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10048</key>
+    <dict>
+      <key>afii10021</key>
+      <integer>-40</integer>
+      <key>afii10029</key>
+      <integer>-60</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>-80</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-68</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-68</integer>
+      <key>quoteleft</key>
+      <integer>-68</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-68</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10049</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10051</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>-57</integer>
+      <key>afii10017</key>
+      <integer>-68</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>-68</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>khacyrillic</key>
+      <integer>-49</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-49</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-49</integer>
+    </dict>
+    <key>afii10052</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>-277</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-60</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-60</integer>
+      <key>afii10058</key>
+      <integer>-277</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>-149</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quotedblright</key>
+      <integer>0</integer>
+      <key>quotedblright.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteright</key>
+      <integer>0</integer>
+      <key>quoteright.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>-90</integer>
+      <key>six</key>
+      <integer>-68</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-221</integer>
+      <key>uni045D.BGR</key>
+      <integer>-149</integer>
+      <key>ushortcyrillic</key>
+      <integer>-127</integer>
+      <key>yi-cy</key>
+      <integer>184</integer>
+      <key>yi-cy.ss05</key>
+      <integer>184</integer>
+      <key>zero</key>
+      <integer>-68</integer>
+    </dict>
+    <key>afii10053</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-70</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>Zhe-cy</key>
+      <integer>-60</integer>
+      <key>afii10017</key>
+      <integer>-60</integer>
+      <key>afii10038</key>
+      <integer>-50</integer>
+      <key>afii10039</key>
+      <integer>-50</integer>
+      <key>afii10044</key>
+      <integer>-60</integer>
+      <key>comma</key>
+      <integer>-92</integer>
+      <key>comma.ss05</key>
+      <integer>-92</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>-50</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-40</integer>
+      <key>period</key>
+      <integer>-92</integer>
+      <key>period.ss05</key>
+      <integer>-92</integer>
+      <key>tecyrillic</key>
+      <integer>-40</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-40</integer>
+    </dict>
+    <key>afii10054</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10055</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10055.1</key>
+    <dict>
+      <key>Yi-cy.1</key>
+      <integer>19</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>19</integer>
+    </dict>
+    <key>afii10057</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>-160</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-160</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10061</key>
+    <dict>
+      <key>afii10054</key>
+      <integer>-20</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-198</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>afii10062</key>
+    <dict>
+      <key>decyrillic.BGR</key>
+      <integer>-165</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-165</integer>
+    </dict>
+    <key>afii10145</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
     </dict>
     <key>amacron</key>
     <dict>
@@ -101,6 +2268,88 @@
     </dict>
     <key>ampersand</key>
     <dict>
+      <key>Ge-cy</key>
+      <integer>0</integer>
+      <key>Geupturn-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>0</integer>
+      <key>Kacyr</key>
+      <integer>0</integer>
+      <key>Kacyr.BGR</key>
+      <integer>0</integer>
+      <key>Sha-cy</key>
+      <integer>0</integer>
+      <key>Shcha-cy</key>
+      <integer>0</integer>
+      <key>Softsign-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10018</key>
+      <integer>0</integer>
+      <key>afii10019</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10027</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10034</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10040</key>
+      <integer>0</integer>
+      <key>afii10045</key>
+      <integer>0</integer>
+      <key>afii10048</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10052</key>
+      <integer>0</integer>
+      <key>afii10055</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>afii10059</key>
+      <integer>0</integer>
+      <key>afii10061</key>
+      <integer>0</integer>
+      <key>afii10145</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
       <key>public.kern2.T</key>
       <integer>-115</integer>
       <key>public.kern2.V</key>
@@ -123,6 +2372,25 @@
       <integer>-68</integer>
       <key>public.kern2.w</key>
       <integer>-68</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni040D</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>asterisk</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
     </dict>
     <key>backslash</key>
     <dict>
@@ -137,10 +2405,314 @@
       <key>public.kern2.v</key>
       <integer>-103</integer>
     </dict>
+    <key>becyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>becyrillic.SRB</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>braceleft</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>57</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>57</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+    </dict>
+    <key>bracketleft</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>57</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>57</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>bracketright</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>checyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>checyrillic.BGR</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
+    </dict>
+    <key>colon</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-99</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>colon.ss05</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-99</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+    </dict>
     <key>comma</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-149</integer>
+      <key>Te-cy</key>
+      <integer>-169</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>-89</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>-169</integer>
+      <key>afii10047</key>
+      <integer>-89</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-51</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-51</integer>
+      <key>checyrillic</key>
+      <integer>-119</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-69</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-99</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
       <key>public.kern2.tf</key>
       <integer>40</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+      <key>ucyrillic</key>
+      <integer>-60</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>comma.ss05</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-149</integer>
+      <key>Te-cy</key>
+      <integer>-169</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>-89</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>-169</integer>
+      <key>afii10047</key>
+      <integer>-89</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-51</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-51</integer>
+      <key>checyrillic</key>
+      <integer>-119</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-69</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-99</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>public.kern2.tf</key>
+      <integer>40</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+      <key>ucyrillic</key>
+      <integer>-60</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
     </dict>
     <key>dcroat</key>
     <dict>
@@ -158,6 +2730,687 @@
       <integer>80</integer>
       <key>public.kern2.j</key>
       <integer>80</integer>
+      <key>tshecyrillic</key>
+      <integer>80</integer>
+    </dict>
+    <key>decyrillic</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-20</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-20</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>colon</key>
+      <integer>0</integer>
+      <key>colon.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>-30</integer>
+      <key>efcyrillic</key>
+      <integer>-30</integer>
+      <key>eight</key>
+      <integer>-20</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ereversedcyrillic</key>
+      <integer>-30</integer>
+      <key>escyrillic</key>
+      <integer>-30</integer>
+      <key>exclam</key>
+      <integer>0</integer>
+      <key>exclam.ss05</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>four</key>
+      <integer>-50</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>-30</integer>
+      <key>iocyrillic</key>
+      <integer>-30</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-30</integer>
+      <key>jecyrillic</key>
+      <integer>15</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>15</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>-30</integer>
+      <key>parenright</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>-20</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-30</integer>
+      <key>zecyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>zero</key>
+      <integer>-20</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>decyrillic.BGR</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+    </dict>
+    <key>djecyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>dzecyrillic</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>-30</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-30</integer>
+      <key>quotedblleft</key>
+      <integer>-103</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-103</integer>
+      <key>quoteleft</key>
+      <integer>-103</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-103</integer>
+    </dict>
+    <key>dzhecyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
+    </dict>
+    <key>ecyrillic</key>
+    <dict>
+      <key>hardsigncyrillic</key>
+      <integer>-50</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>tecyrillic</key>
+      <integer>-50</integer>
+    </dict>
+    <key>efcyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
+    <key>eight</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>elcyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>elcyrillic.BGR</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>emcyrillic</key>
+    <dict>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>emdash</key>
+    <dict>
+      <key>Ge-cy</key>
+      <integer>0</integer>
+      <key>Geupturn-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>0</integer>
+      <key>Kacyr</key>
+      <integer>0</integer>
+      <key>Kacyr.BGR</key>
+      <integer>0</integer>
+      <key>Pe-cy</key>
+      <integer>0</integer>
+      <key>Sha-cy</key>
+      <integer>0</integer>
+      <key>Shcha-cy</key>
+      <integer>0</integer>
+      <key>Softsign-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10018</key>
+      <integer>0</integer>
+      <key>afii10019</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10027</key>
+      <integer>0</integer>
+      <key>afii10030</key>
+      <integer>0</integer>
+      <key>afii10031</key>
+      <integer>0</integer>
+      <key>afii10034</key>
+      <integer>0</integer>
+      <key>afii10040</key>
+      <integer>0</integer>
+      <key>afii10045</key>
+      <integer>0</integer>
+      <key>afii10048</key>
+      <integer>0</integer>
+      <key>afii10052</key>
+      <integer>0</integer>
+      <key>afii10055</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10059</key>
+      <integer>0</integer>
+      <key>afii10061</key>
+      <integer>0</integer>
+      <key>afii10145</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>0</integer>
+      <key>checyrillic.BGR</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>dzhecyrillic</key>
+      <integer>0</integer>
+      <key>encyrillic</key>
+      <integer>0</integer>
+      <key>ercyrillic</key>
+      <integer>0</integer>
+      <key>ge-cy</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>gheupturncyrillic</key>
+      <integer>0</integer>
+      <key>gjecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iicyrillic</key>
+      <integer>0</integer>
+      <key>iishortcyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>kacyrillic</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>kjecyrillic</key>
+      <integer>0</integer>
+      <key>pecyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>shchacyrillic</key>
+      <integer>0</integer>
+      <key>shchacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tsecyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni040D</key>
+      <integer>0</integer>
+      <key>uni045D</key>
+      <integer>0</integer>
+      <key>vecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>encyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>endash</key>
+    <dict>
+      <key>Ge-cy</key>
+      <integer>0</integer>
+      <key>Geupturn-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>0</integer>
+      <key>Kacyr</key>
+      <integer>0</integer>
+      <key>Kacyr.BGR</key>
+      <integer>0</integer>
+      <key>Pe-cy</key>
+      <integer>0</integer>
+      <key>Sha-cy</key>
+      <integer>0</integer>
+      <key>Shcha-cy</key>
+      <integer>0</integer>
+      <key>Softsign-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10018</key>
+      <integer>0</integer>
+      <key>afii10019</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10027</key>
+      <integer>0</integer>
+      <key>afii10030</key>
+      <integer>0</integer>
+      <key>afii10031</key>
+      <integer>0</integer>
+      <key>afii10034</key>
+      <integer>0</integer>
+      <key>afii10040</key>
+      <integer>0</integer>
+      <key>afii10045</key>
+      <integer>0</integer>
+      <key>afii10048</key>
+      <integer>0</integer>
+      <key>afii10052</key>
+      <integer>0</integer>
+      <key>afii10055</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10059</key>
+      <integer>0</integer>
+      <key>afii10061</key>
+      <integer>0</integer>
+      <key>afii10145</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>0</integer>
+      <key>checyrillic.BGR</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>dzhecyrillic</key>
+      <integer>0</integer>
+      <key>encyrillic</key>
+      <integer>0</integer>
+      <key>ercyrillic</key>
+      <integer>0</integer>
+      <key>ge-cy</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>gheupturncyrillic</key>
+      <integer>0</integer>
+      <key>gjecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iicyrillic</key>
+      <integer>0</integer>
+      <key>iishortcyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>kacyrillic</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>kjecyrillic</key>
+      <integer>0</integer>
+      <key>pecyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>shchacyrillic</key>
+      <integer>0</integer>
+      <key>shchacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tsecyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni040D</key>
+      <integer>0</integer>
+      <key>uni045D</key>
+      <integer>0</integer>
+      <key>vecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>ercyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
+    <key>ereversedcyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
+    <key>escyrillic</key>
+    <dict>
+      <key>acyrillic</key>
+      <integer>-40</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-50</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>tecyrillic</key>
+      <integer>-50</integer>
+    </dict>
+    <key>exclam</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>exclam.ss05</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
     </dict>
     <key>exclamdown</key>
     <dict>
@@ -181,6 +3434,28 @@
       <key>public.kern2.Y</key>
       <integer>-50</integer>
     </dict>
+    <key>exclamdown.case.ss05</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-50</integer>
+      <key>public.kern2.V</key>
+      <integer>-20</integer>
+      <key>public.kern2.W</key>
+      <integer>-20</integer>
+      <key>public.kern2.Y</key>
+      <integer>-50</integer>
+    </dict>
+    <key>exclamdown.ss05</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-138</integer>
+      <key>public.kern2.V</key>
+      <integer>-68</integer>
+      <key>public.kern2.Y</key>
+      <integer>-138</integer>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-68</integer>
+    </dict>
     <key>f</key>
     <dict>
       <key>f</key>
@@ -190,6 +3465,36 @@
     </dict>
     <key>five</key>
     <dict>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>0</integer>
+      <key>efcyrillic</key>
+      <integer>0</integer>
+      <key>escyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>0</integer>
       <key>one.foot</key>
       <integer>-15</integer>
       <key>public.kern2.comma</key>
@@ -200,6 +3505,16 @@
       <integer>40</integer>
       <key>public.kern2.registered</key>
       <integer>-11</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
     </dict>
     <key>florin</key>
     <dict>
@@ -222,18 +3537,199 @@
       <key>yen</key>
       <integer>20</integer>
     </dict>
+    <key>four</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
     <key>fraction</key>
     <dict>
       <key>public.kern2.dnom</key>
       <integer>-26</integer>
+    </dict>
+    <key>ge-cy</key>
+    <dict>
+      <key>comma</key>
+      <integer>-179</integer>
+      <key>comma.ss05</key>
+      <integer>-179</integer>
+      <key>decyrillic</key>
+      <integer>-60</integer>
+      <key>elcyrillic</key>
+      <integer>-80</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>guillemetleft</key>
+      <integer>-80</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>-40</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-179</integer>
+      <key>period.ss05</key>
+      <integer>-179</integer>
+      <key>zhecyrillic</key>
+      <integer>-37</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-37</integer>
+    </dict>
+    <key>ge-cy.BGR</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
     </dict>
     <key>germandbls</key>
     <dict>
       <key>public.kern2.quotedblleft</key>
       <integer>-138</integer>
     </dict>
+    <key>gheupturncyrillic</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-115</integer>
+      <key>Tshe-cy</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>-115</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>-179</integer>
+      <key>comma.ss05</key>
+      <integer>-179</integer>
+      <key>decyrillic</key>
+      <integer>-60</integer>
+      <key>djecyrillic</key>
+      <integer>32</integer>
+      <key>elcyrillic</key>
+      <integer>-80</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>guillemetleft</key>
+      <integer>-80</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>-40</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-179</integer>
+      <key>period.ss05</key>
+      <integer>-179</integer>
+      <key>quotedblleft</key>
+      <integer>-40</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-40</integer>
+      <key>quoteleft</key>
+      <integer>-40</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-40</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>32</integer>
+      <key>yi-cy</key>
+      <integer>68</integer>
+      <key>yi-cy.ss05</key>
+      <integer>68</integer>
+      <key>zhecyrillic</key>
+      <integer>-37</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-37</integer>
+    </dict>
+    <key>gjecyrillic</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-115</integer>
+      <key>Tshe-cy</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>-115</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>32</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>exclam</key>
+      <integer>0</integer>
+      <key>exclam.ss05</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>parenright</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>32</integer>
+      <key>yi-cy</key>
+      <integer>68</integer>
+      <key>yi-cy.ss05</key>
+      <integer>68</integer>
+      <key>zhecyrillic</key>
+      <integer>-37</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-37</integer>
+    </dict>
     <key>greater</key>
     <dict>
+      <key>Zhe-cy</key>
+      <integer>-103</integer>
+      <key>afii10044</key>
+      <integer>-149</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-68</integer>
       <key>public.kern2.T</key>
       <integer>-160</integer>
       <key>public.kern2.V</key>
@@ -255,6 +3751,12 @@
     </dict>
     <key>greater.case</key>
     <dict>
+      <key>Zhe-cy</key>
+      <integer>-103</integer>
+      <key>afii10044</key>
+      <integer>-149</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-68</integer>
       <key>public.kern2.T</key>
       <integer>-160</integer>
       <key>public.kern2.V</key>
@@ -274,6 +3776,150 @@
       <key>tenge</key>
       <integer>-149</integer>
     </dict>
+    <key>guillemetleft</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-40</integer>
+      <key>Te-cy</key>
+      <integer>-139</integer>
+      <key>Zhe-cy</key>
+      <integer>-50</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>-50</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-50</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>guillemetright</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-40</integer>
+      <key>afii10049</key>
+      <integer>-50</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-50</integer>
+      <key>tecyrillic</key>
+      <integer>-50</integer>
+    </dict>
+    <key>guilsinglleft</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>hardsigncyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>hardsigncyrillic</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+    </dict>
+    <key>hardsigncyrillic.BGR</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>hyphen</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-219</integer>
+      <key>afii10021</key>
+      <integer>-50</integer>
+      <key>afii10029</key>
+      <integer>-40</integer>
+      <key>afii10039</key>
+      <integer>-129</integer>
+      <key>afii10044</key>
+      <integer>-219</integer>
+      <key>afii10047</key>
+      <integer>-99</integer>
+      <key>afii10049</key>
+      <integer>-60</integer>
+      <key>afii10057</key>
+      <integer>-92</integer>
+      <key>zhecyrillic</key>
+      <integer>-99</integer>
+    </dict>
+    <key>hyphennobreak</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-219</integer>
+      <key>afii10021</key>
+      <integer>-50</integer>
+      <key>afii10029</key>
+      <integer>-40</integer>
+      <key>afii10039</key>
+      <integer>-129</integer>
+      <key>afii10044</key>
+      <integer>-219</integer>
+      <key>afii10047</key>
+      <integer>-99</integer>
+      <key>afii10049</key>
+      <integer>-60</integer>
+      <key>zhecyrillic</key>
+      <integer>-99</integer>
+    </dict>
+    <key>iacyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
     <key>ibreve</key>
     <dict>
       <key>public.kern2.i</key>
@@ -286,10 +3932,105 @@
       <key>public.kern2.idieresis</key>
       <integer>68</integer>
     </dict>
+    <key>icyrillic</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>1</integer>
+      <key>yi-cy.ss05</key>
+      <integer>1</integer>
+    </dict>
+    <key>icyrillic.ss05</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>1</integer>
+      <key>yi-cy.ss05</key>
+      <integer>1</integer>
+    </dict>
+    <key>iecyrillic</key>
+    <dict>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-80</integer>
+      <key>tecyrillic</key>
+      <integer>-80</integer>
+    </dict>
     <key>ihookabove</key>
     <dict>
       <key>public.kern2.idieresis</key>
       <integer>68</integer>
+    </dict>
+    <key>iicyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>iicyrillic.BGR</key>
+    <dict>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
+    </dict>
+    <key>iishortcyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>iishortcyrillic.BGR</key>
+    <dict>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
     </dict>
     <key>imacron</key>
     <dict>
@@ -308,6 +4049,56 @@
       <key>public.kern2.Y</key>
       <integer>-68</integer>
     </dict>
+    <key>iocyrillic</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-158</integer>
+      <key>Tshe-cy</key>
+      <integer>-158</integer>
+      <key>afii10044</key>
+      <integer>-158</integer>
+      <key>afii10051</key>
+      <integer>-158</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>iocyrillic.ss05</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-158</integer>
+      <key>Tshe-cy</key>
+      <integer>-158</integer>
+      <key>afii10044</key>
+      <integer>-158</integer>
+      <key>afii10051</key>
+      <integer>-158</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
     <key>itilde</key>
     <dict>
       <key>public.kern2.i</key>
@@ -315,12 +4106,275 @@
       <key>public.kern2.j</key>
       <integer>68</integer>
     </dict>
+    <key>iucyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
+    <key>iucyrillic.BGR</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-127</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-127</integer>
+      <key>quoteleft</key>
+      <integer>-127</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-127</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>zero</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>-49</integer>
+    </dict>
     <key>jcircumflex</key>
     <dict>
       <key>itilde</key>
       <integer>80</integer>
       <key>public.kern2.idieresis</key>
       <integer>68</integer>
+    </dict>
+    <key>jecyrillic</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>129</integer>
+      <key>yi-cy.ss05</key>
+      <integer>129</integer>
+    </dict>
+    <key>jecyrillic.ss05</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>129</integer>
+      <key>yi-cy.ss05</key>
+      <integer>129</integer>
+    </dict>
+    <key>kacyrillic</key>
+    <dict>
+      <key>acyrillic</key>
+      <integer>-30</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-60</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-76</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-39</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>-10</integer>
+      <key>iacyrillic</key>
+      <integer>-40</integer>
+      <key>iecyrillic</key>
+      <integer>-76</integer>
+      <key>iocyrillic</key>
+      <integer>-76</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-76</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-39</integer>
+      <key>ucyrillic</key>
+      <integer>-40</integer>
+      <key>uni0450</key>
+      <integer>-76</integer>
+      <key>zecyrillic.BGR</key>
+      <integer>-76</integer>
+      <key>zhecyrillic</key>
+      <integer>-30</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-30</integer>
+    </dict>
+    <key>kacyrillic.BGR</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>-30</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-10</integer>
+    </dict>
+    <key>khacyrillic</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-40</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-50</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-50</integer>
+    </dict>
+    <key>kjecyrillic</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-76</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-10</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>-10</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>-76</integer>
+      <key>iocyrillic</key>
+      <integer>-76</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-76</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-10</integer>
+      <key>uni0450</key>
+      <integer>-76</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zecyrillic.BGR</key>
+      <integer>-76</integer>
+      <key>zhecyrillic</key>
+      <integer>-30</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-30</integer>
+    </dict>
+    <key>ljecyrillic</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
     </dict>
     <key>logicalnot</key>
     <dict>
@@ -339,18 +4393,72 @@
     </dict>
     <key>nine</key>
     <dict>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
       <key>one.foot</key>
       <integer>-10</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>njecyrillic</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
     </dict>
     <key>ntilde</key>
     <dict>
       <key>public.kern2.T</key>
       <integer>-103</integer>
     </dict>
+    <key>ocyrillic</key>
+    <dict>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
     <key>odieresis</key>
     <dict>
       <key>public.kern2.T</key>
       <integer>-103</integer>
+    </dict>
+    <key>odieresis.ss05</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-103</integer>
+    </dict>
+    <key>one</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
     </dict>
     <key>one.foot</key>
     <dict>
@@ -369,12 +4477,121 @@
       <key>public.kern2.T</key>
       <integer>-103</integer>
     </dict>
+    <key>parenleft</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>57</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>57</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>parenright</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>pecyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
     <key>percent</key>
     <dict>
       <key>public.kern2.quotedblleft</key>
       <integer>-127</integer>
       <key>public.kern2.quotedblright</key>
       <integer>-138</integer>
+    </dict>
+    <key>period</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-149</integer>
+      <key>Te-cy</key>
+      <integer>-169</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>afii10025</key>
+      <integer>-89</integer>
+      <key>afii10044</key>
+      <integer>-169</integer>
+      <key>afii10047</key>
+      <integer>-89</integer>
+      <key>becyrillic</key>
+      <integer>-51</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-51</integer>
+      <key>checyrillic</key>
+      <integer>-119</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-69</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-99</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+      <key>ucyrillic</key>
+      <integer>-60</integer>
+    </dict>
+    <key>period.ss05</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>-149</integer>
+      <key>Te-cy</key>
+      <integer>-169</integer>
+      <key>U-cy</key>
+      <integer>-60</integer>
+      <key>afii10025</key>
+      <integer>-89</integer>
+      <key>afii10044</key>
+      <integer>-169</integer>
+      <key>afii10047</key>
+      <integer>-89</integer>
+      <key>becyrillic</key>
+      <integer>-51</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-51</integer>
+      <key>checyrillic</key>
+      <integer>-119</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-69</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-99</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+      <key>ucyrillic</key>
+      <integer>-60</integer>
     </dict>
     <key>periodcentered</key>
     <dict>
@@ -387,8 +4604,21 @@
       <key>public.kern2.Y</key>
       <integer>-103</integer>
     </dict>
+    <key>periodcentered.ss05</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-160</integer>
+      <key>public.kern2.V</key>
+      <integer>-80</integer>
+      <key>public.kern2.X</key>
+      <integer>-92</integer>
+      <key>public.kern2.Y</key>
+      <integer>-103</integer>
+    </dict>
     <key>public.kern1.A</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-79</integer>
       <key>Tbar</key>
       <integer>-115</integer>
       <key>public.kern2.A</key>
@@ -411,6 +4641,8 @@
       <integer>-160</integer>
       <key>public.kern2.bullet</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-139</integer>
       <key>public.kern2.dagger</key>
       <integer>-149</integer>
       <key>public.kern2.eight.sups</key>
@@ -478,6 +4710,10 @@
     </dict>
     <key>public.kern1.D</key>
     <dict>
+      <key>Zhe-cy</key>
+      <integer>-103</integer>
+      <key>afii10044</key>
+      <integer>-68</integer>
       <key>public.kern2.A</key>
       <integer>-69</integer>
       <key>public.kern2.T</key>
@@ -509,16 +4745,36 @@
       <key>underscore</key>
       <integer>-80</integer>
     </dict>
+    <key>public.kern1.Decyrillic</key>
+    <dict>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>50</integer>
+      <key>public.kern2.T</key>
+      <integer>-69</integer>
+      <key>public.kern2.V</key>
+      <integer>-54</integer>
+      <key>underscore</key>
+      <integer>127</integer>
+    </dict>
     <key>public.kern1.E</key>
     <dict>
       <key>public.kern2.idieresis</key>
       <integer>149</integer>
     </dict>
+    <key>public.kern1.Ecyrillic</key>
+    <dict>
+      <key>public.kern2.comma</key>
+      <integer>-92</integer>
+    </dict>
     <key>public.kern1.F</key>
     <dict>
       <key>ellipsis</key>
       <integer>-172</integer>
+      <key>ellipsis.ss05</key>
+      <integer>-172</integer>
       <key>period</key>
+      <integer>-68</integer>
+      <key>period.ss05</key>
       <integer>-68</integer>
       <key>public.kern2.A</key>
       <integer>-184</integer>
@@ -613,6 +4869,8 @@
       <integer>-103</integer>
       <key>periodcentered</key>
       <integer>-92</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-92</integer>
       <key>public.kern2.C</key>
       <integer>-68</integer>
       <key>public.kern2.S</key>
@@ -621,6 +4879,8 @@
       <integer>-68</integer>
       <key>public.kern2.bullet</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-198</integer>
       <key>public.kern2.guillemetleft</key>
       <integer>-103</integer>
       <key>public.kern2.hyphen</key>
@@ -656,6 +4916,8 @@
       <integer>-264</integer>
       <key>periodcentered</key>
       <integer>-127</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-127</integer>
       <key>public.kern2.C</key>
       <integer>-57</integer>
       <key>public.kern2.T</key>
@@ -668,6 +4930,8 @@
       <integer>-264</integer>
       <key>public.kern2.bullet</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-287</integer>
       <key>public.kern2.dagger</key>
       <integer>-195</integer>
       <key>public.kern2.eight.sups</key>
@@ -750,7 +5014,11 @@
       <integer>-68</integer>
       <key>ellipsis</key>
       <integer>-205</integer>
+      <key>ellipsis.ss05</key>
+      <integer>-205</integer>
       <key>period</key>
+      <integer>-68</integer>
+      <key>period.ss05</key>
       <integer>-68</integer>
       <key>public.kern2.A</key>
       <integer>-159</integer>
@@ -805,6 +5073,10 @@
       <integer>-148</integer>
       <key>abrevedotbelow.1</key>
       <integer>-221</integer>
+      <key>abrevedotbelow.1.ss05</key>
+      <integer>-221</integer>
+      <key>abrevedotbelow.ss05</key>
+      <integer>-148</integer>
       <key>abrevegrave</key>
       <integer>-148</integer>
       <key>abrevegrave.1</key>
@@ -829,6 +5101,10 @@
       <integer>-148</integer>
       <key>acircumflexdotbelow.1</key>
       <integer>-221</integer>
+      <key>acircumflexdotbelow.1.ss05</key>
+      <integer>-221</integer>
+      <key>acircumflexdotbelow.ss05</key>
+      <integer>-148</integer>
       <key>acircumflexgrave</key>
       <integer>-148</integer>
       <key>acircumflexgrave.1</key>
@@ -844,6 +5120,10 @@
       <key>adieresis</key>
       <integer>-80</integer>
       <key>adieresis.1</key>
+      <integer>-80</integer>
+      <key>adieresis.1.ss05</key>
+      <integer>-80</integer>
+      <key>adieresis.ss05</key>
       <integer>-80</integer>
       <key>agrave</key>
       <integer>-148</integer>
@@ -863,6 +5143,8 @@
       <integer>-221</integer>
       <key>colon.case</key>
       <integer>-80</integer>
+      <key>colon.case.ss05</key>
+      <integer>-80</integer>
       <key>ebreve</key>
       <integer>-221</integer>
       <key>ecaron</key>
@@ -873,6 +5155,8 @@
       <integer>-221</integer>
       <key>ecircumflexdotbelow</key>
       <integer>-221</integer>
+      <key>ecircumflexdotbelow.ss05</key>
+      <integer>-221</integer>
       <key>ecircumflexgrave</key>
       <integer>-221</integer>
       <key>ecircumflexhookabove</key>
@@ -881,9 +5165,13 @@
       <integer>-221</integer>
       <key>edieresis</key>
       <integer>-103</integer>
+      <key>edieresis.ss05</key>
+      <integer>-103</integer>
       <key>egrave</key>
       <integer>-221</integer>
       <key>ellipsis</key>
+      <integer>-172</integer>
+      <key>ellipsis.ss05</key>
       <integer>-172</integer>
       <key>emacron</key>
       <integer>-221</integer>
@@ -897,6 +5185,12 @@
       <integer>-221</integer>
       <key>idieresis</key>
       <integer>184</integer>
+      <key>idieresis.ss05</key>
+      <integer>184</integer>
+      <key>iocyrillic</key>
+      <integer>-103</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-103</integer>
       <key>less</key>
       <integer>-160</integer>
       <key>less.case</key>
@@ -911,6 +5205,8 @@
       <integer>-221</integer>
       <key>ocircumflexdotbelow</key>
       <integer>-221</integer>
+      <key>ocircumflexdotbelow.ss05</key>
+      <integer>-221</integer>
       <key>ocircumflexgrave</key>
       <integer>-221</integer>
       <key>ocircumflexhookabove</key>
@@ -918,6 +5214,8 @@
       <key>ocircumflextilde</key>
       <integer>-221</integer>
       <key>odieresis</key>
+      <integer>-103</integer>
+      <key>odieresis.ss05</key>
       <integer>-103</integer>
       <key>ograve</key>
       <integer>-221</integer>
@@ -933,10 +5231,14 @@
       <integer>-103</integer>
       <key>periodcentered</key>
       <integer>-160</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-160</integer>
       <key>public.kern2.A</key>
       <integer>-172</integer>
       <key>public.kern2.C</key>
       <integer>-60</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-277</integer>
       <key>public.kern2.J</key>
       <integer>-184</integer>
       <key>public.kern2.Y</key>
@@ -947,10 +5249,14 @@
       <integer>-68</integer>
       <key>public.kern2.bullet</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-109</integer>
       <key>public.kern2.colon</key>
       <integer>-68</integer>
       <key>public.kern2.comma</key>
       <integer>-68</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-148</integer>
       <key>public.kern2.four</key>
       <integer>-138</integer>
       <key>public.kern2.four.subs</key>
@@ -1001,11 +5307,15 @@
       <integer>-103</integer>
       <key>tcaron</key>
       <integer>-207</integer>
+      <key>theta</key>
+      <integer>-160</integer>
       <key>ubreve</key>
       <integer>-149</integer>
       <key>ucircumflex</key>
       <integer>-149</integer>
       <key>udieresis</key>
+      <integer>-103</integer>
+      <key>udieresis.ss05</key>
       <integer>-103</integer>
       <key>ugrave</key>
       <integer>-149</integer>
@@ -1021,7 +5331,11 @@
       <integer>-80</integer>
       <key>wdieresis</key>
       <integer>-103</integer>
+      <key>wdieresis.ss05</key>
+      <integer>-103</integer>
       <key>ydieresis</key>
+      <integer>-68</integer>
+      <key>ydieresis.ss05</key>
       <integer>-68</integer>
       <key>ygrave</key>
       <integer>-127</integer>
@@ -1091,6 +5405,10 @@
       <integer>-80</integer>
       <key>adieresis.1</key>
       <integer>-80</integer>
+      <key>adieresis.1.ss05</key>
+      <integer>-80</integer>
+      <key>adieresis.ss05</key>
+      <integer>-80</integer>
       <key>ampersand</key>
       <integer>-103</integer>
       <key>less</key>
@@ -1103,10 +5421,14 @@
       <integer>-92</integer>
       <key>periodcentered</key>
       <integer>-80</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-80</integer>
       <key>public.kern2.A</key>
       <integer>-139</integer>
       <key>public.kern2.C</key>
       <integer>-68</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-257</integer>
       <key>public.kern2.J</key>
       <integer>-198</integer>
       <key>public.kern2.V</key>
@@ -1117,6 +5439,8 @@
       <integer>-127</integer>
       <key>public.kern2.bullet</key>
       <integer>-80</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-20</integer>
       <key>public.kern2.colon</key>
       <integer>-127</integer>
       <key>public.kern2.comma</key>
@@ -1156,11 +5480,15 @@
       <integer>10</integer>
       <key>idieresis</key>
       <integer>116</integer>
+      <key>idieresis.ss05</key>
+      <integer>116</integer>
       <key>less</key>
       <integer>-149</integer>
       <key>less.case</key>
       <integer>-149</integer>
       <key>periodcentered</key>
+      <integer>-68</integer>
+      <key>periodcentered.ss05</key>
       <integer>-68</integer>
       <key>public.kern2.A</key>
       <integer>-115</integer>
@@ -1172,6 +5500,8 @@
       <integer>-103</integer>
       <key>public.kern2.approxequal</key>
       <integer>-127</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-69</integer>
       <key>public.kern2.colon</key>
       <integer>-103</integer>
       <key>public.kern2.comma</key>
@@ -1199,6 +5529,10 @@
     </dict>
     <key>public.kern1.X</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-68</integer>
+      <key>afii10038</key>
+      <integer>-103</integer>
       <key>hryvnia</key>
       <integer>-68</integer>
       <key>less</key>
@@ -1208,6 +5542,8 @@
       <key>logicalnot</key>
       <integer>-103</integer>
       <key>periodcentered</key>
+      <integer>-92</integer>
+      <key>periodcentered.ss05</key>
       <integer>-92</integer>
       <key>public.kern2.C</key>
       <integer>-69</integer>
@@ -1221,6 +5557,8 @@
       <integer>-103</integer>
       <key>public.kern2.bullet</key>
       <integer>-92</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-158</integer>
       <key>public.kern2.eight</key>
       <integer>-40</integer>
       <key>public.kern2.four</key>
@@ -1239,6 +5577,8 @@
       <integer>-69</integer>
       <key>public.kern2.three</key>
       <integer>-40</integer>
+      <key>tecyrillic</key>
+      <integer>-127</integer>
     </dict>
     <key>public.kern1.Y</key>
     <dict>
@@ -1254,6 +5594,10 @@
       <integer>-144</integer>
       <key>abrevedotbelow.1</key>
       <integer>-165</integer>
+      <key>abrevedotbelow.1.ss05</key>
+      <integer>-165</integer>
+      <key>abrevedotbelow.ss05</key>
+      <integer>-144</integer>
       <key>abrevegrave</key>
       <integer>-144</integer>
       <key>abrevegrave.1</key>
@@ -1276,6 +5620,10 @@
       <integer>-144</integer>
       <key>acircumflexdotbelow.1</key>
       <integer>-165</integer>
+      <key>acircumflexdotbelow.1.ss05</key>
+      <integer>-165</integer>
+      <key>acircumflexdotbelow.ss05</key>
+      <integer>-144</integer>
       <key>acircumflexgrave</key>
       <integer>-144</integer>
       <key>acircumflexhookabove</key>
@@ -1285,6 +5633,10 @@
       <key>adieresis</key>
       <integer>-99</integer>
       <key>adieresis.1</key>
+      <integer>-99</integer>
+      <key>adieresis.1.ss05</key>
+      <integer>-99</integer>
+      <key>adieresis.ss05</key>
       <integer>-99</integer>
       <key>agrave</key>
       <integer>-144</integer>
@@ -1312,6 +5664,8 @@
       <integer>-165</integer>
       <key>ecircumflexdotbelow</key>
       <integer>-165</integer>
+      <key>ecircumflexdotbelow.ss05</key>
+      <integer>-165</integer>
       <key>ecircumflexgrave</key>
       <integer>-165</integer>
       <key>ecircumflexhookabove</key>
@@ -1320,11 +5674,15 @@
       <integer>-165</integer>
       <key>edieresis</key>
       <integer>-165</integer>
+      <key>edieresis.ss05</key>
+      <integer>-165</integer>
       <key>egrave</key>
       <integer>-165</integer>
       <key>ehookabove</key>
       <integer>-165</integer>
       <key>ellipsis</key>
+      <integer>-195</integer>
+      <key>ellipsis.ss05</key>
       <integer>-195</integer>
       <key>emacron</key>
       <integer>-165</integer>
@@ -1332,6 +5690,8 @@
       <integer>-165</integer>
       <key>etilde</key>
       <integer>-165</integer>
+      <key>eturn</key>
+      <integer>-115</integer>
       <key>gbreve</key>
       <integer>-165</integer>
       <key>gcircumflex</key>
@@ -1341,6 +5701,8 @@
       <key>icircumflex</key>
       <integer>-40</integer>
       <key>idieresis</key>
+      <integer>116</integer>
+      <key>idieresis.ss05</key>
       <integer>116</integer>
       <key>igrave</key>
       <integer>-35</integer>
@@ -1352,6 +5714,10 @@
       <integer>-68</integer>
       <key>infinity.case</key>
       <integer>-68</integer>
+      <key>iocyrillic</key>
+      <integer>-165</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-165</integer>
       <key>itilde</key>
       <integer>58</integer>
       <key>less</key>
@@ -1370,6 +5736,8 @@
       <integer>-165</integer>
       <key>ocircumflexdotbelow</key>
       <integer>-165</integer>
+      <key>ocircumflexdotbelow.ss05</key>
+      <integer>-165</integer>
       <key>ocircumflexgrave</key>
       <integer>-165</integer>
       <key>ocircumflexhookabove</key>
@@ -1377,6 +5745,8 @@
       <key>ocircumflextilde</key>
       <integer>-165</integer>
       <key>odieresis</key>
+      <integer>-165</integer>
+      <key>odieresis.ss05</key>
       <integer>-165</integer>
       <key>ograve</key>
       <integer>-165</integer>
@@ -1390,10 +5760,14 @@
       <integer>-165</integer>
       <key>periodcentered</key>
       <integer>-103</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-103</integer>
       <key>public.kern2.A</key>
       <integer>-149</integer>
       <key>public.kern2.C</key>
       <integer>-68</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-149</integer>
       <key>public.kern2.J</key>
       <integer>-68</integer>
       <key>public.kern2.T</key>
@@ -1406,10 +5780,14 @@
       <integer>-195</integer>
       <key>public.kern2.bullet</key>
       <integer>-80</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-99</integer>
       <key>public.kern2.colon</key>
       <integer>-127</integer>
       <key>public.kern2.comma</key>
       <integer>-68</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-148</integer>
       <key>public.kern2.four</key>
       <integer>-138</integer>
       <key>public.kern2.four.subs</key>
@@ -1442,6 +5820,8 @@
       <integer>-79</integer>
       <key>scaron</key>
       <integer>-138</integer>
+      <key>schwa</key>
+      <integer>-115</integer>
     </dict>
     <key>public.kern1.Z</key>
     <dict>
@@ -1451,8 +5831,12 @@
       <integer>-127</integer>
       <key>periodcentered</key>
       <integer>-68</integer>
+      <key>periodcentered.ss05</key>
+      <integer>-68</integer>
       <key>public.kern2.C</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-50</integer>
       <key>public.kern2.guillemetleft</key>
       <integer>-68</integer>
       <key>public.kern2.hyphen</key>
@@ -1514,6 +5898,8 @@
       <integer>-160</integer>
       <key>public.kern2.C</key>
       <integer>-23</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-68</integer>
       <key>public.kern2.J</key>
       <integer>-195</integer>
       <key>public.kern2.comma</key>
@@ -1523,8 +5909,44 @@
       <key>underscore</key>
       <integer>-138</integer>
     </dict>
+    <key>public.kern1.becyrillic</key>
+    <dict>
+      <key>public.kern2.v</key>
+      <integer>-44</integer>
+      <key>public.kern2.x</key>
+      <integer>-49</integer>
+    </dict>
+    <key>public.kern1.bsmcyrillic</key>
+    <dict>
+      <key>hardsigncyrillic</key>
+      <integer>-178</integer>
+      <key>public.kern2.T</key>
+      <integer>-201</integer>
+      <key>public.kern2.V</key>
+      <integer>-201</integer>
+      <key>public.kern2.X</key>
+      <integer>-57</integer>
+      <key>public.kern2.Y</key>
+      <integer>-346</integer>
+      <key>public.kern2.dagger</key>
+      <integer>-115</integer>
+      <key>public.kern2.parenright</key>
+      <integer>-57</integer>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-144</integer>
+      <key>public.kern2.t</key>
+      <integer>-40</integer>
+      <key>public.kern2.v</key>
+      <integer>-57</integer>
+      <key>public.kern2.w</key>
+      <integer>-57</integer>
+      <key>public.kern2.x</key>
+      <integer>-46</integer>
+    </dict>
     <key>public.kern1.bullet</key>
     <dict>
+      <key>afii10044</key>
+      <integer>-149</integer>
       <key>public.kern2.A</key>
       <integer>-68</integer>
       <key>public.kern2.T</key>
@@ -1554,6 +5976,8 @@
       <integer>-172</integer>
       <key>public.kern2.a</key>
       <integer>-40</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-20</integer>
       <key>public.kern2.dagger</key>
       <integer>-68</integer>
       <key>public.kern2.emdash</key>
@@ -1585,6 +6009,8 @@
     </dict>
     <key>public.kern1.colon</key>
     <dict>
+      <key>afii10044</key>
+      <integer>-103</integer>
       <key>public.kern2.T</key>
       <integer>-68</integer>
       <key>public.kern2.V</key>
@@ -1619,6 +6045,8 @@
       <integer>-68</integer>
       <key>public.kern2.Y</key>
       <integer>-68</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-69</integer>
       <key>public.kern2.eight</key>
       <integer>-46</integer>
       <key>public.kern2.nine.1</key>
@@ -1744,6 +6172,8 @@
       <integer>80</integer>
       <key>public.kern2.A</key>
       <integer>-68</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-148</integer>
       <key>public.kern2.J</key>
       <integer>-127</integer>
       <key>public.kern2.Y</key>
@@ -1822,6 +6252,12 @@
     </dict>
     <key>public.kern1.guillemetleft</key>
     <dict>
+      <key>U-cy</key>
+      <integer>-127</integer>
+      <key>afii10044</key>
+      <integer>-138</integer>
+      <key>afii10062</key>
+      <integer>-127</integer>
       <key>public.kern2.A</key>
       <integer>-68</integer>
       <key>public.kern2.T</key>
@@ -1831,7 +6267,13 @@
     </dict>
     <key>public.kern1.guillemetright</key>
     <dict>
+      <key>Zhe-cy</key>
+      <integer>-103</integer>
+      <key>afii10044</key>
+      <integer>-138</integer>
       <key>public.kern2.A</key>
+      <integer>-68</integer>
+      <key>public.kern2.Elcyrillic</key>
       <integer>-68</integer>
       <key>public.kern2.T</key>
       <integer>-264</integer>
@@ -1870,6 +6312,12 @@
       <integer>-68</integer>
       <key>Tcommaaccent</key>
       <integer>-68</integer>
+      <key>Zhe-cy</key>
+      <integer>-219</integer>
+      <key>afii10025</key>
+      <integer>-103</integer>
+      <key>afii10044</key>
+      <integer>-138</integer>
       <key>public.kern2.A</key>
       <integer>-68</integer>
       <key>public.kern2.J</key>
@@ -1906,6 +6354,12 @@
     </dict>
     <key>public.kern1.idieresis</key>
     <dict>
+      <key>Ii-cy</key>
+      <integer>149</integer>
+      <key>Yi-cy.1</key>
+      <integer>139</integer>
+      <key>Yi-cy.1.ss05</key>
+      <integer>139</integer>
       <key>icircumflex</key>
       <integer>68</integer>
       <key>igrave</key>
@@ -1997,6 +6451,8 @@
     <dict>
       <key>public.kern2.asciicircum</key>
       <integer>-59</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-30</integer>
       <key>public.kern2.comma</key>
       <integer>30</integer>
       <key>public.kern2.eight</key>
@@ -2083,6 +6539,8 @@
       <integer>-172</integer>
       <key>public.kern2.a</key>
       <integer>-40</integer>
+      <key>public.kern2.checyrillic</key>
+      <integer>-20</integer>
       <key>public.kern2.dagger</key>
       <integer>-68</integer>
       <key>public.kern2.emdash</key>
@@ -2226,6 +6684,8 @@
       <integer>-68</integer>
       <key>public.kern2.A</key>
       <integer>-160</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-92</integer>
       <key>public.kern2.J</key>
       <integer>-334</integer>
       <key>public.kern2.comma</key>
@@ -2237,8 +6697,14 @@
     </dict>
     <key>public.kern1.quotedblbase</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-127</integer>
+      <key>afii10044</key>
+      <integer>-103</integer>
       <key>public.kern2.C</key>
       <integer>-79</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>103</integer>
       <key>public.kern2.T</key>
       <integer>-195</integer>
       <key>public.kern2.V</key>
@@ -2251,6 +6717,8 @@
       <integer>-68</integer>
       <key>public.kern2.eight.sups</key>
       <integer>-195</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>127</integer>
       <key>public.kern2.one</key>
       <integer>-138</integer>
       <key>public.kern2.quotedblleft</key>
@@ -2259,16 +6727,26 @@
       <integer>-195</integer>
       <key>public.kern2.v</key>
       <integer>-103</integer>
+      <key>tecyrillic</key>
+      <integer>-103</integer>
     </dict>
     <key>public.kern1.quotedblleft</key>
     <dict>
+      <key>afii10021</key>
+      <integer>-103</integer>
       <key>ampersand</key>
       <integer>-127</integer>
+      <key>decyrillic</key>
+      <integer>-115</integer>
       <key>public.kern2.A</key>
       <integer>-195</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-127</integer>
       <key>public.kern2.J</key>
       <integer>-299</integer>
       <key>public.kern2.comma</key>
+      <integer>-172</integer>
+      <key>public.kern2.elcyrillic</key>
       <integer>-172</integer>
       <key>public.kern2.four</key>
       <integer>-127</integer>
@@ -2285,10 +6763,16 @@
     </dict>
     <key>public.kern1.quotedblright</key>
     <dict>
+      <key>afii10021</key>
+      <integer>-80</integer>
       <key>ampersand</key>
       <integer>-138</integer>
       <key>asciitilde</key>
       <integer>-92</integer>
+      <key>decyrillic</key>
+      <integer>-115</integer>
+      <key>iacyrillic</key>
+      <integer>-68</integer>
       <key>less</key>
       <integer>-195</integer>
       <key>less.case</key>
@@ -2301,6 +6785,8 @@
       <integer>-277</integer>
       <key>public.kern2.C</key>
       <integer>-115</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-103</integer>
       <key>public.kern2.J</key>
       <integer>-253</integer>
       <key>public.kern2.a</key>
@@ -2313,6 +6799,8 @@
       <integer>-201</integer>
       <key>public.kern2.eight</key>
       <integer>-80</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-127</integer>
       <key>public.kern2.four</key>
       <integer>-195</integer>
       <key>public.kern2.guillemetleft</key>
@@ -2341,6 +6829,8 @@
       <integer>-80</integer>
       <key>public.kern2.v</key>
       <integer>29</integer>
+      <key>theta</key>
+      <integer>-138</integer>
       <key>underscore</key>
       <integer>-80</integer>
     </dict>
@@ -2366,6 +6856,8 @@
       <integer>-137</integer>
       <key>public.kern2.eight.sups</key>
       <integer>92</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-30</integer>
       <key>public.kern2.f</key>
       <integer>62</integer>
       <key>public.kern2.four.subs</key>
@@ -2459,6 +6951,8 @@
       <integer>-115</integer>
       <key>public.kern2.A</key>
       <integer>-219</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>-208</integer>
       <key>public.kern2.J</key>
       <integer>-195</integer>
       <key>public.kern2.a</key>
@@ -2493,6 +6987,8 @@
       <integer>-129</integer>
       <key>public.kern2.three</key>
       <integer>-34</integer>
+      <key>theta</key>
+      <integer>-103</integer>
       <key>underscore</key>
       <integer>-322</integer>
     </dict>
@@ -2600,9 +7096,62 @@
       <key>public.kern2.w</key>
       <integer>30</integer>
     </dict>
+    <key>public.kern1.te</key>
+    <dict>
+      <key>less</key>
+      <integer>-80</integer>
+      <key>less.case</key>
+      <integer>-80</integer>
+      <key>logicalnot</key>
+      <integer>-68</integer>
+      <key>public.kern2.A</key>
+      <integer>-80</integer>
+      <key>public.kern2.B</key>
+      <integer>32</integer>
+      <key>public.kern2.J</key>
+      <integer>-115</integer>
+      <key>public.kern2.T</key>
+      <integer>-115</integer>
+      <key>public.kern2.Z</key>
+      <integer>-68</integer>
+      <key>public.kern2.comma</key>
+      <integer>-137</integer>
+      <key>public.kern2.eight.sups</key>
+      <integer>92</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-30</integer>
+      <key>public.kern2.f</key>
+      <integer>62</integer>
+      <key>public.kern2.four.subs</key>
+      <integer>-103</integer>
+      <key>public.kern2.hyphen</key>
+      <integer>-80</integer>
+      <key>public.kern2.idieresis</key>
+      <integer>68</integer>
+      <key>public.kern2.o</key>
+      <integer>-34</integer>
+      <key>public.kern2.quotedblbase</key>
+      <integer>-160</integer>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-40</integer>
+      <key>public.kern2.quotedblright</key>
+      <integer>30</integer>
+      <key>public.kern2.slash</key>
+      <integer>-68</integer>
+      <key>public.kern2.t</key>
+      <integer>52</integer>
+      <key>public.kern2.v</key>
+      <integer>22</integer>
+      <key>public.kern2.w</key>
+      <integer>17</integer>
+      <key>public.kern2.x</key>
+      <integer>-37</integer>
+    </dict>
     <key>public.kern1.tf</key>
     <dict>
       <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
       <integer>-40</integer>
     </dict>
     <key>public.kern1.two</key>
@@ -2733,6 +7282,8 @@
       <integer>-127</integer>
       <key>ellipsis</key>
       <integer>-149</integer>
+      <key>ellipsis.ss05</key>
+      <integer>-149</integer>
       <key>less</key>
       <integer>-68</integer>
       <key>less.case</key>
@@ -2753,6 +7304,8 @@
       <integer>-80</integer>
       <key>public.kern2.comma</key>
       <integer>-89</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>-92</integer>
       <key>public.kern2.f</key>
       <integer>30</integer>
       <key>public.kern2.four.subs</key>
@@ -2825,8 +7378,12 @@
     </dict>
     <key>public.kern1.zero.subs</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-80</integer>
       <key>Tbar</key>
       <integer>-149</integer>
+      <key>afii10044</key>
+      <integer>-68</integer>
       <key>public.kern2.C</key>
       <integer>-79</integer>
       <key>public.kern2.T</key>
@@ -2846,6 +7403,32 @@
       <key>public.kern2.v</key>
       <integer>-103</integer>
     </dict>
+    <key>question</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>-50</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>question.ss05</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>-50</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
     <key>questiondown</key>
     <dict>
       <key>public.kern2.C</key>
@@ -2862,6 +7445,422 @@
       <key>public.kern2.Y</key>
       <integer>-50</integer>
     </dict>
+    <key>questiondown.case.ss05</key>
+    <dict>
+      <key>public.kern2.T</key>
+      <integer>-50</integer>
+      <key>public.kern2.V</key>
+      <integer>-20</integer>
+      <key>public.kern2.W</key>
+      <integer>-20</integer>
+      <key>public.kern2.Y</key>
+      <integer>-50</integer>
+    </dict>
+    <key>questiondown.ss05</key>
+    <dict>
+      <key>public.kern2.C</key>
+      <integer>-70</integer>
+    </dict>
+    <key>quotedbl</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblbase</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-79</integer>
+      <key>afii10035</key>
+      <integer>-79</integer>
+      <key>afii10038</key>
+      <integer>-79</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-79</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-79</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblbase.ss05</key>
+    <dict>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-79</integer>
+      <key>afii10035</key>
+      <integer>-79</integer>
+      <key>afii10038</key>
+      <integer>-79</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-79</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-79</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblleft</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>-172</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblleft.ss05</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>-172</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblright</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-115</integer>
+      <key>afii10035</key>
+      <integer>-115</integer>
+      <key>afii10038</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-115</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-92</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>-127</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-127</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quotedblright.ss05</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-115</integer>
+      <key>afii10035</key>
+      <integer>-115</integer>
+      <key>afii10038</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-115</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-92</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>-127</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-127</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quoteleft</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>-172</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quoteleft.ss05</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic.BGR</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>-172</integer>
+      <key>tecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quoteright</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-115</integer>
+      <key>afii10035</key>
+      <integer>-115</integer>
+      <key>afii10038</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-115</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-92</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>-127</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-127</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>quoteright.ss05</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>-115</integer>
+      <key>afii10035</key>
+      <integer>-115</integer>
+      <key>afii10038</key>
+      <integer>-115</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10047</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>-115</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-92</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>-127</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-127</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>semicolon</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-99</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>semicolon.ss05</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-99</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>seven</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>encyrillic</key>
+      <integer>-103</integer>
+      <key>ge-cy</key>
+      <integer>-103</integer>
+      <key>gheupturncyrillic</key>
+      <integer>-103</integer>
+      <key>gjecyrillic</key>
+      <integer>-103</integer>
+      <key>iicyrillic</key>
+      <integer>-103</integer>
+      <key>iishortcyrillic</key>
+      <integer>-103</integer>
+      <key>shacyrillic</key>
+      <integer>-103</integer>
+      <key>shchacyrillic</key>
+      <integer>-103</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni045D</key>
+      <integer>-103</integer>
+      <key>yi-cy</key>
+      <integer>184</integer>
+      <key>yi-cy.ss05</key>
+      <integer>184</integer>
+    </dict>
     <key>seven.numr</key>
     <dict>
       <key>four.numr</key>
@@ -2869,8 +7868,370 @@
       <key>public.kern2.fraction</key>
       <integer>-193</integer>
     </dict>
+    <key>shacyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>shacyrillic.BGR</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
+    </dict>
+    <key>shchacyrillic</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-20</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>13</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>13</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>shchacyrillic.BGR</key>
+    <dict>
+      <key>Ge-cy</key>
+      <integer>0</integer>
+      <key>Geupturn-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>0</integer>
+      <key>Kacyr</key>
+      <integer>0</integer>
+      <key>Kacyr.BGR</key>
+      <integer>0</integer>
+      <key>Pe-cy</key>
+      <integer>0</integer>
+      <key>Sha-cy</key>
+      <integer>0</integer>
+      <key>Shcha-cy</key>
+      <integer>0</integer>
+      <key>Softsign-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>acyrillic</key>
+      <integer>0</integer>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10018</key>
+      <integer>0</integer>
+      <key>afii10019</key>
+      <integer>0</integer>
+      <key>afii10021</key>
+      <integer>0</integer>
+      <key>afii10021.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>0</integer>
+      <key>afii10023</key>
+      <integer>0</integer>
+      <key>afii10023.ss05</key>
+      <integer>0</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10027</key>
+      <integer>0</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10030</key>
+      <integer>0</integer>
+      <key>afii10031</key>
+      <integer>0</integer>
+      <key>afii10034</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10040</key>
+      <integer>0</integer>
+      <key>afii10045</key>
+      <integer>0</integer>
+      <key>afii10048</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10052</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10055</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>afii10059</key>
+      <integer>0</integer>
+      <key>afii10061</key>
+      <integer>0</integer>
+      <key>afii10145</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-20</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-20</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-30</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>colon</key>
+      <integer>0</integer>
+      <key>colon.ss05</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>30</integer>
+      <key>comma.ss05</key>
+      <integer>30</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>dzhecyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>-30</integer>
+      <key>efcyrillic</key>
+      <integer>-30</integer>
+      <key>eight</key>
+      <integer>-20</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>emcyrillic</key>
+      <integer>0</integer>
+      <key>encyrillic</key>
+      <integer>0</integer>
+      <key>ercyrillic</key>
+      <integer>0</integer>
+      <key>ereversedcyrillic</key>
+      <integer>-30</integer>
+      <key>escyrillic</key>
+      <integer>-30</integer>
+      <key>exclam</key>
+      <integer>0</integer>
+      <key>exclam.ss05</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>four</key>
+      <integer>-50</integer>
+      <key>ge-cy</key>
+      <integer>0</integer>
+      <key>ge-cy.BGR</key>
+      <integer>0</integer>
+      <key>gheupturncyrillic</key>
+      <integer>0</integer>
+      <key>gjecyrillic</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>0</integer>
+      <key>icyrillic.ss05</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>-30</integer>
+      <key>iicyrillic</key>
+      <integer>0</integer>
+      <key>iicyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iishortcyrillic</key>
+      <integer>0</integer>
+      <key>iishortcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>-30</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-30</integer>
+      <key>iucyrillic</key>
+      <integer>0</integer>
+      <key>iucyrillic.BGR</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>14</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>14</integer>
+      <key>kacyrillic</key>
+      <integer>0</integer>
+      <key>kacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>kjecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>-30</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
+      <key>parenright</key>
+      <integer>0</integer>
+      <key>pecyrillic</key>
+      <integer>0</integer>
+      <key>pecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>30</integer>
+      <key>period.ss05</key>
+      <integer>30</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>shacyrillic</key>
+      <integer>0</integer>
+      <key>shacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>shchacyrillic</key>
+      <integer>0</integer>
+      <key>shchacyrillic.BGR</key>
+      <integer>0</integer>
+      <key>six</key>
+      <integer>-20</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>tecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>three</key>
+      <integer>0</integer>
+      <key>tsecyrillic</key>
+      <integer>0</integer>
+      <key>tsecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>two</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>0</integer>
+      <key>uni040D</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-30</integer>
+      <key>uni045D</key>
+      <integer>0</integer>
+      <key>uni045D.BGR</key>
+      <integer>0</integer>
+      <key>vecyrillic.BGR</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>zecyrillic</key>
+      <integer>-30</integer>
+      <key>zecyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>zero</key>
+      <integer>-20</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
     <key>six</key>
     <dict>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10057</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ecyrillic</key>
+      <integer>0</integer>
+      <key>escyrillic</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>0</integer>
+      <key>ocyrillic</key>
+      <integer>0</integer>
       <key>one.foot</key>
       <integer>-15</integer>
       <key>public.kern2.comma</key>
@@ -2881,8 +8242,65 @@
       <integer>40</integer>
       <key>public.kern2.quotedblbase</key>
       <integer>-92</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
       <key>underscore</key>
       <integer>-92</integer>
+      <key>uni0450</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>slash</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>0</integer>
+      <key>Tshe-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy</key>
+      <integer>0</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>uni0450</key>
+      <integer>-99</integer>
+      <key>yi-cy</key>
+      <integer>24</integer>
+      <key>yi-cy.ss05</key>
+      <integer>24</integer>
+    </dict>
+    <key>softsigncyrillic</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-99</integer>
+    </dict>
+    <key>softsigncyrillic.BGR</key>
+    <dict>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
     </dict>
     <key>t</key>
     <dict>
@@ -2891,18 +8309,203 @@
       <key>t</key>
       <integer>-47</integer>
     </dict>
+    <key>tecyrillic</key>
+    <dict>
+      <key>acyrillic.1</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>-40</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-34</integer>
+      <key>elcyrillic</key>
+      <integer>-60</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>guillemetright</key>
+      <integer>0</integer>
+      <key>guilsinglright</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>iecyrillic</key>
+      <integer>-34</integer>
+      <key>iocyrillic</key>
+      <integer>-34</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>-34</integer>
+      <key>khacyrillic</key>
+      <integer>-37</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
+      <key>public.kern2.quotedblbase</key>
+      <integer>-149</integer>
+      <key>ucyrillic</key>
+      <integer>22</integer>
+      <key>uni0450</key>
+      <integer>-34</integer>
+      <key>ushortcyrillic</key>
+      <integer>22</integer>
+      <key>zhecyrillic</key>
+      <integer>-37</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>-37</integer>
+    </dict>
+    <key>tecyrillic.BGR</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+    </dict>
+    <key>theta</key>
+    <dict>
+      <key>public.kern2.quotedblleft</key>
+      <integer>-127</integer>
+    </dict>
+    <key>three</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
     <key>three.numr</key>
     <dict>
       <key>public.kern2.fraction</key>
       <integer>-29</integer>
+    </dict>
+    <key>tsecyrillic</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>-20</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>24</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>24</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>tsecyrillic.BGR</key>
+    <dict>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10017</key>
+      <integer>0</integer>
+      <key>afii10029.BGR</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>checyrillic.BGR</key>
+      <integer>-30</integer>
+      <key>elcyrillic.BGR</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>24</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>24</integer>
+      <key>khacyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>0</integer>
+      <key>zhecyrillic</key>
+      <integer>0</integer>
+      <key>zhecyrillic.BGR</key>
+      <integer>0</integer>
+    </dict>
+    <key>tshecyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+    </dict>
+    <key>two</key>
+    <dict>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
     </dict>
     <key>two.numr</key>
     <dict>
       <key>public.kern2.fraction</key>
       <integer>30</integer>
     </dict>
+    <key>ucyrillic</key>
+    <dict>
+      <key>acyrillic</key>
+      <integer>-40</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-37</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-37</integer>
+    </dict>
     <key>underscore</key>
     <dict>
+      <key>Che-cy</key>
+      <integer>-219</integer>
+      <key>afii10044</key>
+      <integer>-103</integer>
       <key>five</key>
       <integer>-92</integer>
       <key>nine</key>
@@ -2911,6 +8514,8 @@
       <integer>68</integer>
       <key>public.kern2.C</key>
       <integer>-80</integer>
+      <key>public.kern2.Elcyrillic</key>
+      <integer>115</integer>
       <key>public.kern2.T</key>
       <integer>-115</integer>
       <key>public.kern2.U</key>
@@ -2921,6 +8526,8 @@
       <integer>-138</integer>
       <key>public.kern2.eight</key>
       <integer>-92</integer>
+      <key>public.kern2.elcyrillic</key>
+      <integer>92</integer>
       <key>public.kern2.four</key>
       <integer>-115</integer>
       <key>public.kern2.i</key>
@@ -2944,6 +8551,105 @@
       <key>tenge</key>
       <integer>-103</integer>
     </dict>
+    <key>uni0400</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketright</key>
+      <integer>0</integer>
+      <key>comma</key>
+      <integer>0</integer>
+      <key>comma.ss05</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>0</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>0</integer>
+      <key>quoteleft</key>
+      <integer>0</integer>
+      <key>quoteleft.ss05</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>uni040D</key>
+    <dict>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
+    <key>uni0450</key>
+    <dict>
+      <key>elcyrillic.BGR</key>
+      <integer>-68</integer>
+    </dict>
+    <key>uni045D</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-80</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+    </dict>
+    <key>uni045D.BGR</key>
+    <dict>
+      <key>quotedblleft</key>
+      <integer>-80</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-80</integer>
+      <key>quoteleft</key>
+      <integer>-80</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-80</integer>
+    </dict>
     <key>uni20BD</key>
     <dict>
       <key>public.kern2.comma</key>
@@ -2953,7 +8659,105 @@
       <key>underscore</key>
       <integer>-103</integer>
     </dict>
+    <key>ushortcyrillic</key>
+    <dict>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>vecyrillic</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>afii10058</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-40</integer>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>dzecyrillic</key>
+      <integer>0</integer>
+      <key>elcyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-80</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>quotedblbase</key>
+      <integer>-30</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>-30</integer>
+      <key>quotedblleft</key>
+      <integer>-103</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-103</integer>
+      <key>quoteleft</key>
+      <integer>-103</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-103</integer>
+      <key>tecyrillic</key>
+      <integer>-80</integer>
+      <key>ucyrillic</key>
+      <integer>-40</integer>
+    </dict>
+    <key>vecyrillic.BGR</key>
+    <dict>
+      <key>Te-cy</key>
+      <integer>-115</integer>
+      <key>Tshe-cy</key>
+      <integer>-115</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>-115</integer>
+      <key>afii10051</key>
+      <integer>-115</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-87</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-87</integer>
+      <key>quoteleft</key>
+      <integer>-87</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-87</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+    </dict>
     <key>ydotbelow</key>
+    <dict>
+      <key>public.kern2.comma</key>
+      <integer>-89</integer>
+    </dict>
+    <key>ydotbelow.ss05</key>
     <dict>
       <key>public.kern2.comma</key>
       <integer>-89</integer>
@@ -2963,12 +8767,316 @@
       <key>public.kern2.i</key>
       <integer>68</integer>
     </dict>
+    <key>yericyrillic</key>
+    <dict>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+    </dict>
+    <key>yi-cy</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>149</integer>
+      <key>Te-cy</key>
+      <integer>184</integer>
+      <key>Tshe-cy</key>
+      <integer>184</integer>
+      <key>Yi-cy</key>
+      <integer>40</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>40</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>119</integer>
+      <key>afii10023</key>
+      <integer>119</integer>
+      <key>afii10023.ss05</key>
+      <integer>119</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>184</integer>
+      <key>afii10047</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>184</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>asterisk</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>bracketleft</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>119</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>1</integer>
+      <key>icyrillic.ss05</key>
+      <integer>1</integer>
+      <key>iocyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>129</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>129</integer>
+      <key>nine</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>92</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>184</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>three</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>119</integer>
+      <key>two</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>119</integer>
+      <key>uni0450</key>
+      <integer>0</integer>
+      <key>ushortcyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>126</integer>
+      <key>yi-cy.ss05</key>
+      <integer>126</integer>
+      <key>zero</key>
+      <integer>0</integer>
+    </dict>
+    <key>yi-cy.ss05</key>
+    <dict>
+      <key>Che-cy</key>
+      <integer>0</integer>
+      <key>Ii-cy</key>
+      <integer>149</integer>
+      <key>Te-cy</key>
+      <integer>184</integer>
+      <key>Tshe-cy</key>
+      <integer>184</integer>
+      <key>Yi-cy</key>
+      <integer>40</integer>
+      <key>Yi-cy.ss05</key>
+      <integer>40</integer>
+      <key>Zhe-cy</key>
+      <integer>0</integer>
+      <key>Zhe-cy.BGR</key>
+      <integer>0</integer>
+      <key>afii10022</key>
+      <integer>119</integer>
+      <key>afii10023</key>
+      <integer>119</integer>
+      <key>afii10023.ss05</key>
+      <integer>119</integer>
+      <key>afii10025</key>
+      <integer>0</integer>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10039</key>
+      <integer>0</integer>
+      <key>afii10044</key>
+      <integer>184</integer>
+      <key>afii10047</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10051</key>
+      <integer>184</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>ampersand</key>
+      <integer>0</integer>
+      <key>asterisk</key>
+      <integer>0</integer>
+      <key>becyrillic</key>
+      <integer>0</integer>
+      <key>becyrillic.SRB</key>
+      <integer>0</integer>
+      <key>bracketleft</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>119</integer>
+      <key>eight</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>five</key>
+      <integer>0</integer>
+      <key>icyrillic</key>
+      <integer>1</integer>
+      <key>icyrillic.ss05</key>
+      <integer>1</integer>
+      <key>iocyrillic</key>
+      <integer>0</integer>
+      <key>iocyrillic.ss05</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>129</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>129</integer>
+      <key>nine</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>92</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
+      <key>seven</key>
+      <integer>184</integer>
+      <key>six</key>
+      <integer>0</integer>
+      <key>three</key>
+      <integer>0</integer>
+      <key>tshecyrillic</key>
+      <integer>119</integer>
+      <key>two</key>
+      <integer>0</integer>
+      <key>uni0400</key>
+      <integer>119</integer>
+      <key>uni0450</key>
+      <integer>0</integer>
+      <key>ushortcyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>126</integer>
+      <key>yi-cy.ss05</key>
+      <integer>126</integer>
+      <key>zero</key>
+      <integer>0</integer>
+    </dict>
+    <key>zecyrillic</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10054</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-40</integer>
+      <key>comma</key>
+      <integer>-40</integer>
+      <key>comma.ss05</key>
+      <integer>-40</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>emdash</key>
+      <integer>0</integer>
+      <key>endash</key>
+      <integer>0</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-80</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>period</key>
+      <integer>-40</integer>
+      <key>period.ss05</key>
+      <integer>-40</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>quotedblleft</key>
+      <integer>-92</integer>
+      <key>quotedblleft.ss05</key>
+      <integer>-92</integer>
+      <key>quoteleft</key>
+      <integer>-92</integer>
+      <key>quoteleft.ss05</key>
+      <integer>-92</integer>
+      <key>tecyrillic</key>
+      <integer>-80</integer>
+    </dict>
+    <key>zecyrillic.BGR</key>
+    <dict>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic</key>
+      <integer>0</integer>
+      <key>jecyrillic.ss05</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+    </dict>
     <key>zero</key>
+    <dict>
+      <key>afii10032</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>djecyrillic</key>
+      <integer>0</integer>
+      <key>one.foot</key>
+      <integer>-15</integer>
+      <key>tshecyrillic</key>
+      <integer>0</integer>
+      <key>yi-cy</key>
+      <integer>0</integer>
+      <key>yi-cy.ss05</key>
+      <integer>0</integer>
+    </dict>
+    <key>zero.dot</key>
     <dict>
       <key>one.foot</key>
       <integer>-15</integer>
     </dict>
-    <key>zero.dot</key>
+    <key>zero.dot.ss05</key>
     <dict>
       <key>one.foot</key>
       <integer>-15</integer>
@@ -2977,6 +9085,74 @@
     <dict>
       <key>one.foot</key>
       <integer>-15</integer>
+    </dict>
+    <key>zhecyrillic</key>
+    <dict>
+      <key>acyrillic</key>
+      <integer>-30</integer>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10035</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>checyrillic</key>
+      <integer>-50</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-49</integer>
+      <key>hardsigncyrillic</key>
+      <integer>-70</integer>
+      <key>hyphen</key>
+      <integer>-99</integer>
+      <key>hyphennobreak</key>
+      <integer>-99</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
+      <key>tecyrillic</key>
+      <integer>-70</integer>
+    </dict>
+    <key>zhecyrillic.BGR</key>
+    <dict>
+      <key>afii10029</key>
+      <integer>0</integer>
+      <key>afii10038</key>
+      <integer>0</integer>
+      <key>afii10049</key>
+      <integer>0</integer>
+      <key>afii10053</key>
+      <integer>0</integer>
+      <key>decyrillic</key>
+      <integer>0</integer>
+      <key>decyrillic.BGR</key>
+      <integer>-49</integer>
+      <key>iacyrillic</key>
+      <integer>0</integer>
+      <key>ljecyrillic</key>
+      <integer>0</integer>
+      <key>quotedblbase</key>
+      <integer>0</integer>
+      <key>quotedblbase.ss05</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>0</integer>
+      <key>semicolon.ss05</key>
+      <integer>0</integer>
     </dict>
   </dict>
 </plist>

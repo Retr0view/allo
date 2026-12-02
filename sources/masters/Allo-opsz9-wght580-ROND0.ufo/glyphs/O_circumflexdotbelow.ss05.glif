@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ocircumflexdotbelow.ss05" format="2">
+  <advance width="1575.92"/>
+  <anchor x="799.6" y="0.0" name="bottom"/>
+  <anchor x="799.6" y="745.0" name="center"/>
+  <anchor x="1486.28" y="744.0" name="ogonek"/>
+  <anchor x="259.92" y="1490.0" name="tonos"/>
+  <anchor x="788.6" y="1938.64" name="top"/>
+  <anchor x="809.6" y="1510.0" name="tophorn"/>
+  <outline>
+    <component base="O"/>
+    <component base="circumflexcomb" xOffset="345.92" yOffset="372.0"/>
+    <component base="dotbelow.ss05" xOffset="523.2"/>
+  </outline>
+</glyph>

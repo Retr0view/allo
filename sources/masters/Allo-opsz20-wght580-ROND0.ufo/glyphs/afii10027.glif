@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10027" format="2">
+  <advance width="1488.76"/>
+  <unicode hex="0419"/>
+  <anchor x="742.2" y="0.0" name="bottom"/>
+  <anchor x="1361.84" y="0.0" name="lfthook"/>
+  <anchor x="125.92" y="0.0" name="lfthook2"/>
+  <anchor x="741.56" y="1935.92" name="top"/>
+  <anchor x="1342.64" y="0.0" name="cyrtic"/>
+  <outline>
+    <component base="Ii-cy"/>
+    <component base="brevecomb" xOffset="334.24" yOffset="393.0"/>
+  </outline>
+</glyph>

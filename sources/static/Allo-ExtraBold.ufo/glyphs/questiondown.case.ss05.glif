@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="questiondown.case.ss05" format="2">
+  <advance width="1157.56"/>
+  <outline>
+    <component base="questiondown.ss05" yOffset="378.08"/>
+  </outline>
+</glyph>

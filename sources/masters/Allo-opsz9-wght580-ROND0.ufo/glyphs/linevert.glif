@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="linevert" format="2">
+  <advance width="407.24"/>
+  <unicode hex="02C8"/>
+  <outline>
+    <contour>
+      <point x="291.64" y="1572.16"/>
+      <point x="291.64" y="1572.16"/>
+      <point x="291.64" y="1572.16" type="curve"/>
+      <point x="291.64" y="1572.16"/>
+      <point x="115.6" y="1572.16"/>
+      <point x="115.6" y="1572.16" type="curve"/>
+      <point x="115.6" y="1572.16"/>
+      <point x="115.6" y="1572.16"/>
+      <point x="115.6" y="1572.16" type="curve"/>
+      <point x="115.6" y="1144.16" type="line"/>
+      <point x="115.6" y="1144.16"/>
+      <point x="115.6" y="1144.16"/>
+      <point x="115.6" y="1144.16" type="curve"/>
+      <point x="115.6" y="1144.16"/>
+      <point x="291.64" y="1144.16"/>
+      <point x="291.64" y="1144.16" type="curve"/>
+      <point x="291.64" y="1144.16"/>
+      <point x="291.64" y="1144.16"/>
+      <point x="291.64" y="1144.16" type="curve"/>
+      <point x="291.64" y="1572.16" type="line"/>
+    </contour>
+  </outline>
+</glyph>

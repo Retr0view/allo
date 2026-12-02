@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Uhorndotbelow.ss05" format="2">
+  <advance width="1530.0"/>
+  <anchor x="729.0" y="0.0" name="bottom"/>
+  <anchor x="1274.6666666666667" y="505.0" name="ogonek"/>
+  <anchor x="798.6666666666666" y="0.0" name="right"/>
+  <anchor x="1180.6666666666667" y="1490.0" name="rtophorn"/>
+  <anchor x="729.0" y="1490.0" name="top"/>
+  <outline>
+    <component base="Uhorn"/>
+    <component base="dotbelow.ss05" xOffset="534.0"/>
+  </outline>
+</glyph>

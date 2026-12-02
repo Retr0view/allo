@@ -8,6 +8,10 @@
     <string>anticlockwiseO_penC_ircleA_rrow.glif</string>
     <key>at</key>
     <string>at.glif</string>
+    <key>becyrillic</key>
+    <string>becyrillic.glif</string>
+    <key>brevecomb</key>
+    <string>brevecomb.glif</string>
     <key>brokenCircleNorthWestArrow</key>
     <string>brokenC_ircleN_orthW_estA_rrow.glif</string>
     <key>cedi</key>
@@ -20,8 +24,12 @@
     <string>e.sups.glif</string>
     <key>eogonek</key>
     <string>eogonek.glif</string>
+    <key>ge-cy.BGR</key>
+    <string>ge-cy.B_G_R_.glif</string>
     <key>guarani</key>
     <string>guarani.glif</string>
+    <key>largerighthook</key>
+    <string>largerighthook.glif</string>
     <key>lari</key>
     <string>lari.glif</string>
     <key>ogonek.e</key>
@@ -38,5 +46,7 @@
     <string>tbar.glif</string>
     <key>uni20BA</key>
     <string>uni20B_A_.glif</string>
+    <key>upsilonlatin</key>
+    <string>upsilonlatin.glif</string>
   </dict>
 </plist>

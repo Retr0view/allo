@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="elcyrillic.BGR" format="2">
+  <advance width="1157"/>
+  <anchor x="578" y="1118" name="top"/>
+  <anchor x="578" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="672" y="1118"/>
+      <point x="672" y="1118"/>
+      <point x="672" y="1118" type="curve"/>
+      <point x="672" y="1118"/>
+      <point x="485" y="1118"/>
+      <point x="485" y="1118" type="curve"/>
+      <point x="485" y="1118"/>
+      <point x="485" y="1118"/>
+      <point x="485" y="1118" type="curve"/>
+      <point x="62" y="0" type="line"/>
+      <point x="62" y="0"/>
+      <point x="62" y="0"/>
+      <point x="62" y="0" type="curve"/>
+      <point x="62" y="0"/>
+      <point x="257" y="1.4721557306529575e-15"/>
+      <point x="257" y="1.4721557306529575e-15" type="curve"/>
+      <point x="257" y="1.4721557306529575e-15"/>
+      <point x="257" y="1.4721557306529575e-15"/>
+      <point x="257" y="1.4721557306529575e-15" type="curve"/>
+      <point x="493" y="663" type="line"/>
+      <point x="517.76" y="732.79"/>
+      <point x="545.91" y="827.36"/>
+      <point x="577.85" y="933.61" type="curve"/>
+      <point x="609.07" y="829.75"/>
+      <point x="637.92" y="735.27"/>
+      <point x="664" y="663" type="curve"/>
+      <point x="900" y="0" type="line"/>
+      <point x="900" y="0"/>
+      <point x="900" y="0"/>
+      <point x="900" y="0" type="curve"/>
+      <point x="900" y="0"/>
+      <point x="1095" y="2.48245868306185e-15"/>
+      <point x="1095" y="2.48245868306185e-15" type="curve"/>
+      <point x="1095" y="2.48245868306185e-15"/>
+      <point x="1095" y="2.48245868306185e-15"/>
+      <point x="1095" y="2.48245868306185e-15" type="curve"/>
+      <point x="672" y="1118" type="line"/>
+    </contour>
+  </outline>
+</glyph>

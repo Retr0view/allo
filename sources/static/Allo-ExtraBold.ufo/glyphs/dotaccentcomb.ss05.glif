@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotaccentcomb.ss05" format="2">
+  <anchor x="301.36" y="1118.0" name="_top"/>
+  <anchor x="301.36" y="1585.3600000000001" name="top"/>
+  <outline>
+    <contour>
+      <point x="400.76" y="1248.56"/>
+      <point x="480.32" y="1323.6"/>
+      <point x="480.32" y="1416.96" type="curve" smooth="yes"/>
+      <point x="480.32" y="1510.32"/>
+      <point x="400.76" y="1585.3600000000001"/>
+      <point x="301.36" y="1585.3600000000001" type="curve" smooth="yes"/>
+      <point x="203.2" y="1585.3600000000001"/>
+      <point x="122.88" y="1510.32"/>
+      <point x="122.88" y="1416.96" type="curve" smooth="yes"/>
+      <point x="122.88" y="1323.6"/>
+      <point x="203.2" y="1248.56"/>
+      <point x="301.36" y="1248.56" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

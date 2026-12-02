@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pecyrillicturn" format="2">
+  <advance width="1271"/>
+  <unicode hex="EED3"/>
+  <anchor x="1176" y="0" name="cyrtic"/>
+  <anchor x="635" y="0" name="cyrtic_center"/>
+  <outline>
+    <contour>
+      <point x="93" y="0"/>
+      <point x="93" y="0"/>
+      <point x="93.01" y="0" type="curve"/>
+      <point x="1177.99" y="0" type="line"/>
+      <point x="1178" y="0"/>
+      <point x="1178" y="0"/>
+      <point x="1178" y="0.01" type="curve"/>
+      <point x="1178" y="1118" type="line"/>
+      <point x="1178" y="1118"/>
+      <point x="1178" y="1118"/>
+      <point x="1178" y="1118" type="curve"/>
+      <point x="1178" y="1118"/>
+      <point x="780" y="1118"/>
+      <point x="780" y="1118" type="curve"/>
+      <point x="780" y="1118"/>
+      <point x="780" y="1118"/>
+      <point x="780" y="1118" type="curve"/>
+      <point x="780" y="300" type="line"/>
+      <point x="491" y="300" type="line"/>
+      <point x="491" y="1118" type="line"/>
+      <point x="491" y="1118"/>
+      <point x="491" y="1118"/>
+      <point x="491" y="1118" type="curve"/>
+      <point x="491" y="1118"/>
+      <point x="93" y="1118"/>
+      <point x="93" y="1118" type="curve"/>
+      <point x="93" y="1118"/>
+      <point x="93" y="1118"/>
+      <point x="93" y="1118" type="curve"/>
+      <point x="93" y="0.01" type="line"/>
+    </contour>
+  </outline>
+</glyph>

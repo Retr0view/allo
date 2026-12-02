@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Softsign-cy" format="2">
+  <advance width="1291.8"/>
+  <unicode hex="042C"/>
+  <anchor x="330.44" y="1197.08" name="cross"/>
+  <anchor x="631.16" y="1490.0" name="top"/>
+  <outline>
+    <contour>
+      <point x="390.84" y="1368.5732000325233" type="line"/>
+      <point x="390.46219421511915" y="1452.2953087205608"/>
+      <point x="327.6310102152615" y="1509.1274160228893"/>
+      <point x="259.0600054942353" y="1508.2600000306825" type="curve"/>
+      <point x="259.0600054942353" y="1508.2600000306825"/>
+      <point x="259.0600054942353" y="1508.2600000306825"/>
+      <point x="259.0600054942353" y="1508.2600000306825" type="curve"/>
+      <point x="192.19147101035185" y="1507.414120107803"/>
+      <point x="127.35093707085562" y="1453.7647813844067"/>
+      <point x="127.28" y="1368.5732000325233" type="curve"/>
+      <point x="127.28" y="184.3512" type="line"/>
+      <point x="127.28" y="48.176399999999994"/>
+      <point x="175.4564" y="0.0"/>
+      <point x="311.6312" y="0.0" type="curve"/>
+      <point x="697.8" y="0.0" type="line"/>
+      <point x="1008.44" y="0.0"/>
+      <point x="1223.76" y="196.28"/>
+      <point x="1223.76" y="477.44" type="curve"/>
+      <point x="1223.76" y="750.48"/>
+      <point x="1005.2" y="941.84"/>
+      <point x="690.24" y="941.84" type="curve"/>
+      <point x="390.84" y="941.84" type="line"/>
+    </contour>
+    <contour>
+      <point x="684.72" y="722.4" type="line"/>
+      <point x="849.2" y="722.4"/>
+      <point x="964.0" y="623.44"/>
+      <point x="964.0" y="479.52" type="curve"/>
+      <point x="964.0" y="327.48"/>
+      <point x="849.2" y="222.04"/>
+      <point x="684.72" y="222.04" type="curve"/>
+      <point x="390.84" y="222.04" type="line"/>
+      <point x="390.84" y="722.4" type="line"/>
+    </contour>
+  </outline>
+</glyph>

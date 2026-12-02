@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lcommaaccent.ss05" format="2">
+  <advance width="1123.72"/>
+  <anchor x="591.04" y="0.0" name="bottom"/>
+  <anchor x="361.24" y="745.0" name="cross"/>
+  <anchor x="587.44" y="823.36" name="dot"/>
+  <anchor x="629.4" y="1490.0" name="raccent"/>
+  <anchor x="264.44" y="1490.0" name="top"/>
+  <outline>
+    <component base="L"/>
+    <component base="commaaccent.ss05" xOffset="326.32"/>
+  </outline>
+</glyph>

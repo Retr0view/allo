@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Udieresis.ss05" format="2">
+  <advance width="1445.56"/>
+  <anchor x="723.24" y="0.0" name="bottom"/>
+  <anchor x="1320.56" y="516.72" name="ogonek"/>
+  <anchor x="822.72" y="0.0" name="right"/>
+  <anchor x="1058.16" y="1490.0" name="rtophorn"/>
+  <anchor x="723.6" y="1926.16" name="top"/>
+  <outline>
+    <component base="U"/>
+    <component base="dieresiscomb.ss05" xOffset="128.56" yOffset="393.0"/>
+  </outline>
+</glyph>

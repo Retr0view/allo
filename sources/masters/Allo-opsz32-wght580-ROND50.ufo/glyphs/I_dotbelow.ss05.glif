@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotbelow.ss05" format="2">
+  <advance width="465.64"/>
+  <anchor x="233.0" y="0.0" name="bottom"/>
+  <anchor x="233.0" y="775.2" name="cross"/>
+  <anchor x="364.12" y="0.0" name="ogonek"/>
+  <anchor x="383.36" y="0.0" name="right"/>
+  <anchor x="101.88" y="1490.0" name="tonos"/>
+  <anchor x="233.0" y="1490.0" name="top"/>
+  <outline>
+    <component base="I"/>
+    <component base="dotbelow.ss05" xOffset="5.120000000000001"/>
+  </outline>
+</glyph>

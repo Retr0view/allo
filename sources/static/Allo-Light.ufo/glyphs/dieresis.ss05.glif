@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresis.ss05" format="2">
+  <advance width="1177.3333333333335"/>
+  <anchor x="588.6666666666667" y="1118.0" name="_top"/>
+  <anchor x="588.6666666666667" y="1514.3333333333335" name="top"/>
+  <outline>
+    <component base="dieresiscomb.ss05"/>
+  </outline>
+</glyph>

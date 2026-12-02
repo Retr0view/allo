@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Kacyr.BGR" format="2">
+  <advance width="1416"/>
+  <anchor x="726" y="0" name="bottom"/>
+  <anchor x="726" y="1490" name="top"/>
+  <outline>
+    <component base="K"/>
+  </outline>
+</glyph>

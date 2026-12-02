@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="edotbelow.ss05" format="2">
+  <advance width="1189"/>
+  <anchor x="599" y="0" name="bottom"/>
+  <anchor x="606" y="0" name="cedilla"/>
+  <anchor x="1144" y="320" name="ogonek"/>
+  <anchor x="599" y="1097" name="top"/>
+  <outline>
+    <component base="e"/>
+    <component base="dotbelow.ss05" xOffset="282"/>
+  </outline>
+</glyph>

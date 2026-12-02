@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni045D.BGR" format="2">
+  <advance width="1126.2"/>
+  <anchor x="576.68" y="0.0" name="bottom"/>
+  <anchor x="1036.24" y="0.0" name="ogonek"/>
+  <anchor x="783.16" y="1056.0" name="rtophorn"/>
+  <anchor x="563.28" y="1496.12" name="top"/>
+  <outline>
+    <component base="iicyrillic.BGR"/>
+    <component base="gravecomb" xOffset="203.64"/>
+  </outline>
+</glyph>

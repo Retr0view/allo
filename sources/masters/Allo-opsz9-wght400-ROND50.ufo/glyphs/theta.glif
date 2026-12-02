@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="theta" format="2">
+  <advance width="1277"/>
+  <unicode hex="03B8"/>
+  <outline>
+    <contour>
+      <point x="938.0" y="-24.0"/>
+      <point x="1147.0" y="279.0"/>
+      <point x="1147.0" y="711.0" type="curve"/>
+      <point x="1147.0" y="779.0" type="line"/>
+      <point x="1147.0" y="1211.0"/>
+      <point x="938.0" y="1514.0"/>
+      <point x="638.0" y="1514.0" type="curve"/>
+      <point x="339.0" y="1514.0"/>
+      <point x="130.0" y="1211.0"/>
+      <point x="130.0" y="779.0" type="curve"/>
+      <point x="130.0" y="711.0" type="line"/>
+      <point x="130.0" y="279.0"/>
+      <point x="339.0" y="-24.0"/>
+      <point x="638.0" y="-24.0" type="curve"/>
+    </contour>
+    <contour>
+      <point x="310.02606201171875" y="820.0" type="line"/>
+      <point x="312.130859375" y="1142.4859619140625"/>
+      <point x="441.6192626953125" y="1353.0"/>
+      <point x="638.0" y="1353.0" type="curve"/>
+      <point x="835.37255859375" y="1353.0"/>
+      <point x="964.8690795898438" y="1142.4859619140625"/>
+      <point x="966.9739379882812" y="820.0" type="curve"/>
+      <point x="966.9739379882812" y="820.0" type="line"/>
+      <point x="310.02606201171875" y="820.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="441.6192626953125" y="137.0"/>
+      <point x="312.130859375" y="347.5140686035156"/>
+      <point x="310.02606201171875" y="670.0" type="curve"/>
+      <point x="310.02606201171875" y="670.0" type="line"/>
+      <point x="966.9739379882812" y="670.0" type="line"/>
+      <point x="966.9739379882812" y="670.0" type="line"/>
+      <point x="964.8690795898438" y="347.5140686035156"/>
+      <point x="835.37255859375" y="137.0"/>
+      <point x="638.0" y="137.0" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

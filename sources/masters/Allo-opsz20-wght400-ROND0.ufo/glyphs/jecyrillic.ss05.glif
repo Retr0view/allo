@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="jecyrillic.ss05" format="2">
+  <advance width="442"/>
+  <anchor x="447" y="0" name="_right"/>
+  <anchor x="165" y="-458" name="bottom"/>
+  <anchor x="220" y="649" name="cross"/>
+  <anchor x="221" y="1564" name="top"/>
+  <outline>
+    <component base="j.ss05"/>
+  </outline>
+</glyph>

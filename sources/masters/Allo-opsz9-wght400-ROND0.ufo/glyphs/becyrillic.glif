@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="becyrillic" format="2">
+  <advance width="1221"/>
+  <unicode hex="0431"/>
+  <anchor x="598" y="1476" name="top"/>
+  <outline>
+    <contour>
+      <point x="896" y="-24"/>
+      <point x="1110" y="219"/>
+      <point x="1110" y="532" type="curve"/>
+      <point x="1110" y="832"/>
+      <point x="919" y="1066"/>
+      <point x="681" y="1066" type="curve"/>
+      <point x="497" y="1066"/>
+      <point x="321" y="929"/>
+      <point x="261" y="771" type="curve"/>
+      <point x="256" y="771" type="line"/>
+      <point x="281" y="1080"/>
+      <point x="450" y="1271"/>
+      <point x="702" y="1280" type="curve"/>
+      <point x="858" y="1287"/>
+      <point x="971.0289427358646" y="1340.0128871583945"/>
+      <point x="1024" y="1415" type="curve"/>
+      <point x="1024" y="1415"/>
+      <point x="1024" y="1415"/>
+      <point x="1024" y="1415" type="curve"/>
+      <point x="1024" y="1415"/>
+      <point x="944" y="1490"/>
+      <point x="944" y="1490" type="curve"/>
+      <point x="944" y="1490"/>
+      <point x="944" y="1490"/>
+      <point x="944" y="1490" type="curve"/>
+      <point x="893.805309903324" y="1457.7898605079292"/>
+      <point x="810" y="1434"/>
+      <point x="702" y="1430" type="curve"/>
+      <point x="344" y="1418"/>
+      <point x="112" y="1085"/>
+      <point x="112" y="580" type="curve"/>
+      <point x="112" y="542" type="line"/>
+      <point x="112" y="208"/>
+      <point x="333" y="-24"/>
+      <point x="616" y="-24" type="curve"/>
+    </contour>
+    <contour>
+      <point x="423" y="134"/>
+      <point x="290" y="299"/>
+      <point x="290" y="514" type="curve"/>
+      <point x="290" y="740"/>
+      <point x="433" y="908"/>
+      <point x="627" y="908" type="curve"/>
+      <point x="810" y="908"/>
+      <point x="931" y="751"/>
+      <point x="931" y="523" type="curve"/>
+      <point x="931" y="292"/>
+      <point x="804" y="134"/>
+      <point x="618" y="134" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

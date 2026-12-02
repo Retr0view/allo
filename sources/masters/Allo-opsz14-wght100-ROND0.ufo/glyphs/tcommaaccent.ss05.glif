@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tcommaaccent.ss05" format="2">
+  <advance width="543"/>
+  <anchor x="140" y="1526" name="raccent"/>
+  <outline>
+    <component base="t"/>
+    <component base="commaaccent.ss05" xOffset="30"/>
+  </outline>
+</glyph>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ydieresis.ss05" format="2">
+  <advance width="1157"/>
+  <anchor x="856" y="0" name="bottom"/>
+  <anchor x="668" y="0" name="ogonek"/>
+  <anchor x="579" y="1538" name="top"/>
+  <outline>
+    <component base="y"/>
+    <component base="dieresiscomb.ss05" xOffset="-12"/>
+  </outline>
+</glyph>

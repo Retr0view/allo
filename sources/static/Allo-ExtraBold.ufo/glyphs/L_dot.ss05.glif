@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ldot.ss05" format="2">
+  <advance width="1172.6399999999999"/>
+  <anchor x="602.64" y="0.0" name="bottom"/>
+  <anchor x="363.44" y="745.0" name="cross"/>
+  <anchor x="605.04" y="854.0" name="dot"/>
+  <anchor x="681.64" y="1490.0" name="raccent"/>
+  <anchor x="750.0" y="1084.24" name="top"/>
+  <outline>
+    <component base="L" xOffset="6.08"/>
+    <component base="dotaccentcomb.ss05" xOffset="448.64" yOffset="-501.12"/>
+  </outline>
+</glyph>

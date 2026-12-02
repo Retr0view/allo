@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Pi" format="2">
+  <advance width="1465.92"/>
+  <outline>
+    <contour>
+      <point x="1338.64" y="1490.0"/>
+      <point x="1338.64" y="1490.0"/>
+      <point x="1338.63" y="1490.0" type="curve"/>
+      <point x="128.29" y="1490.0" type="line"/>
+      <point x="128.28" y="1490.0"/>
+      <point x="128.28" y="1490.0"/>
+      <point x="128.28" y="1489.99" type="curve"/>
+      <point x="128.28" y="0.0" type="line"/>
+      <point x="128.28" y="0.0"/>
+      <point x="128.28" y="0.0"/>
+      <point x="128.28" y="0.0" type="curve"/>
+      <point x="128.28" y="0.0"/>
+      <point x="391.84" y="2.8052227207808754e-15"/>
+      <point x="391.84" y="2.8052227207808754e-15" type="curve"/>
+      <point x="391.84" y="2.8052227207808754e-15"/>
+      <point x="391.84" y="2.8052227207808754e-15"/>
+      <point x="391.84" y="2.8052227207808754e-15" type="curve"/>
+      <point x="391.84" y="1263.36" type="line"/>
+      <point x="1075.08" y="1263.36" type="line"/>
+      <point x="1075.08" y="0.0" type="line"/>
+      <point x="1075.08" y="0.0"/>
+      <point x="1075.08" y="0.0"/>
+      <point x="1075.08" y="0.0" type="curve"/>
+      <point x="1075.08" y="0.0"/>
+      <point x="1338.64" y="3.3084646133829666e-15"/>
+      <point x="1338.64" y="3.3084646133829666e-15" type="curve"/>
+      <point x="1338.64" y="3.3084646133829666e-15"/>
+      <point x="1338.64" y="3.3084646133829666e-15"/>
+      <point x="1338.64" y="3.3084646133829666e-15" type="curve"/>
+      <point x="1338.64" y="1489.99" type="line"/>
+    </contour>
+  </outline>
+</glyph>

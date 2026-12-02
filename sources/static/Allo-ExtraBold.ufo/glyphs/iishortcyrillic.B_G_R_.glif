@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iishortcyrillic.BGR" format="2">
+  <advance width="1278.68"/>
+  <anchor x="651.24" y="0.0" name="bottom"/>
+  <anchor x="1172.48" y="0.0" name="ogonek"/>
+  <anchor x="823.8" y="1118.0" name="rtophorn"/>
+  <anchor x="638.84" y="1576.24" name="top"/>
+  <outline>
+    <component base="iicyrillic.BGR"/>
+    <component base="brevecomb" xOffset="193.44"/>
+  </outline>
+</glyph>

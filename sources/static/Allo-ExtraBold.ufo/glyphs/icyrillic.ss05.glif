@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="icyrillic.ss05" format="2">
+  <advance width="557.84"/>
+  <anchor x="281.32" y="0.0" name="bottom"/>
+  <anchor x="276.76" y="606.4" name="cross"/>
+  <anchor x="451.4" y="0.0" name="ogonek"/>
+  <anchor x="277.52" y="1625.3600000000001" name="top"/>
+  <outline>
+    <component base="i.ss05"/>
+  </outline>
+</glyph>

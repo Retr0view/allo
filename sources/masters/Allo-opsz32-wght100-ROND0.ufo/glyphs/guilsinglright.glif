@@ -13,21 +13,21 @@
       <point x="95" y="144"/>
       <point x="95" y="144"/>
       <point x="95" y="144" type="curve"/>
-      <point x="491.99" y="615.99" type="line"/>
-      <point x="492" y="616"/>
-      <point x="492" y="616"/>
-      <point x="491.99" y="616.01" type="curve"/>
-      <point x="95" y="1088" type="line"/>
-      <point x="95" y="1088"/>
-      <point x="95" y="1088"/>
-      <point x="95" y="1088" type="curve"/>
-      <point x="95" y="1088"/>
-      <point x="39" y="1088"/>
-      <point x="39" y="1088" type="curve"/>
-      <point x="39" y="1088"/>
-      <point x="39" y="1088"/>
-      <point x="39" y="1088" type="curve"/>
-      <point x="432" y="616" type="line"/>
+      <point x="491.99" y="572.99" type="line"/>
+      <point x="492" y="573"/>
+      <point x="492" y="573"/>
+      <point x="491.99" y="573.01" type="curve"/>
+      <point x="95" y="1003" type="line"/>
+      <point x="95" y="1003"/>
+      <point x="95" y="1003"/>
+      <point x="95" y="1003" type="curve"/>
+      <point x="95" y="1003"/>
+      <point x="39" y="1003"/>
+      <point x="39" y="1003" type="curve"/>
+      <point x="39" y="1003"/>
+      <point x="39" y="1003"/>
+      <point x="39" y="1003" type="curve"/>
+      <point x="432" y="573" type="line"/>
       <point x="39" y="144" type="line"/>
     </contour>
   </outline>

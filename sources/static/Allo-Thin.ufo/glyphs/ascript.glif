@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ascript" format="2">
+  <advance width="1182"/>
+  <unicode hex="0251"/>
+  <anchor x="586" y="0" name="bottom"/>
+  <anchor x="974" y="0" name="bottomr"/>
+  <anchor x="974" y="0" name="ogonek"/>
+  <anchor x="568" y="1118" name="top"/>
+  <anchor x="974" y="1118" name="topr"/>
+  <anchor x="966" y="564" name="rhotichook"/>
+  <outline>
+    <component base="a.1"/>
+  </outline>
+</glyph>

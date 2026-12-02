@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ldot.ss02.ss05" format="2">
+  <advance width="626.6666666666667"/>
+  <anchor x="288.6666666666667" y="0.0" name="bottom"/>
+  <anchor x="264.0" y="745.0" name="centerr"/>
+  <anchor x="220.66666666666666" y="768.3333333333334" name="cross"/>
+  <anchor x="402.6666666666667" y="1490.0" name="raccent"/>
+  <anchor x="219.66666666666669" y="1490.0" name="top"/>
+  <outline>
+    <component base="l.ss02"/>
+    <component base="periodcentered.ss05" xOffset="199.0" yOffset="44.333333333333336"/>
+  </outline>
+</glyph>

@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="exclam.ss05" format="2">
+  <advance width="790"/>
+  <outline>
+    <contour>
+      <point x="235.46239711987263" y="496.45911160327296"/>
+      <point x="267.4889538150128" y="466"/>
+      <point x="347.6000040980124" y="466" type="curve"/>
+      <point x="389.99269073433976" y="466"/>
+      <point x="400.01195231896463" y="466"/>
+      <point x="442.3999959019875" y="466" type="curve"/>
+      <point x="522.5022720329752" y="466"/>
+      <point x="554.5453709458787" y="496.4599417548904"/>
+      <point x="558.6091788207837" y="576.4576752400453" type="curve"/>
+      <point x="597.5447625788863" y="1351.5891707842216" type="line"/>
+      <point x="602.5298851511986" y="1452.033862372916"/>
+      <point x="558.6257495753066" y="1498.4"/>
+      <point x="457.9999995236995" y="1498.4" type="curve"/>
+      <point x="402.7731518713847" y="1498.4"/>
+      <point x="387.2027417669039" y="1498.4"/>
+      <point x="332.00000047630056" y="1498.4" type="curve"/>
+      <point x="231.41817327800396" y="1498.4"/>
+      <point x="187.42921294167968" y="1452.0271785496636"/>
+      <point x="192.45523742111394" y="1351.5891707842186" type="curve"/>
+      <point x="231.39082117921657" y="576.4576752400433" type="line"/>
+    </contour>
+    <contour>
+      <point x="523" y="-31"/>
+      <point x="613" y="54"/>
+      <point x="613" y="175" type="curve" smooth="yes"/>
+      <point x="613" y="175" type="line" smooth="yes"/>
+      <point x="613" y="296"/>
+      <point x="523" y="381"/>
+      <point x="395" y="381" type="curve" smooth="yes"/>
+      <point x="395" y="381" type="line" smooth="yes"/>
+      <point x="267" y="381"/>
+      <point x="176" y="296"/>
+      <point x="176" y="175" type="curve" smooth="yes"/>
+      <point x="176" y="175" type="line" smooth="yes"/>
+      <point x="176" y="54"/>
+      <point x="267" y="-31"/>
+      <point x="395" y="-31" type="curve" smooth="yes"/>
+      <point x="395" y="-31" type="line" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

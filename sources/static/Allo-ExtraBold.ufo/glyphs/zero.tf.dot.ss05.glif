@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zero.tf.dot.ss05" format="2">
+  <advance width="1351.5"/>
+  <outline>
+    <component base="zero.tf"/>
+    <component base="_part.zerodot.ss05" xOffset="-17.122499999999995"/>
+  </outline>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.cyrtic_center" format="2">
+  <advance width="416"/>
+  <anchor x="208" y="0" name="_cyrtic_center"/>
+  <outline>
+    <contour>
+      <point x="119.0" y="-303.1383820332877"/>
+      <point x="135.86161796671226" y="-320.0"/>
+      <point x="183.52499999999998" y="-320.0" type="curve"/>
+      <point x="232.64281506045666" y="-320.0" type="line"/>
+      <point x="280.2184524505463" y="-320.0"/>
+      <point x="297.0437017985577" y="-303.2185093538334"/>
+      <point x="297.16759626748853" y="-255.6430332843933" type="curve"/>
+      <point x="297.83152855915523" y="-0.6930332843933229" type="line"/>
+      <point x="297.9558801531592" y="47.05797881314043"/>
+      <point x="281.0579213655206" y="64.0"/>
+      <point x="233.30674735212335" y="64.0" type="curve"/>
+      <point x="183.52499999999998" y="64.0" type="line"/>
+      <point x="135.86161796671226" y="64.0"/>
+      <point x="119.0" y="47.138382033287726"/>
+      <point x="119.0" y="-0.5249999999999915" type="curve"/>
+      <point x="119.0" y="-255.47500000000002" type="line"/>
+    </contour>
+  </outline>
+</glyph>

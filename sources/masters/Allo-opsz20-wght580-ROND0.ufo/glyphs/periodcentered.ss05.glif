@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="periodcentered.ss05" format="2">
+  <advance width="565.56"/>
+  <anchor x="7.4799999999999995" y="706.92" name="_centerr"/>
+  <outline>
+    <component base="period.ss05" yOffset="566.52"/>
+  </outline>
+</glyph>

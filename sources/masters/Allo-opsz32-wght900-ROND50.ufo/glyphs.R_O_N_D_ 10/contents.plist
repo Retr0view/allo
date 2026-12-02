@@ -6,12 +6,18 @@
     <string>A_ogonek.glif</string>
     <key>Eng</key>
     <string>E_ng.glif</string>
+    <key>_part.bottom_lfthook</key>
+    <string>_part.bottom_lfthook.glif</string>
+    <key>afii10058</key>
+    <string>afii10058.glif</string>
     <key>caroncomb</key>
     <string>caroncomb.glif</string>
     <key>circumflexcomb</key>
     <string>circumflexcomb.glif</string>
     <key>circumflexhookcomb.cn</key>
     <string>circumflexhookcomb.cn.glif</string>
+    <key>ljecyrillic</key>
+    <string>ljecyrillic.glif</string>
     <key>ogonekcomb</key>
     <string>ogonekcomb.glif</string>
   </dict>

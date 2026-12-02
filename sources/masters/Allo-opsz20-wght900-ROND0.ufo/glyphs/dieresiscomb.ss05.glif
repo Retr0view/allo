@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb.ss05" format="2">
+  <anchor x="636" y="1097" name="_top"/>
+  <anchor x="636" y="1553" name="top"/>
+  <outline>
+    <contour>
+      <point x="510.0" y="1196.0"/>
+      <point x="591.0" y="1274.0"/>
+      <point x="591.0" y="1374.0" type="curve"/>
+      <point x="591.0" y="1374.0" type="line"/>
+      <point x="591.0" y="1474.0"/>
+      <point x="510.0" y="1552.0"/>
+      <point x="406.0" y="1552.0" type="curve"/>
+      <point x="406.0" y="1552.0" type="line"/>
+      <point x="302.0" y="1552.0"/>
+      <point x="221.0" y="1474.0"/>
+      <point x="221.0" y="1374.0" type="curve"/>
+      <point x="221.0" y="1374.0" type="line"/>
+      <point x="221.0" y="1274.0"/>
+      <point x="302.0" y="1196.0"/>
+      <point x="406.0" y="1196.0" type="curve"/>
+      <point x="406.0" y="1196.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="970.0" y="1196.0"/>
+      <point x="1051.0" y="1274.0"/>
+      <point x="1051.0" y="1374.0" type="curve"/>
+      <point x="1051.0" y="1374.0" type="line"/>
+      <point x="1051.0" y="1474.0"/>
+      <point x="970.0" y="1552.0"/>
+      <point x="866.0" y="1552.0" type="curve"/>
+      <point x="866.0" y="1552.0" type="line"/>
+      <point x="762.0" y="1552.0"/>
+      <point x="681.0" y="1474.0"/>
+      <point x="681.0" y="1374.0" type="curve"/>
+      <point x="681.0" y="1374.0" type="line"/>
+      <point x="681.0" y="1274.0"/>
+      <point x="762.0" y="1196.0"/>
+      <point x="866.0" y="1196.0" type="curve"/>
+      <point x="866.0" y="1196.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

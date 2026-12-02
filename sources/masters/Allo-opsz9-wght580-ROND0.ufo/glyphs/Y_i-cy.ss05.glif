@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Yi-cy.ss05" format="2">
+  <advance width="578.56"/>
+  <anchor x="288.56" y="0.0" name="bottom"/>
+  <anchor x="288.56" y="775.84" name="cross"/>
+  <anchor x="421.44" y="0.0" name="ogonek"/>
+  <anchor x="441.04" y="0.0" name="right"/>
+  <anchor x="157.12" y="1490.0" name="tonos"/>
+  <anchor x="290.0" y="1926.92" name="top"/>
+  <outline>
+    <component base="I"/>
+    <component base="_part.dieresis_yi.ss05" xOffset="-339.24" yOffset="372.0"/>
+  </outline>
+</glyph>

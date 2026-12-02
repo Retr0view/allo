@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iocyrillic" format="2">
+  <advance width="1164.6666666666667"/>
+  <unicode hex="0451"/>
+  <anchor x="587.6666666666667" y="0.0" name="bottom"/>
+  <anchor x="590.3333333333334" y="0.0" name="cedilla"/>
+  <anchor x="1040.0" y="239.33333333333334" name="ogonek"/>
+  <anchor x="584.6666666666667" y="1514.3333333333335" name="top"/>
+  <outline>
+    <component base="edieresis"/>
+  </outline>
+</glyph>

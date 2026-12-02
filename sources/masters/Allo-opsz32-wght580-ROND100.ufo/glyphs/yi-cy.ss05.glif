@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yi-cy.ss05" format="2">
+  <advance width="430.28"/>
+  <anchor x="215.0" y="0.0" name="bottom"/>
+  <anchor x="215.64" y="594.0" name="cross"/>
+  <anchor x="340.68" y="0.0" name="ogonek"/>
+  <anchor x="214.64" y="1490.0" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="_part.dieresis_yi.ss05" xOffset="-345.28"/>
+  </outline>
+</glyph>

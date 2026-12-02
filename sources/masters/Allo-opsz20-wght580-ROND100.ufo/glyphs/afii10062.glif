@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10062" format="2">
+  <advance width="1217.48"/>
+  <unicode hex="040E"/>
+  <anchor x="656.0" y="1935.92" name="top"/>
+  <outline>
+    <component base="U-cy"/>
+    <component base="brevecomb" xOffset="197.48" yOffset="393.0"/>
+  </outline>
+</glyph>

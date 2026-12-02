@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i.ss05" format="2">
+  <advance width="548.24"/>
+  <anchor x="275.52" y="0.0" name="bottom"/>
+  <anchor x="273.36" y="600.4" name="cross"/>
+  <anchor x="402.4" y="0.0" name="ogonek"/>
+  <anchor x="273.72" y="1600.96" name="top"/>
+  <outline>
+    <component base="idotless"/>
+    <component base="dotaccentcomb.ss05" xOffset="6.76" yOffset="40.0"/>
+  </outline>
+</glyph>

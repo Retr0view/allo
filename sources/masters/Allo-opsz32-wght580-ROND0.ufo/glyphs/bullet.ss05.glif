@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bullet.ss05" format="2">
+  <advance width="975.16"/>
+  <outline>
+    <contour>
+      <point x="700.76" y="251.51999999999998"/>
+      <point x="873.76" y="425.52"/>
+      <point x="873.76" y="641.52" type="curve"/>
+      <point x="873.76" y="641.52" type="line"/>
+      <point x="873.76" y="856.52"/>
+      <point x="700.76" y="1030.52"/>
+      <point x="487.76" y="1030.52" type="curve"/>
+      <point x="487.76" y="1030.52" type="line"/>
+      <point x="274.76" y="1030.52"/>
+      <point x="101.75999999999999" y="856.52"/>
+      <point x="101.75999999999999" y="641.52" type="curve"/>
+      <point x="101.75999999999999" y="641.52" type="line"/>
+      <point x="101.75999999999999" y="425.52"/>
+      <point x="274.76" y="251.51999999999998"/>
+      <point x="487.76" y="251.51999999999998" type="curve"/>
+      <point x="487.76" y="251.51999999999998" type="line"/>
+    </contour>
+  </outline>
+</glyph>

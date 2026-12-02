@@ -46,8 +46,10 @@
       <string>Abrevehookabove</string>
       <string>Abrevetilde</string>
       <string>Abrevedotbelow</string>
+      <string>afii10017</string>
       <string>AE</string>
       <string>B</string>
+      <string>afii10019</string>
       <string>C</string>
       <string>Ccedilla</string>
       <string>Cacute</string>
@@ -75,6 +77,9 @@
       <string>Ecircumflexhookabove</string>
       <string>Ecircumflextilde</string>
       <string>Ecircumflexdotbelow</string>
+      <string>afii10022</string>
+      <string>uni0400</string>
+      <string>afii10023</string>
       <string>F</string>
       <string>G</string>
       <string>Gcircumflex</string>
@@ -85,6 +90,7 @@
       <string>Hcircumflex</string>
       <string>Hdotbelow</string>
       <string>Hbar</string>
+      <string>afii10031</string>
       <string>I</string>
       <string>Idieresis</string>
       <string>Igrave</string>
@@ -97,6 +103,8 @@
       <string>Idotaccent</string>
       <string>Ihookabove</string>
       <string>Idotbelow</string>
+      <string>afii10055</string>
+      <string>Yi-cy</string>
       <string>I.1</string>
       <string>Idieresis.1</string>
       <string>Igrave.1</string>
@@ -109,9 +117,13 @@
       <string>Idotaccent.1</string>
       <string>Ihookabove.1</string>
       <string>Idotbelow.1</string>
+      <string>afii10055.1</string>
+      <string>Yi-cy.1</string>
       <string>J</string>
       <string>Jcircumflex</string>
+      <string>afii10057</string>
       <string>K</string>
+      <string>Kacyr.BGR</string>
       <string>Kcommaaccent</string>
       <string>L</string>
       <string>Lacute</string>
@@ -120,12 +132,16 @@
       <string>Ldotbelow</string>
       <string>Lslash</string>
       <string>M</string>
+      <string>afii10030</string>
       <string>N</string>
       <string>Ntilde</string>
       <string>Nacute</string>
       <string>Ncommaaccent</string>
       <string>Ncaron</string>
       <string>Eng</string>
+      <string>Ii-cy</string>
+      <string>uni040D</string>
+      <string>afii10027</string>
       <string>O</string>
       <string>Odieresis</string>
       <string>Otilde</string>
@@ -149,6 +165,7 @@
       <string>Ohornhookabove</string>
       <string>Ohorntilde</string>
       <string>Ohorndotbelow</string>
+      <string>afii10032</string>
       <string>OE</string>
       <string>P</string>
       <string>Q</string>
@@ -162,6 +179,7 @@
       <string>Scedilla</string>
       <string>Scaron</string>
       <string>Scommaaccent</string>
+      <string>afii10054</string>
       <string>Germandbls</string>
       <string>T</string>
       <string>Tcommaaccent</string>
@@ -187,6 +205,7 @@
       <string>Uhorntilde</string>
       <string>Uhorndotbelow</string>
       <string>V</string>
+      <string>afii10029.BGR</string>
       <string>W</string>
       <string>Wcircumflex</string>
       <string>Wgrave</string>
@@ -227,6 +246,7 @@
       <string>aogonek</string>
       <string>aring</string>
       <string>atilde</string>
+      <string>acyrillic</string>
       <string>ae</string>
       <string>a.1</string>
       <string>aacute.1</string>
@@ -250,6 +270,7 @@
       <string>aogonek.1</string>
       <string>aring.1</string>
       <string>atilde.1</string>
+      <string>acyrillic.1</string>
       <string>b</string>
       <string>thorn</string>
       <string>c</string>
@@ -258,6 +279,7 @@
       <string>ccircumflex</string>
       <string>cdotaccent</string>
       <string>ccaron</string>
+      <string>escyrillic</string>
       <string>d</string>
       <string>dcroat</string>
       <string>dcaron</string>
@@ -280,16 +302,23 @@
       <string>ecircumflexhookabove</string>
       <string>ecircumflextilde</string>
       <string>ecircumflexdotbelow</string>
+      <string>iecyrillic</string>
+      <string>uni0450</string>
+      <string>iocyrillic</string>
+      <string>eturn</string>
       <string>_part.f_base</string>
       <string>f</string>
       <string>f.short</string>
       <string>longs</string>
       <string>g</string>
+      <string>decyrillic.BGR</string>
       <string>gcircumflex</string>
       <string>gbreve</string>
       <string>gdotaccent</string>
       <string>gcommaaccent</string>
       <string>h</string>
+      <string>tshecyrillic</string>
+      <string>djecyrillic</string>
       <string>hbar</string>
       <string>hcircumflex</string>
       <string>hdotbelow</string>
@@ -307,10 +336,15 @@
       <string>ihookabove</string>
       <string>idotbelow</string>
       <string>jdotless</string>
+      <string>icyrillic</string>
+      <string>yi-cy</string>
       <string>ij</string>
+      <string>i.sc</string>
       <string>j</string>
       <string>jcircumflex</string>
+      <string>jecyrillic</string>
       <string>k</string>
+      <string>kacyrillic.BGR</string>
       <string>kcommaaccent</string>
       <string>l</string>
       <string>lslash</string>
@@ -326,7 +360,10 @@
       <string>lcommaaccent.ss02</string>
       <string>lcaron.ss02</string>
       <string>m</string>
+      <string>shacyrillic.BGR</string>
+      <string>tecyrillic.BGR</string>
       <string>n</string>
+      <string>pecyrillic.BGR</string>
       <string>ntilde</string>
       <string>eng</string>
       <string>nacute</string>
@@ -355,19 +392,23 @@
       <string>ohornhookabove</string>
       <string>ohorntilde</string>
       <string>ohorndotbelow</string>
+      <string>ocyrillic</string>
       <string>oe</string>
       <string>p</string>
+      <string>ercyrillic</string>
       <string>q</string>
       <string>r</string>
       <string>racute</string>
       <string>rcommaaccent</string>
       <string>rcaron</string>
       <string>s</string>
+      <string>ge-cy.BGR</string>
       <string>sacute</string>
       <string>scircumflex</string>
       <string>scedilla</string>
       <string>scaron</string>
       <string>scommaaccent</string>
+      <string>dzecyrillic</string>
       <string>germandbls</string>
       <string>t</string>
       <string>tbar</string>
@@ -375,6 +416,7 @@
       <string>tcaron</string>
       <string>tcommaaccent</string>
       <string>u</string>
+      <string>iicyrillic.BGR</string>
       <string>udieresis</string>
       <string>utilde</string>
       <string>uhorn</string>
@@ -395,12 +437,14 @@
       <string>uhorntilde</string>
       <string>uhorndotbelow</string>
       <string>v</string>
+      <string>elcyrillic.BGR</string>
       <string>w</string>
       <string>wdieresis</string>
       <string>wcircumflex</string>
       <string>wgrave</string>
       <string>wacute</string>
       <string>x</string>
+      <string>khacyrillic</string>
       <string>y</string>
       <string>ydieresis</string>
       <string>yacute</string>
@@ -409,12 +453,82 @@
       <string>ydotbelow</string>
       <string>yhookabove</string>
       <string>ytilde</string>
+      <string>ucyrillic</string>
+      <string>ushortcyrillic</string>
       <string>z</string>
       <string>zacute</string>
       <string>zdotaccent</string>
       <string>zcaron</string>
       <string>Thorn</string>
+      <string>Pi</string>
+      <string>afii10018</string>
+      <string>Geupturn-cy</string>
+      <string>afii10021</string>
+      <string>afii10021.BGR</string>
+      <string>Zhe-cy</string>
+      <string>Zhe-cy.BGR</string>
+      <string>afii10025</string>
+      <string>Kacyr</string>
+      <string>afii10029</string>
+      <string>afii10145</string>
+      <string>U-cy</string>
+      <string>afii10038</string>
+      <string>afii10040</string>
+      <string>Che-cy</string>
+      <string>Tshe-cy</string>
+      <string>Sha-cy</string>
+      <string>Shcha-cy</string>
+      <string>afii10044</string>
+      <string>afii10045</string>
+      <string>Softsign-cy</string>
+      <string>afii10058</string>
+      <string>afii10059</string>
+      <string>afii10047</string>
+      <string>afii10048</string>
+      <string>afii10049</string>
+      <string>afii10053</string>
+      <string>afii10051</string>
       <string>eth</string>
+      <string>theta</string>
+      <string>becyrillic</string>
+      <string>becyrillic.SRB</string>
+      <string>vecyrillic</string>
+      <string>vecyrillic.BGR</string>
+      <string>ge-cy</string>
+      <string>gheupturncyrillic</string>
+      <string>decyrillic</string>
+      <string>zhecyrillic</string>
+      <string>zhecyrillic.BGR</string>
+      <string>zecyrillic</string>
+      <string>zecyrillic.BGR</string>
+      <string>iicyrillic</string>
+      <string>kacyrillic</string>
+      <string>elcyrillic</string>
+      <string>emcyrillic</string>
+      <string>encyrillic</string>
+      <string>pecyrillic</string>
+      <string>tecyrillic</string>
+      <string>efcyrillic</string>
+      <string>tsecyrillic</string>
+      <string>tsecyrillic.BGR</string>
+      <string>dzhecyrillic</string>
+      <string>checyrillic</string>
+      <string>checyrillic.BGR</string>
+      <string>shacyrillic</string>
+      <string>shchacyrillic</string>
+      <string>shchacyrillic.BGR</string>
+      <string>softsigncyrillic</string>
+      <string>softsigncyrillic.BGR</string>
+      <string>hardsigncyrillic</string>
+      <string>hardsigncyrillic.BGR</string>
+      <string>yericyrillic</string>
+      <string>ljecyrillic</string>
+      <string>njecyrillic</string>
+      <string>ereversedcyrillic</string>
+      <string>iucyrillic</string>
+      <string>iucyrillic.BGR</string>
+      <string>iacyrillic</string>
+      <string>ecyrillic</string>
       <string>dollar</string>
       <string>dollar.ss04</string>
       <string>cent</string>
@@ -727,13 +841,38 @@
       <string>IJ</string>
       <string>Ldot</string>
       <string>Tbar</string>
+      <string>ascript</string>
+      <string>esh</string>
+      <string>schwa</string>
+      <string>ezh</string>
       <string>kgreenlandic</string>
+      <string>oopen</string>
+      <string>upsilonlatin</string>
+      <string>h.sc</string>
+      <string>m.sc</string>
+      <string>t.sc</string>
+      <string>Ge-cy</string>
+      <string>afii10052</string>
+      <string>afii10061</string>
+      <string>Pe-cy</string>
+      <string>afii10034</string>
+      <string>afii10035</string>
+      <string>Te-cy</string>
+      <string>afii10062</string>
+      <string>afii10039</string>
+      <string>gjecyrillic</string>
+      <string>iishortcyrillic</string>
+      <string>iishortcyrillic.BGR</string>
+      <string>uni045D</string>
+      <string>uni045D.BGR</string>
+      <string>kjecyrillic</string>
       <string>hyphennobreak</string>
       <string>arrowheaddownmod</string>
       <string>arrowheadupmod</string>
       <string>spaceopenbox</string>
       <string>somsign</string>
       <string>dieresiscomb</string>
+      <string>_part.dieresis_yi</string>
       <string>dotaccentcomb</string>
       <string>circumflexcomb</string>
       <string>caroncomb</string>
@@ -752,14 +891,23 @@
       <string>circumflexhookcomb.cn</string>
       <string>circumflextildecomb.cn</string>
       <string>commaaccentright.cn</string>
+      <string>colontriangularmod</string>
+      <string>linevert</string>
+      <string>verticallinelowmod</string>
       <string>_part.Oslash</string>
+      <string>_part.cyrtic</string>
+      <string>_part.cyrtic_center</string>
       <string>_part.oslash</string>
+      <string>_part.bottom_lfthook</string>
       <string>_part.bottom_lfthook2_uc</string>
       <string>_part.bottom_lfthook_uc</string>
       <string>_part.zeroslash</string>
       <string>_part.zerodot</string>
+      <string>pecyrillicturn</string>
+      <string>largerighthook</string>
       <string>exclamdown.case</string>
       <string>questiondown.case</string>
+      <string>Pe-cy.turn</string>
       <string>brevecomb_hookabovecomb</string>
       <string>ogonek.A</string>
       <string>ogonek.U</string>
@@ -798,6 +946,8 @@
       <string>base</string>
       <key>Abrevedotbelow</key>
       <string>base</string>
+      <key>Abrevedotbelow.ss05</key>
+      <string>base</string>
       <key>Abrevegrave</key>
       <string>base</string>
       <key>Abrevehookabove</key>
@@ -810,6 +960,8 @@
       <string>base</string>
       <key>Acircumflexdotbelow</key>
       <string>base</string>
+      <key>Acircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>Acircumflexgrave</key>
       <string>base</string>
       <key>Acircumflexhookabove</key>
@@ -818,7 +970,11 @@
       <string>base</string>
       <key>Adieresis</key>
       <string>base</string>
+      <key>Adieresis.ss05</key>
+      <string>base</string>
       <key>Adotbelow</key>
+      <string>base</string>
+      <key>Adotbelow.ss05</key>
       <string>base</string>
       <key>Agrave</key>
       <string>base</string>
@@ -846,6 +1002,10 @@
       <string>base</string>
       <key>Cdotaccent</key>
       <string>base</string>
+      <key>Cdotaccent.ss05</key>
+      <string>base</string>
+      <key>Che-cy</key>
+      <string>base</string>
       <key>D</key>
       <string>base</string>
       <key>Dbar1</key>
@@ -853,6 +1013,8 @@
       <key>Dcaron</key>
       <string>base</string>
       <key>Dcroat</key>
+      <string>base</string>
+      <key>Dzeabkhasiancyrillic</key>
       <string>base</string>
       <key>E</key>
       <string>base</string>
@@ -868,6 +1030,8 @@
       <string>base</string>
       <key>Ecircumflexdotbelow</key>
       <string>base</string>
+      <key>Ecircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>Ecircumflexgrave</key>
       <string>base</string>
       <key>Ecircumflexhookabove</key>
@@ -876,9 +1040,15 @@
       <string>base</string>
       <key>Edieresis</key>
       <string>base</string>
+      <key>Edieresis.ss05</key>
+      <string>base</string>
       <key>Edotaccent</key>
       <string>base</string>
+      <key>Edotaccent.ss05</key>
+      <string>base</string>
       <key>Edotbelow</key>
+      <string>base</string>
+      <key>Edotbelow.ss05</key>
       <string>base</string>
       <key>Egrave</key>
       <string>base</string>
@@ -904,7 +1074,15 @@
       <string>base</string>
       <key>Gcommaaccent</key>
       <string>base</string>
+      <key>Gcommaaccent.ss05</key>
+      <string>base</string>
       <key>Gdotaccent</key>
+      <string>base</string>
+      <key>Gdotaccent.ss05</key>
+      <string>base</string>
+      <key>Ge-cy</key>
+      <string>base</string>
+      <key>Geupturn-cy</key>
       <string>base</string>
       <key>H</key>
       <string>base</string>
@@ -913,6 +1091,8 @@
       <key>Hcircumflex</key>
       <string>base</string>
       <key>Hdotbelow</key>
+      <string>base</string>
+      <key>Hdotbelow.ss05</key>
       <string>base</string>
       <key>I</key>
       <string>base</string>
@@ -936,13 +1116,25 @@
       <string>base</string>
       <key>Idieresis.1</key>
       <string>base</string>
+      <key>Idieresis.1.ss05</key>
+      <string>base</string>
+      <key>Idieresis.ss05</key>
+      <string>base</string>
       <key>Idotaccent</key>
       <string>base</string>
       <key>Idotaccent.1</key>
       <string>base</string>
+      <key>Idotaccent.1.ss05</key>
+      <string>base</string>
+      <key>Idotaccent.ss05</key>
+      <string>base</string>
       <key>Idotbelow</key>
       <string>base</string>
       <key>Idotbelow.1</key>
+      <string>base</string>
+      <key>Idotbelow.1.ss05</key>
+      <string>base</string>
+      <key>Idotbelow.ss05</key>
       <string>base</string>
       <key>Igrave</key>
       <string>base</string>
@@ -951,6 +1143,8 @@
       <key>Ihookabove</key>
       <string>base</string>
       <key>Ihookabove.1</key>
+      <string>base</string>
+      <key>Ii-cy</key>
       <string>base</string>
       <key>Imacron</key>
       <string>base</string>
@@ -970,7 +1164,13 @@
       <string>base</string>
       <key>K</key>
       <string>base</string>
+      <key>Kacyr</key>
+      <string>base</string>
+      <key>Kacyr.BGR</key>
+      <string>base</string>
       <key>Kcommaaccent</key>
+      <string>base</string>
+      <key>Kcommaaccent.ss05</key>
       <string>base</string>
       <key>L</key>
       <string>base</string>
@@ -980,9 +1180,15 @@
       <string>base</string>
       <key>Lcommaaccent</key>
       <string>base</string>
+      <key>Lcommaaccent.ss05</key>
+      <string>base</string>
       <key>Ldot</key>
       <string>base</string>
+      <key>Ldot.ss05</key>
+      <string>base</string>
       <key>Ldotbelow</key>
+      <string>base</string>
+      <key>Ldotbelow.ss05</key>
       <string>base</string>
       <key>Lslash</key>
       <string>base</string>
@@ -995,6 +1201,8 @@
       <key>Ncaron</key>
       <string>base</string>
       <key>Ncommaaccent</key>
+      <string>base</string>
+      <key>Ncommaaccent.ss05</key>
       <string>base</string>
       <key>Ntilde</key>
       <string>base</string>
@@ -1012,6 +1220,8 @@
       <string>base</string>
       <key>Ocircumflexdotbelow</key>
       <string>base</string>
+      <key>Ocircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>Ocircumflexgrave</key>
       <string>base</string>
       <key>Ocircumflexhookabove</key>
@@ -1020,7 +1230,11 @@
       <string>base</string>
       <key>Odieresis</key>
       <string>base</string>
+      <key>Odieresis.ss05</key>
+      <string>base</string>
       <key>Odotbelow</key>
+      <string>base</string>
+      <key>Odotbelow.ss05</key>
       <string>base</string>
       <key>Ograve</key>
       <string>base</string>
@@ -1031,6 +1245,8 @@
       <key>Ohornacute</key>
       <string>base</string>
       <key>Ohorndotbelow</key>
+      <string>base</string>
+      <key>Ohorndotbelow.ss05</key>
       <string>base</string>
       <key>Ohorngrave</key>
       <string>base</string>
@@ -1048,6 +1264,10 @@
       <string>base</string>
       <key>P</key>
       <string>base</string>
+      <key>Pe-cy</key>
+      <string>base</string>
+      <key>Pe-cy.turn</key>
+      <string>base</string>
       <key>Q</key>
       <string>base</string>
       <key>R</key>
@@ -1057,6 +1277,8 @@
       <key>Rcaron</key>
       <string>base</string>
       <key>Rcommaaccent</key>
+      <string>base</string>
+      <key>Rcommaaccent.ss05</key>
       <string>base</string>
       <key>S</key>
       <string>base</string>
@@ -1070,6 +1292,14 @@
       <string>base</string>
       <key>Scommaaccent</key>
       <string>base</string>
+      <key>Scommaaccent.ss05</key>
+      <string>base</string>
+      <key>Sha-cy</key>
+      <string>base</string>
+      <key>Shcha-cy</key>
+      <string>base</string>
+      <key>Softsign-cy</key>
+      <string>base</string>
       <key>T</key>
       <string>base</string>
       <key>Tbar</key>
@@ -1078,7 +1308,13 @@
       <string>base</string>
       <key>Tcommaaccent</key>
       <string>base</string>
+      <key>Te-cy</key>
+      <string>base</string>
+      <key>Tshe-cy</key>
+      <string>base</string>
       <key>U</key>
+      <string>base</string>
+      <key>U-cy</key>
       <string>base</string>
       <key>Uacute</key>
       <string>base</string>
@@ -1088,7 +1324,11 @@
       <string>base</string>
       <key>Udieresis</key>
       <string>base</string>
+      <key>Udieresis.ss05</key>
+      <string>base</string>
       <key>Udotbelow</key>
+      <string>base</string>
+      <key>Udotbelow.ss05</key>
       <string>base</string>
       <key>Ugrave</key>
       <string>base</string>
@@ -1099,6 +1339,8 @@
       <key>Uhornacute</key>
       <string>base</string>
       <key>Uhorndotbelow</key>
+      <string>base</string>
+      <key>Uhorndotbelow.ss05</key>
       <string>base</string>
       <key>Uhorngrave</key>
       <string>base</string>
@@ -1126,6 +1368,8 @@
       <string>base</string>
       <key>Wdieresis</key>
       <string>base</string>
+      <key>Wdieresis.ss05</key>
+      <string>base</string>
       <key>Wgrave</key>
       <string>base</string>
       <key>X</key>
@@ -1138,11 +1382,23 @@
       <string>base</string>
       <key>Ydieresis</key>
       <string>base</string>
+      <key>Ydieresis.ss05</key>
+      <string>base</string>
       <key>Ydotbelow</key>
+      <string>base</string>
+      <key>Ydotbelow.ss05</key>
       <string>base</string>
       <key>Ygrave</key>
       <string>base</string>
       <key>Yhookabove</key>
+      <string>base</string>
+      <key>Yi-cy</key>
+      <string>base</string>
+      <key>Yi-cy.1</key>
+      <string>base</string>
+      <key>Yi-cy.1.ss05</key>
+      <string>base</string>
+      <key>Yi-cy.ss05</key>
       <string>base</string>
       <key>Ytilde</key>
       <string>base</string>
@@ -1153,6 +1409,16 @@
       <key>Zcaron</key>
       <string>base</string>
       <key>Zdotaccent</key>
+      <string>base</string>
+      <key>Zdotaccent.ss05</key>
+      <string>base</string>
+      <key>Zhe-cy</key>
+      <string>base</string>
+      <key>Zhe-cy.BGR</key>
+      <string>base</string>
+      <key>_part.dieresis_yi</key>
+      <string>base</string>
+      <key>_part.dieresis_yi.ss05</key>
       <string>base</string>
       <key>_part.f_base</key>
       <string>base</string>
@@ -1178,6 +1444,10 @@
       <string>base</string>
       <key>abrevedotbelow.1</key>
       <string>base</string>
+      <key>abrevedotbelow.1.ss05</key>
+      <string>base</string>
+      <key>abrevedotbelow.ss05</key>
+      <string>base</string>
       <key>abrevegrave</key>
       <string>base</string>
       <key>abrevegrave.1</key>
@@ -1202,6 +1472,10 @@
       <string>base</string>
       <key>acircumflexdotbelow.1</key>
       <string>base</string>
+      <key>acircumflexdotbelow.1.ss05</key>
+      <string>base</string>
+      <key>acircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>acircumflexgrave</key>
       <string>base</string>
       <key>acircumflexgrave.1</key>
@@ -1220,15 +1494,101 @@
       <string>base</string>
       <key>acutecomb</key>
       <string>mark</string>
+      <key>acyrillic</key>
+      <string>base</string>
+      <key>acyrillic.1</key>
+      <string>base</string>
       <key>adieresis</key>
       <string>base</string>
       <key>adieresis.1</key>
+      <string>base</string>
+      <key>adieresis.1.ss05</key>
+      <string>base</string>
+      <key>adieresis.ss05</key>
       <string>base</string>
       <key>adotbelow</key>
       <string>base</string>
       <key>adotbelow.1</key>
       <string>base</string>
+      <key>adotbelow.1.ss05</key>
+      <string>base</string>
+      <key>adotbelow.ss05</key>
+      <string>base</string>
       <key>ae</key>
+      <string>base</string>
+      <key>afii10017</key>
+      <string>base</string>
+      <key>afii10018</key>
+      <string>base</string>
+      <key>afii10019</key>
+      <string>base</string>
+      <key>afii10021</key>
+      <string>base</string>
+      <key>afii10021.BGR</key>
+      <string>base</string>
+      <key>afii10022</key>
+      <string>base</string>
+      <key>afii10023</key>
+      <string>base</string>
+      <key>afii10023.ss05</key>
+      <string>base</string>
+      <key>afii10025</key>
+      <string>base</string>
+      <key>afii10027</key>
+      <string>base</string>
+      <key>afii10029</key>
+      <string>base</string>
+      <key>afii10029.BGR</key>
+      <string>base</string>
+      <key>afii10030</key>
+      <string>base</string>
+      <key>afii10031</key>
+      <string>base</string>
+      <key>afii10032</key>
+      <string>base</string>
+      <key>afii10034</key>
+      <string>base</string>
+      <key>afii10035</key>
+      <string>base</string>
+      <key>afii10038</key>
+      <string>base</string>
+      <key>afii10039</key>
+      <string>base</string>
+      <key>afii10040</key>
+      <string>base</string>
+      <key>afii10044</key>
+      <string>base</string>
+      <key>afii10045</key>
+      <string>base</string>
+      <key>afii10047</key>
+      <string>base</string>
+      <key>afii10048</key>
+      <string>base</string>
+      <key>afii10049</key>
+      <string>base</string>
+      <key>afii10051</key>
+      <string>base</string>
+      <key>afii10052</key>
+      <string>base</string>
+      <key>afii10053</key>
+      <string>base</string>
+      <key>afii10054</key>
+      <string>base</string>
+      <key>afii10055</key>
+      <string>base</string>
+      <key>afii10055.1</key>
+      <string>base</string>
+      <key>afii10057</key>
+      <string>base</string>
+      <key>afii10058</key>
+      <string>base</string>
+      <key>afii10059</key>
+      <string>base</string>
+      <key>afii10061</key>
+      <string>base</string>
+      <key>afii10062</key>
+      <string>base</string>
+      <key>afii10145</key>
       <string>base</string>
       <key>agrave</key>
       <string>base</string>
@@ -1250,11 +1610,17 @@
       <string>base</string>
       <key>aring.1</key>
       <string>base</string>
+      <key>ascript</key>
+      <string>base</string>
       <key>atilde</key>
       <string>base</string>
       <key>atilde.1</key>
       <string>base</string>
       <key>b</key>
+      <string>base</string>
+      <key>becyrillic</key>
+      <string>base</string>
+      <key>becyrillic.SRB</key>
       <string>base</string>
       <key>bitcoin</key>
       <string>base</string>
@@ -1290,9 +1656,15 @@
       <string>base</string>
       <key>cdotaccent</key>
       <string>base</string>
+      <key>cdotaccent.ss05</key>
+      <string>base</string>
       <key>cedillacomb</key>
       <string>mark</string>
       <key>cent</key>
+      <string>base</string>
+      <key>checyrillic</key>
+      <string>base</string>
+      <key>checyrillic.BGR</key>
       <string>base</string>
       <key>circumflexacutecomb.cn</key>
       <string>base</string>
@@ -1302,6 +1674,8 @@
       <string>base</string>
       <key>commaaccent</key>
       <string>mark</string>
+      <key>commaaccent.ss05</key>
+      <string>mark</string>
       <key>d</key>
       <string>base</string>
       <key>dblgravecmb</key>
@@ -1310,20 +1684,40 @@
       <string>base</string>
       <key>dcroat</key>
       <string>base</string>
+      <key>decyrillic</key>
+      <string>base</string>
+      <key>decyrillic.BGR</key>
+      <string>base</string>
       <key>degreecentigrade</key>
       <string>base</string>
       <key>degreefarenheit</key>
       <string>base</string>
       <key>dieresis</key>
       <string>base</string>
+      <key>dieresis.ss05</key>
+      <string>base</string>
       <key>dieresiscomb</key>
       <string>mark</string>
+      <key>dieresiscomb.ss05</key>
+      <string>mark</string>
+      <key>djecyrillic</key>
+      <string>base</string>
       <key>dollar</key>
       <string>base</string>
       <key>dotaccentcomb</key>
       <string>mark</string>
+      <key>dotaccentcomb.ss05</key>
+      <string>mark</string>
       <key>dotbelow</key>
       <string>mark</string>
+      <key>dotbelow.ss05</key>
+      <string>mark</string>
+      <key>dzeabkhasiancyrillic</key>
+      <string>base</string>
+      <key>dzecyrillic</key>
+      <string>base</string>
+      <key>dzhecyrillic</key>
+      <string>base</string>
       <key>e</key>
       <string>base</string>
       <key>e.sups</key>
@@ -1340,27 +1734,55 @@
       <string>base</string>
       <key>ecircumflexdotbelow</key>
       <string>base</string>
+      <key>ecircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>ecircumflexgrave</key>
       <string>base</string>
       <key>ecircumflexhookabove</key>
       <string>base</string>
       <key>ecircumflextilde</key>
       <string>base</string>
+      <key>ecyrillic</key>
+      <string>base</string>
       <key>edieresis</key>
+      <string>base</string>
+      <key>edieresis.ss05</key>
       <string>base</string>
       <key>edotaccent</key>
       <string>base</string>
+      <key>edotaccent.ss05</key>
+      <string>base</string>
       <key>edotbelow</key>
+      <string>base</string>
+      <key>edotbelow.ss05</key>
+      <string>base</string>
+      <key>efcyrillic</key>
       <string>base</string>
       <key>egrave</key>
       <string>base</string>
       <key>ehookabove</key>
       <string>base</string>
+      <key>elcyrillic</key>
+      <string>base</string>
+      <key>elcyrillic.BGR</key>
+      <string>base</string>
       <key>emacron</key>
+      <string>base</string>
+      <key>emcyrillic</key>
+      <string>base</string>
+      <key>encyrillic</key>
       <string>base</string>
       <key>eogonek</key>
       <string>base</string>
+      <key>ercyrillic</key>
+      <string>base</string>
+      <key>ereversedcyrillic</key>
+      <string>base</string>
+      <key>escyrillic</key>
+      <string>base</string>
       <key>etilde</key>
+      <string>base</string>
+      <key>eturn</key>
       <string>base</string>
       <key>g</key>
       <string>base</string>
@@ -1370,7 +1792,19 @@
       <string>base</string>
       <key>gcommaaccent</key>
       <string>base</string>
+      <key>gcommaaccent.ss05</key>
+      <string>base</string>
       <key>gdotaccent</key>
+      <string>base</string>
+      <key>gdotaccent.ss05</key>
+      <string>base</string>
+      <key>ge-cy</key>
+      <string>base</string>
+      <key>ge-cy.BGR</key>
+      <string>base</string>
+      <key>gheupturncyrillic</key>
+      <string>base</string>
+      <key>gjecyrillic</key>
       <string>base</string>
       <key>grave</key>
       <string>base</string>
@@ -1380,11 +1814,19 @@
       <string>mark</string>
       <key>h</key>
       <string>base</string>
+      <key>h.sc</key>
+      <string>base</string>
+      <key>hardsigncyrillic</key>
+      <string>base</string>
+      <key>hardsigncyrillic.BGR</key>
+      <string>base</string>
       <key>hbar</key>
       <string>base</string>
       <key>hcircumflex</key>
       <string>base</string>
       <key>hdotbelow</key>
+      <string>base</string>
+      <key>hdotbelow.ss05</key>
       <string>base</string>
       <key>hookabovecomb</key>
       <string>mark</string>
@@ -1392,39 +1834,93 @@
       <string>mark</string>
       <key>i</key>
       <string>base</string>
+      <key>i.sc</key>
+      <string>base</string>
+      <key>i.ss05</key>
+      <string>base</string>
       <key>iacute</key>
+      <string>base</string>
+      <key>iacyrillic</key>
       <string>base</string>
       <key>ibreve</key>
       <string>base</string>
       <key>icircumflex</key>
       <string>base</string>
+      <key>icyrillic</key>
+      <string>base</string>
+      <key>icyrillic.ss05</key>
+      <string>base</string>
       <key>idieresis</key>
+      <string>base</string>
+      <key>idieresis.ss05</key>
       <string>base</string>
       <key>idotbelow</key>
       <string>base</string>
+      <key>idotbelow.ss05</key>
+      <string>base</string>
       <key>idotless</key>
+      <string>base</string>
+      <key>iecyrillic</key>
       <string>base</string>
       <key>igrave</key>
       <string>base</string>
       <key>ihookabove</key>
       <string>base</string>
+      <key>iicyrillic</key>
+      <string>base</string>
+      <key>iicyrillic.BGR</key>
+      <string>base</string>
+      <key>iishortcyrillic</key>
+      <string>base</string>
+      <key>iishortcyrillic.BGR</key>
+      <string>base</string>
       <key>ij</key>
+      <string>base</string>
+      <key>ij.ss05</key>
       <string>base</string>
       <key>imacron</key>
       <string>base</string>
+      <key>integral</key>
+      <string>base</string>
+      <key>iocyrillic</key>
+      <string>base</string>
+      <key>iocyrillic.ss05</key>
+      <string>base</string>
       <key>iogonek</key>
+      <string>base</string>
+      <key>iogonek.ss05</key>
       <string>base</string>
       <key>itilde</key>
       <string>base</string>
+      <key>iucyrillic</key>
+      <string>base</string>
+      <key>iucyrillic.BGR</key>
+      <string>base</string>
       <key>j</key>
+      <string>base</string>
+      <key>j.ss05</key>
       <string>base</string>
       <key>jcircumflex</key>
       <string>base</string>
       <key>jdotless</key>
       <string>base</string>
+      <key>jecyrillic</key>
+      <string>base</string>
+      <key>jecyrillic.ss05</key>
+      <string>base</string>
       <key>k</key>
       <string>base</string>
+      <key>kacyrillic</key>
+      <string>base</string>
+      <key>kacyrillic.BGR</key>
+      <string>base</string>
       <key>kcommaaccent</key>
+      <string>base</string>
+      <key>kcommaaccent.ss05</key>
+      <string>base</string>
+      <key>khacyrillic</key>
+      <string>base</string>
+      <key>kjecyrillic</key>
       <string>base</string>
       <key>l</key>
       <string>base</string>
@@ -1442,11 +1938,23 @@
       <string>base</string>
       <key>lcommaaccent.ss02</key>
       <string>base</string>
+      <key>lcommaaccent.ss02.ss05</key>
+      <string>base</string>
+      <key>lcommaaccent.ss05</key>
+      <string>base</string>
       <key>ldot</key>
       <string>base</string>
       <key>ldot.ss02</key>
       <string>base</string>
+      <key>ldot.ss02.ss05</key>
+      <string>base</string>
+      <key>ldot.ss05</key>
+      <string>base</string>
       <key>ldotbelow</key>
+      <string>base</string>
+      <key>ldotbelow.ss05</key>
+      <string>base</string>
+      <key>ljecyrillic</key>
       <string>base</string>
       <key>longs</key>
       <string>base</string>
@@ -1455,6 +1963,8 @@
       <key>lslash.ss02</key>
       <string>base</string>
       <key>m</key>
+      <string>base</string>
+      <key>m.sc</key>
       <string>base</string>
       <key>macron</key>
       <string>base</string>
@@ -1467,6 +1977,10 @@
       <key>ncaron</key>
       <string>base</string>
       <key>ncommaaccent</key>
+      <string>base</string>
+      <key>ncommaaccent.ss05</key>
+      <string>base</string>
+      <key>njecyrillic</key>
       <string>base</string>
       <key>ntilde</key>
       <string>base</string>
@@ -1484,15 +1998,23 @@
       <string>base</string>
       <key>ocircumflexdotbelow</key>
       <string>base</string>
+      <key>ocircumflexdotbelow.ss05</key>
+      <string>base</string>
       <key>ocircumflexgrave</key>
       <string>base</string>
       <key>ocircumflexhookabove</key>
       <string>base</string>
       <key>ocircumflextilde</key>
       <string>base</string>
+      <key>ocyrillic</key>
+      <string>base</string>
       <key>odieresis</key>
       <string>base</string>
+      <key>odieresis.ss05</key>
+      <string>base</string>
       <key>odotbelow</key>
+      <string>base</string>
+      <key>odotbelow.ss05</key>
       <string>base</string>
       <key>oe</key>
       <string>base</string>
@@ -1508,6 +2030,8 @@
       <string>base</string>
       <key>ohorndotbelow</key>
       <string>base</string>
+      <key>ohorndotbelow.ss05</key>
+      <string>base</string>
       <key>ohorngrave</key>
       <string>base</string>
       <key>ohornhookabove</key>
@@ -1522,6 +2046,8 @@
       <string>base</string>
       <key>onethird</key>
       <string>base</string>
+      <key>oopen</key>
+      <string>base</string>
       <key>ordfeminine</key>
       <string>base</string>
       <key>ordmasculine</key>
@@ -1532,6 +2058,12 @@
       <string>base</string>
       <key>p</key>
       <string>base</string>
+      <key>pecyrillic</key>
+      <string>base</string>
+      <key>pecyrillic.BGR</key>
+      <string>base</string>
+      <key>pecyrillicturn</key>
+      <string>base</string>
       <key>q</key>
       <string>base</string>
       <key>r</key>
@@ -1541,6 +2073,8 @@
       <key>rcaron</key>
       <string>base</string>
       <key>rcommaaccent</key>
+      <string>base</string>
+      <key>rcommaaccent.ss05</key>
       <string>base</string>
       <key>ringcomb</key>
       <string>mark</string>
@@ -1556,11 +2090,29 @@
       <string>base</string>
       <key>scedilla</key>
       <string>base</string>
+      <key>schwa</key>
+      <string>base</string>
       <key>scircumflex</key>
       <string>base</string>
       <key>scommaaccent</key>
       <string>base</string>
+      <key>scommaaccent.ss05</key>
+      <string>base</string>
+      <key>shacyrillic</key>
+      <string>base</string>
+      <key>shacyrillic.BGR</key>
+      <string>base</string>
+      <key>shchacyrillic</key>
+      <string>base</string>
+      <key>shchacyrillic.BGR</key>
+      <string>base</string>
+      <key>softsigncyrillic</key>
+      <string>base</string>
+      <key>softsigncyrillic.BGR</key>
+      <string>base</string>
       <key>t</key>
+      <string>base</string>
+      <key>t.sc</key>
       <string>base</string>
       <key>tbar</key>
       <string>base</string>
@@ -1570,7 +2122,15 @@
       <string>base</string>
       <key>tcommaaccent</key>
       <string>base</string>
+      <key>tcommaaccent.ss05</key>
+      <string>base</string>
+      <key>tecyrillic</key>
+      <string>base</string>
+      <key>tecyrillic.BGR</key>
+      <string>base</string>
       <key>three</key>
+      <string>base</string>
+      <key>three.1</key>
       <string>base</string>
       <key>three.dnom</key>
       <string>base</string>
@@ -1588,6 +2148,12 @@
       <string>base</string>
       <key>tildecomb</key>
       <string>mark</string>
+      <key>tsecyrillic</key>
+      <string>base</string>
+      <key>tsecyrillic.BGR</key>
+      <string>base</string>
+      <key>tshecyrillic</key>
+      <string>base</string>
       <key>tugrik</key>
       <string>base</string>
       <key>two</key>
@@ -1614,9 +2180,15 @@
       <string>base</string>
       <key>ucircumflex</key>
       <string>base</string>
+      <key>ucyrillic</key>
+      <string>base</string>
       <key>udieresis</key>
       <string>base</string>
+      <key>udieresis.ss05</key>
+      <string>base</string>
       <key>udotbelow</key>
+      <string>base</string>
+      <key>udotbelow.ss05</key>
       <string>base</string>
       <key>ugrave</key>
       <string>base</string>
@@ -1627,6 +2199,8 @@
       <key>uhornacute</key>
       <string>base</string>
       <key>uhorndotbelow</key>
+      <string>base</string>
+      <key>uhorndotbelow.ss05</key>
       <string>base</string>
       <key>uhorngrave</key>
       <string>base</string>
@@ -1642,13 +2216,31 @@
       <string>base</string>
       <key>uni021A</key>
       <string>base</string>
+      <key>uni021A.ss05</key>
+      <string>base</string>
+      <key>uni0400</key>
+      <string>base</string>
+      <key>uni040D</key>
+      <string>base</string>
+      <key>uni0450</key>
+      <string>base</string>
+      <key>uni045D</key>
+      <string>base</string>
+      <key>uni045D.BGR</key>
+      <string>base</string>
       <key>uogonek</key>
       <string>base</string>
       <key>uring</key>
       <string>base</string>
+      <key>ushortcyrillic</key>
+      <string>base</string>
       <key>utilde</key>
       <string>base</string>
       <key>v</key>
+      <string>base</string>
+      <key>vecyrillic</key>
+      <string>base</string>
+      <key>vecyrillic.BGR</key>
       <string>base</string>
       <key>w</key>
       <string>base</string>
@@ -1657,6 +2249,8 @@
       <key>wcircumflex</key>
       <string>base</string>
       <key>wdieresis</key>
+      <string>base</string>
+      <key>wdieresis.ss05</key>
       <string>base</string>
       <key>wgrave</key>
       <string>base</string>
@@ -1670,11 +2264,21 @@
       <string>base</string>
       <key>ydieresis</key>
       <string>base</string>
+      <key>ydieresis.ss05</key>
+      <string>base</string>
       <key>ydotbelow</key>
+      <string>base</string>
+      <key>ydotbelow.ss05</key>
+      <string>base</string>
+      <key>yericyrillic</key>
       <string>base</string>
       <key>ygrave</key>
       <string>base</string>
       <key>yhookabove</key>
+      <string>base</string>
+      <key>yi-cy</key>
+      <string>base</string>
+      <key>yi-cy.ss05</key>
       <string>base</string>
       <key>ytilde</key>
       <string>base</string>
@@ -1686,11 +2290,19 @@
       <string>base</string>
       <key>zdotaccent</key>
       <string>base</string>
+      <key>zdotaccent.ss05</key>
+      <string>base</string>
+      <key>zecyrillic</key>
+      <string>base</string>
+      <key>zecyrillic.BGR</key>
+      <string>base</string>
       <key>zero</key>
       <string>base</string>
       <key>zero.dnom</key>
       <string>base</string>
       <key>zero.dot</key>
+      <string>base</string>
+      <key>zero.dot.ss05</key>
       <string>base</string>
       <key>zero.numr</key>
       <string>base</string>
@@ -1704,7 +2316,13 @@
       <string>base</string>
       <key>zero.tf.dot</key>
       <string>base</string>
+      <key>zero.tf.dot.ss05</key>
+      <string>base</string>
       <key>zero.tf.slash</key>
+      <string>base</string>
+      <key>zhecyrillic</key>
+      <string>base</string>
+      <key>zhecyrillic.BGR</key>
       <string>base</string>
     </dict>
     <key>public.postscriptNames</key>
@@ -1733,6 +2351,10 @@
       <string>uni1EA0</string>
       <key>Ahookabove</key>
       <string>uni1EA2</string>
+      <key>Che-cy</key>
+      <string>uni0427</string>
+      <key>Dzeabkhasiancyrillic</key>
+      <string>uni04E0</string>
       <key>Ecircumflexacute</key>
       <string>uni1EBE</string>
       <key>Ecircumflexdotbelow</key>
@@ -1751,8 +2373,12 @@
       <string>uni1EBC</string>
       <key>Gcommaaccent</key>
       <string>uni0122</string>
+      <key>Ge-cy</key>
+      <string>uni0413</string>
       <key>Germandbls</key>
       <string>uni1E9E</string>
+      <key>Geupturn-cy</key>
+      <string>uni0490</string>
       <key>Hdotbelow</key>
       <string>uni1E24</string>
       <key>Idotbelow</key>
@@ -1763,6 +2389,10 @@
       <string>uni1EC8</string>
       <key>Ihookabove.1</key>
       <string>uni1EC8.1</string>
+      <key>Ii-cy</key>
+      <string>uni0418</string>
+      <key>Kacyr</key>
+      <string>uni041A</string>
       <key>Kcommaaccent</key>
       <string>uni0136</string>
       <key>Lcommaaccent</key>
@@ -1795,12 +2425,28 @@
       <string>uni1EDE</string>
       <key>Ohorntilde</key>
       <string>uni1EE0</string>
+      <key>Pe-cy</key>
+      <string>uni041F</string>
+      <key>Pe-cy.turn</key>
+      <string>uni041F.turn</string>
       <key>Rcommaaccent</key>
       <string>uni0156</string>
       <key>Scommaaccent</key>
       <string>uni0218</string>
+      <key>Sha-cy</key>
+      <string>uni0428</string>
+      <key>Shcha-cy</key>
+      <string>uni0429</string>
+      <key>Softsign-cy</key>
+      <string>uni042C</string>
       <key>Tcommaaccent</key>
       <string>uni021A</string>
+      <key>Te-cy</key>
+      <string>uni0422</string>
+      <key>Tshe-cy</key>
+      <string>uni040B</string>
+      <key>U-cy</key>
+      <string>uni0423</string>
       <key>Udotbelow</key>
       <string>uni1EE4</string>
       <key>Uhookabove</key>
@@ -1819,8 +2465,16 @@
       <string>uni1EF4</string>
       <key>Yhookabove</key>
       <string>uni1EF6</string>
+      <key>Yi-cy</key>
+      <string>uni0407</string>
+      <key>Yi-cy.1</key>
+      <string>uni0407.1</string>
       <key>Ytilde</key>
       <string>uni1EF8</string>
+      <key>Zhe-cy</key>
+      <string>uni0416</string>
+      <key>Zhe-cy.BGR</key>
+      <string>uni0416.BGR</string>
       <key>a.sups</key>
       <string>uni1D43</string>
       <key>abreveacute</key>
@@ -1863,10 +2517,86 @@
       <string>uni1EAB</string>
       <key>acircumflextilde.1</key>
       <string>uni1EAB.1</string>
+      <key>acyrillic</key>
+      <string>uni0430</string>
+      <key>acyrillic.1</key>
+      <string>uni0430.1</string>
       <key>adotbelow</key>
       <string>uni1EA1</string>
       <key>adotbelow.1</key>
       <string>uni1EA1.1</string>
+      <key>afii10017</key>
+      <string>uni0410</string>
+      <key>afii10018</key>
+      <string>uni0411</string>
+      <key>afii10019</key>
+      <string>uni0412</string>
+      <key>afii10021</key>
+      <string>uni0414</string>
+      <key>afii10021.BGR</key>
+      <string>uni0414.BGR</string>
+      <key>afii10022</key>
+      <string>uni0415</string>
+      <key>afii10023</key>
+      <string>uni0401</string>
+      <key>afii10025</key>
+      <string>uni0417</string>
+      <key>afii10027</key>
+      <string>uni0419</string>
+      <key>afii10029</key>
+      <string>uni041B</string>
+      <key>afii10029.BGR</key>
+      <string>uni041B.BGR</string>
+      <key>afii10030</key>
+      <string>uni041C</string>
+      <key>afii10031</key>
+      <string>uni041D</string>
+      <key>afii10032</key>
+      <string>uni041E</string>
+      <key>afii10034</key>
+      <string>uni0420</string>
+      <key>afii10035</key>
+      <string>uni0421</string>
+      <key>afii10038</key>
+      <string>uni0424</string>
+      <key>afii10039</key>
+      <string>uni0425</string>
+      <key>afii10040</key>
+      <string>uni0426</string>
+      <key>afii10044</key>
+      <string>uni042A</string>
+      <key>afii10045</key>
+      <string>uni042B</string>
+      <key>afii10047</key>
+      <string>uni042D</string>
+      <key>afii10048</key>
+      <string>uni042E</string>
+      <key>afii10049</key>
+      <string>uni042F</string>
+      <key>afii10051</key>
+      <string>uni0402</string>
+      <key>afii10052</key>
+      <string>uni0403</string>
+      <key>afii10053</key>
+      <string>uni0404</string>
+      <key>afii10054</key>
+      <string>uni0405</string>
+      <key>afii10055</key>
+      <string>uni0406</string>
+      <key>afii10055.1</key>
+      <string>uni0406.1</string>
+      <key>afii10057</key>
+      <string>uni0408</string>
+      <key>afii10058</key>
+      <string>uni0409</string>
+      <key>afii10059</key>
+      <string>uni040A</string>
+      <key>afii10061</key>
+      <string>uni040C</string>
+      <key>afii10062</key>
+      <string>uni040E</string>
+      <key>afii10145</key>
+      <string>uni040F</string>
       <key>afii57636</key>
       <string>uni20AA</string>
       <key>ahookabove</key>
@@ -1881,8 +2611,14 @@
       <string>uni02C4</string>
       <key>arrowtabright</key>
       <string>uni21E5</string>
+      <key>ascript</key>
+      <string>uni0251</string>
       <key>baht</key>
       <string>uni0E3F</string>
+      <key>becyrillic</key>
+      <string>uni0431</string>
+      <key>becyrillic.SRB</key>
+      <string>uni0431.SRB</string>
       <key>bitcoin</key>
       <string>uni20BF</string>
       <key>blackSquare</key>
@@ -1903,6 +2639,10 @@
       <string>uni20B5</string>
       <key>cedillacomb</key>
       <string>uni0327</string>
+      <key>checyrillic</key>
+      <string>uni0447</string>
+      <key>checyrillic.BGR</key>
+      <string>uni0447.BGR</string>
       <key>circleblack</key>
       <string>uni25CF</string>
       <key>circumflexcomb</key>
@@ -1911,12 +2651,18 @@
       <string>uni21BB</string>
       <key>coloncurrency</key>
       <string>colonmonetary</string>
+      <key>colontriangularmod</key>
+      <string>uni02D0</string>
       <key>commaaccent</key>
       <string>uni0326</string>
       <key>control</key>
       <string>uni2303</string>
       <key>dblgravecmb</key>
       <string>uni030F</string>
+      <key>decyrillic</key>
+      <string>uni0434</string>
+      <key>decyrillic.BGR</key>
+      <string>uni0434.BGR</string>
       <key>degreecentigrade</key>
       <string>uni2103</string>
       <key>degreefarenheit</key>
@@ -1929,6 +2675,8 @@
       <string>uni25C6</string>
       <key>dieresiscomb</key>
       <string>uni0308</string>
+      <key>djecyrillic</key>
+      <string>uni0452</string>
       <key>dngb_ballotx</key>
       <string>uni2717</string>
       <key>dngb_check</key>
@@ -1939,6 +2687,12 @@
       <string>arrowdown</string>
       <key>downArrowHead</key>
       <string>uni2304</string>
+      <key>dzeabkhasiancyrillic</key>
+      <string>uni04E1</string>
+      <key>dzecyrillic</key>
+      <string>uni0455</string>
+      <key>dzhecyrillic</key>
+      <string>uni045F</string>
       <key>e.sups</key>
       <string>uni1D49</string>
       <key>ecircumflexacute</key>
@@ -1951,22 +2705,52 @@
       <string>uni1EC3</string>
       <key>ecircumflextilde</key>
       <string>uni1EC5</string>
+      <key>ecyrillic</key>
+      <string>uni0454</string>
       <key>edotbelow</key>
       <string>uni1EB9</string>
+      <key>efcyrillic</key>
+      <string>uni0444</string>
       <key>ehookabove</key>
       <string>uni1EBB</string>
+      <key>elcyrillic</key>
+      <string>uni043B</string>
+      <key>elcyrillic.BGR</key>
+      <string>uni043B.BGR</string>
+      <key>emcyrillic</key>
+      <string>uni043C</string>
       <key>emspace</key>
       <string>uni2003</string>
+      <key>encyrillic</key>
+      <string>uni043D</string>
       <key>enspace</key>
       <string>uni2002</string>
+      <key>ercyrillic</key>
+      <string>uni0440</string>
+      <key>ereversedcyrillic</key>
+      <string>uni044D</string>
+      <key>escyrillic</key>
+      <string>uni0441</string>
+      <key>esh</key>
+      <string>uni0283</string>
       <key>etilde</key>
       <string>uni1EBD</string>
       <key>euro</key>
       <string>Euro</string>
+      <key>ezh</key>
+      <string>uni0292</string>
       <key>figurespace</key>
       <string>uni2007</string>
       <key>gcommaaccent</key>
       <string>uni0123</string>
+      <key>ge-cy</key>
+      <string>uni0433</string>
+      <key>ge-cy.BGR</key>
+      <string>uni0433.BGR</string>
+      <key>gheupturncyrillic</key>
+      <string>uni0491</string>
+      <key>gjecyrillic</key>
+      <string>uni0453</string>
       <key>guarani</key>
       <string>uni20B2</string>
       <key>guillemetleft</key>
@@ -1975,6 +2759,10 @@
       <string>guillemotright</string>
       <key>hairspace</key>
       <string>uni200A</string>
+      <key>hardsigncyrillic</key>
+      <string>uni044A</string>
+      <key>hardsigncyrillic.BGR</key>
+      <string>uni044A.BGR</string>
       <key>hdotbelow</key>
       <string>uni1E25</string>
       <key>heartBlackSuit</key>
@@ -1985,18 +2773,50 @@
       <string>uni20B4</string>
       <key>hyphennobreak</key>
       <string>uni2011</string>
+      <key>i.sc</key>
+      <string>uni026A</string>
+      <key>iacyrillic</key>
+      <string>uni044F</string>
+      <key>icyrillic</key>
+      <string>uni0456</string>
       <key>idotbelow</key>
       <string>uni1ECB</string>
       <key>idotless</key>
       <string>dotlessi</string>
+      <key>iecyrillic</key>
+      <string>uni0435</string>
       <key>ihookabove</key>
       <string>uni1EC9</string>
+      <key>iicyrillic</key>
+      <string>uni0438</string>
+      <key>iicyrillic.BGR</key>
+      <string>uni0438.BGR</string>
+      <key>iishortcyrillic</key>
+      <string>uni0439</string>
+      <key>iishortcyrillic.BGR</key>
+      <string>uni0439.BGR</string>
+      <key>iocyrillic</key>
+      <string>uni0451</string>
+      <key>iucyrillic</key>
+      <string>uni044E</string>
+      <key>iucyrillic.BGR</key>
+      <string>uni044E.BGR</string>
       <key>jdotless</key>
       <string>uni0237</string>
+      <key>jecyrillic</key>
+      <string>uni0458</string>
+      <key>kacyrillic</key>
+      <string>uni043A</string>
+      <key>kacyrillic.BGR</key>
+      <string>uni043A.BGR</string>
       <key>kcommaaccent</key>
       <string>uni0137</string>
+      <key>khacyrillic</key>
+      <string>uni0445</string>
       <key>kip</key>
       <string>uni20AD</string>
+      <key>kjecyrillic</key>
+      <string>uni045C</string>
       <key>lari</key>
       <string>uni20BE</string>
       <key>lcommaaccent</key>
@@ -2023,6 +2843,10 @@
       <string>arrowdblboth</string>
       <key>leftRightDoubleArrow.case</key>
       <string>arrowdblboth.case</string>
+      <key>linevert</key>
+      <string>uni02C8</string>
+      <key>ljecyrillic</key>
+      <string>uni0459</string>
       <key>macroncomb</key>
       <string>uni0304</string>
       <key>manat</key>
@@ -2037,6 +2861,8 @@
       <string>uni00A0</string>
       <key>ncommaaccent</key>
       <string>uni0146</string>
+      <key>njecyrillic</key>
+      <string>uni045A</string>
       <key>northEastArrow</key>
       <string>uni2197</string>
       <key>northEastArrow.case</key>
@@ -2059,6 +2885,8 @@
       <string>uni1ED5</string>
       <key>ocircumflextilde</key>
       <string>uni1ED7</string>
+      <key>ocyrillic</key>
+      <string>uni043E</string>
       <key>odotbelow</key>
       <string>uni1ECD</string>
       <key>ogonekcomb</key>
@@ -2077,8 +2905,14 @@
       <string>uni1EE1</string>
       <key>onethird</key>
       <string>uni2153</string>
+      <key>oopen</key>
+      <string>uni0254</string>
       <key>option</key>
       <string>uni2325</string>
+      <key>pecyrillic</key>
+      <string>uni043F</string>
+      <key>pecyrillic.BGR</key>
+      <string>uni043F.BGR</string>
       <key>peso</key>
       <string>uni20B1</string>
       <key>placeofinterestsign</key>
@@ -2103,10 +2937,24 @@
       <string>uni030A.uc</string>
       <key>s.sups</key>
       <string>uni02E2</string>
+      <key>schwa</key>
+      <string>uni0259</string>
       <key>scommaaccent</key>
       <string>uni0219</string>
+      <key>shacyrillic</key>
+      <string>uni0448</string>
+      <key>shacyrillic.BGR</key>
+      <string>uni0448.BGR</string>
+      <key>shchacyrillic</key>
+      <string>uni0449</string>
+      <key>shchacyrillic.BGR</key>
+      <string>uni0449.BGR</string>
       <key>slashshort.lc</key>
       <string>uni0337.lc</string>
+      <key>softsigncyrillic</key>
+      <string>uni044C</string>
+      <key>softsigncyrillic.BGR</key>
+      <string>uni044C.BGR</string>
       <key>southEastArrow</key>
       <string>uni2198</string>
       <key>southEastArrow.case</key>
@@ -2121,16 +2969,28 @@
       <string>uni0163</string>
       <key>tcommaaccent</key>
       <string>uni021B</string>
+      <key>tecyrillic</key>
+      <string>uni0442</string>
+      <key>tecyrillic.BGR</key>
+      <string>uni0442.BGR</string>
       <key>tenge</key>
       <string>uni20B8</string>
       <key>thinspace</key>
       <string>uni2009</string>
+      <key>tsecyrillic</key>
+      <string>uni0446</string>
+      <key>tsecyrillic.BGR</key>
+      <string>uni0446.BGR</string>
+      <key>tshecyrillic</key>
+      <string>uni045B</string>
       <key>tugrik</key>
       <string>uni20AE</string>
       <key>twothirds</key>
       <string>uni2154</string>
       <key>u.sups</key>
       <string>uni1D58</string>
+      <key>ucyrillic</key>
+      <string>uni0443</string>
       <key>udotbelow</key>
       <string>uni1EE5</string>
       <key>uhookabove</key>
@@ -2153,6 +3013,16 @@
       <string>arrowupdn</string>
       <key>upWhiteArrow</key>
       <string>uni21E7</string>
+      <key>upsilonlatin</key>
+      <string>uni028A</string>
+      <key>ushortcyrillic</key>
+      <string>uni045E</string>
+      <key>vecyrillic</key>
+      <string>uni0432</string>
+      <key>vecyrillic.BGR</key>
+      <string>uni0432.BGR</string>
+      <key>verticallinelowmod</key>
+      <string>uni02CC</string>
       <key>warningSign</key>
       <string>uni26A0</string>
       <key>whiteSquare</key>
@@ -2161,15 +3031,28 @@
       <string>uni20A9</string>
       <key>ydotbelow</key>
       <string>uni1EF5</string>
+      <key>yericyrillic</key>
+      <string>uni044B</string>
       <key>yhookabove</key>
       <string>uni1EF7</string>
+      <key>yi-cy</key>
+      <string>uni0457</string>
       <key>ytilde</key>
       <string>uni1EF9</string>
+      <key>zecyrillic</key>
+      <string>uni0437</string>
+      <key>zecyrillic.BGR</key>
+      <string>uni0437.BGR</string>
       <key>zerowidthspace</key>
       <string>uni200B</string>
+      <key>zhecyrillic</key>
+      <string>uni0436</string>
+      <key>zhecyrillic.BGR</key>
+      <string>uni0436.BGR</string>
     </dict>
     <key>public.skipExportGlyphs</key>
     <array>
+      <string>_part.bottom_lfthook</string>
       <string>_part.bottom_lfthook2_uc</string>
       <string>_part.bottom_lfthook_uc</string>
       <string>_part.zerodot</string>

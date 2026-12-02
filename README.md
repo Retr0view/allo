@@ -17,7 +17,7 @@ arrows that appear when you type them, a host of alternates and symbols, as well
 
 ## Download
 
-Get `Allo-1.1.1.zip` from the [latest release](https://github.com/joshpuckett/allo/releases/latest):
+Get `Allo-1.2.0.zip` from the [latest release](https://github.com/joshpuckett/allo/releases/latest):
 
 | Folder | Contents |
 |---|---|
@@ -90,6 +90,7 @@ the variable font at opsz 14, ROND 50.
 | `ss02` Disambiguation | Serifed I, tailed l, footed 1, slashed zero |
 | `ss03` Open figures | Open 4, 6 and 9 |
 | `ss04` Broken-bar currency | $ and ¢ with the stroke only above and below |
+| `ss05` Round dots | Dots and comma heads stay round at every roundness |
 | `cv01`–`cv04` | Footed 1, slashed zero, tailed l, serifed I, separately |
 | `cv05` | Dotted zero |
 | `tnum` | Tabular figures |
@@ -100,6 +101,7 @@ the variable font at opsz 14, ROND 50.
 | `liga` | tt, ff, tf, ft with a shared crossbar |
 | `clig` | Typed arrows: `->` → →, `=>` → ⇒, `<->` → ↔, with a space or nothing either side |
 | `calt` | Brackets, signs, ¿ and ¡ raised beside capitals and figures |
+| `locl` | Bulgarian Cyrillic forms (`lang="bg"`), and the Serbian and Macedonian б (`sr`, `mk`) |
 
 `clig` and `calt` are on by default. `font-feature-settings: "clig" 0` turns off only the typed arrows (for code, say),
 `"calt" 0` only the raised brackets and signs. Browsers turn ligatures off when letter-spacing is set.
@@ -115,7 +117,7 @@ python3 -m venv .venv
 ```
 
 Writes `fonts/` (variable TTF and WOFF2; 18 static OTFs and WOFF2s, autohinted with AFDKO), `fonts/SHA256SUMS` and
-`Allo-1.1.1.zip`. Dependencies are pinned and `release.json` fixes the timestamp, so builds are reproducible.
+`Allo-1.2.0.zip`. Dependencies are pinned and `release.json` fixes the timestamp, so builds are reproducible.
 
 ## Sources
 

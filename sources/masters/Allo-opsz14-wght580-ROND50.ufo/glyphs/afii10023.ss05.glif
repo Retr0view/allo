@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10023.ss05" format="2">
+  <advance width="1250.52"/>
+  <anchor x="649.88" y="0.0" name="bottom"/>
+  <anchor x="650.6" y="0.0" name="cedilla"/>
+  <anchor x="1141.72" y="0.0" name="ogonek"/>
+  <anchor x="140.12" y="1490.0" name="tonos"/>
+  <anchor x="622.48" y="1926.92" name="top"/>
+  <outline>
+    <component base="E"/>
+    <component base="dieresiscomb.ss05" xOffset="10.240000000000002" yOffset="372.0"/>
+  </outline>
+</glyph>

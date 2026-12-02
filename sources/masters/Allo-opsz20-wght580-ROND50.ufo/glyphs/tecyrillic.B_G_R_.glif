@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tecyrillic.BGR" format="2">
+  <advance width="1770.92"/>
+  <anchor x="885.0" y="0.0" name="bottom"/>
+  <anchor x="1409.0" y="0.0" name="lfthook"/>
+  <anchor x="885.64" y="1097.0" name="top"/>
+  <outline>
+    <component base="m"/>
+  </outline>
+</glyph>

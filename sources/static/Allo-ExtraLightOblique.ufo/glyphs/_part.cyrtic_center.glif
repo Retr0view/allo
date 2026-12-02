@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.cyrtic_center" format="2">
+  <advance width="242.66666666666669"/>
+  <anchor x="121.33333333333334" y="0.0" name="_cyrtic_center"/>
+  <outline>
+    <contour>
+      <point x="-30.503255869974417" y="-320.0" type="curve" smooth="yes"/>
+      <point x="-5.213987376322066" y="-320.0" type="line" smooth="yes"/>
+      <point x="18.67772099770137" y="-320.0"/>
+      <point x="28.464056050024013" y="-311.5643310546875"/>
+      <point x="32.28942920096863" y="-287.67266845703125" type="curve" smooth="yes"/>
+      <point x="78.84873373133927" y="4.893989086151123" type="line" smooth="yes"/>
+      <point x="82.68352417509242" y="28.844146728515625"/>
+      <point x="75.55357647943423" y="37.33333206176758"/>
+      <point x="51.603365908145165" y="37.33333206176758" type="curve" smooth="yes"/>
+      <point x="26.092783937930307" y="37.33333206176758" type="line" smooth="yes"/>
+      <point x="2.171832094668588" y="37.33333206176758"/>
+      <point x="-7.630857198970247" y="28.870948791503906"/>
+      <point x="-11.419563315553916" y="4.949999809265137" type="curve" smooth="yes"/>
+      <point x="-57.75757136519361" y="-287.6166687011719" type="line" smooth="yes"/>
+      <point x="-61.54627914329619" y="-311.5376281738281"/>
+      <point x="-54.424207713236136" y="-320.0"/>
+    </contour>
+  </outline>
+</glyph>

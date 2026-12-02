@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="period.ss05" format="2">
+  <advance width="568"/>
+  <outline>
+    <contour>
+      <point x="352.7859995781776" y="122.0" type="curve" smooth="yes"/>
+      <point x="364.9816014831669" y="199.0"/>
+      <point x="312.8014367832882" y="261.0"/>
+      <point x="236.80143678328818" y="261.0" type="curve" smooth="yes"/>
+      <point x="159.80143678328818" y="261.0"/>
+      <point x="88.98160148316693" y="199.0"/>
+      <point x="76.78599957817765" y="122.0" type="curve" smooth="yes"/>
+      <point x="64.59039767318835" y="45.0"/>
+      <point x="115.77056237306711" y="-17.0"/>
+      <point x="192.7705623730671" y="-17.0" type="curve" smooth="yes"/>
+      <point x="268.7705623730671" y="-17.0"/>
+      <point x="340.59039767318836" y="45.0"/>
+    </contour>
+  </outline>
+</glyph>

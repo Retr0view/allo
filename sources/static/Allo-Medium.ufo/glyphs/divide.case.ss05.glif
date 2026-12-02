@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="divide.case.ss05" format="2">
+  <advance width="1336.52"/>
+  <outline>
+    <component base="divide.ss05" yOffset="158.86"/>
+  </outline>
+</glyph>

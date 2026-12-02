@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.bottom_lfthook" format="2">
+  <advance width="398"/>
+  <anchor x="280" y="0" name="_lfthook"/>
+  <outline>
+    <contour>
+      <point x="256.0" y="-418.0"/>
+      <point x="326.0" y="-345.0"/>
+      <point x="326.0" y="-220.0" type="curve"/>
+      <point x="326.0" y="-0.014499999999999997" type="line"/>
+      <point x="326.0" y="-0.003789127632969718"/>
+      <point x="325.99621087236704" y="0.0"/>
+      <point x="325.9855" y="0.0" type="curve"/>
+      <point x="280.0145" y="0.0" type="line"/>
+      <point x="280.0145" y="0.0" type="line"/>
+      <point x="280.00378912763296" y="0.0"/>
+      <point x="280.0" y="-0.003789127632969718"/>
+      <point x="280.0" y="-0.014499999999999997" type="curve"/>
+      <point x="280.0" y="-0.014499999999999997"/>
+      <point x="280.0" y="-0.014499999999999997"/>
+      <point x="280.0" y="-0.014499999999999997" type="curve"/>
+      <point x="280.0" y="-220.0" type="line"/>
+      <point x="280.0" y="-318.0"/>
+      <point x="230.0" y="-372.0"/>
+      <point x="143.0" y="-372.0" type="curve"/>
+      <point x="119.33816666666667" y="-372.0"/>
+      <point x="95.67633333333333" y="-372.0"/>
+      <point x="72.0145" y="-372.0" type="curve"/>
+      <point x="72.00378912763297" y="-372.0"/>
+      <point x="72.0" y="-372.00378912763296"/>
+      <point x="72.0" y="-372.0145" type="curve"/>
+      <point x="72.0" y="-372.0145"/>
+      <point x="72.0" y="-372.0145"/>
+      <point x="72.0" y="-372.0145" type="curve"/>
+      <point x="72.0" y="-417.9855" type="line"/>
+      <point x="72.0" y="-417.99621087236704"/>
+      <point x="72.00378912763297" y="-418.0"/>
+      <point x="72.0145" y="-418.0" type="curve"/>
+      <point x="95.67633333333333" y="-418.0"/>
+      <point x="119.33816666666667" y="-418.0"/>
+      <point x="143.0" y="-418.0" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

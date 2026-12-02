@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni021A.ss05" format="2">
+  <advance width="1221.48"/>
+  <anchor x="611.2" y="0.0" name="bottom"/>
+  <anchor x="738.32" y="0.0" name="bottomr"/>
+  <anchor x="612.2" y="0.0" name="cedilla"/>
+  <anchor x="615.2" y="731.28" name="cross"/>
+  <anchor x="742.32" y="0.0" name="cyrtic"/>
+  <anchor x="691.52" y="0.0" name="right"/>
+  <anchor x="611.56" y="1490.0" name="top"/>
+  <outline>
+    <component base="T"/>
+    <component base="commaaccent.ss05" xOffset="384.44"/>
+  </outline>
+</glyph>

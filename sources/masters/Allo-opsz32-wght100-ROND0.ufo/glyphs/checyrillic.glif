@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="checyrillic" format="2">
+  <advance width="967"/>
+  <unicode hex="0447"/>
+  <anchor x="484" y="393" name="cross"/>
+  <anchor x="855" y="0" name="cyrtic"/>
+  <anchor x="484" y="1056" name="top"/>
+  <outline>
+    <contour>
+      <point x="564.23" y="355"/>
+      <point x="677.4" y="376.88"/>
+      <point x="809" y="419.1" type="curve"/>
+      <point x="809" y="0" type="line"/>
+      <point x="809" y="0"/>
+      <point x="809" y="0"/>
+      <point x="809" y="0" type="curve"/>
+      <point x="809" y="0"/>
+      <point x="855" y="2.2981616609740744e-15"/>
+      <point x="855" y="2.2981616609740744e-15" type="curve"/>
+      <point x="855" y="2.2981616609740744e-15"/>
+      <point x="855" y="2.2981616609740744e-15"/>
+      <point x="855" y="2.2981616609740744e-15" type="curve"/>
+      <point x="855" y="1035" type="line"/>
+      <point x="855" y="1035"/>
+      <point x="855" y="1035"/>
+      <point x="855" y="1035" type="curve"/>
+      <point x="855" y="1035"/>
+      <point x="809" y="1035"/>
+      <point x="809" y="1035" type="curve"/>
+      <point x="809" y="1035"/>
+      <point x="809" y="1035"/>
+      <point x="809" y="1035" type="curve"/>
+      <point x="809" y="469.71" type="line"/>
+      <point x="693.7" y="428.85"/>
+      <point x="569.93" y="401"/>
+      <point x="474" y="401" type="curve"/>
+      <point x="277" y="401"/>
+      <point x="158" y="507"/>
+      <point x="158" y="701" type="curve"/>
+      <point x="158" y="1035" type="line"/>
+      <point x="158" y="1035"/>
+      <point x="158" y="1035"/>
+      <point x="158" y="1035" type="curve"/>
+      <point x="158" y="1035"/>
+      <point x="112" y="1035"/>
+      <point x="112" y="1035" type="curve"/>
+      <point x="112" y="1035"/>
+      <point x="112" y="1035"/>
+      <point x="112" y="1035" type="curve"/>
+      <point x="112" y="701" type="line"/>
+      <point x="112" y="482"/>
+      <point x="252" y="355"/>
+      <point x="478" y="355" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

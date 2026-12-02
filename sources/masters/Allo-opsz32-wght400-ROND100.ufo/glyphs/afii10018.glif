@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="afii10018" format="2">
+  <advance width="1197"/>
+  <unicode hex="0411"/>
+  <anchor x="563" y="1490" name="top"/>
+  <outline>
+    <contour>
+      <point x="126" y="31.26"/>
+      <point x="157.26" y="0"/>
+      <point x="245.62" y="0" type="curve"/>
+      <point x="645" y="0" type="line"/>
+      <point x="934" y="0"/>
+      <point x="1137" y="181"/>
+      <point x="1137" y="440" type="curve"/>
+      <point x="1137" y="689"/>
+      <point x="935" y="864"/>
+      <point x="645" y="864" type="curve"/>
+      <point x="301" y="864" type="line"/>
+      <point x="301" y="1332" type="line"/>
+      <point x="916.2600000194972" y="1332" type="line"/>
+      <point x="966.8018949208152" y="1332.1146825042804"/>
+      <point x="1000.5159555692312" y="1370.2126559001874"/>
+      <point x="1000.0000000183936" y="1410.9999958702458" type="curve"/>
+      <point x="1000.0000000183936" y="1410.9999958702458"/>
+      <point x="1000.0000000183936" y="1410.9999958702458"/>
+      <point x="1000.0000000183936" y="1410.9999958702458" type="curve"/>
+      <point x="999.4929992472164" y="1451.0794422208376"/>
+      <point x="967.3422478228979" y="1489.963547772367"/>
+      <point x="916.2600000195016" y="1490.0000000000002" type="curve"/>
+      <point x="245.62" y="1490" type="line"/>
+      <point x="157.26" y="1490"/>
+      <point x="126" y="1458.74"/>
+      <point x="126" y="1370.38" type="curve"/>
+      <point x="126" y="119.62" type="line"/>
+    </contour>
+    <contour>
+      <point x="301" y="705" type="line"/>
+      <point x="647" y="705" type="line"/>
+      <point x="838" y="705"/>
+      <point x="963" y="601"/>
+      <point x="963" y="442" type="curve"/>
+      <point x="963" y="270"/>
+      <point x="838" y="158"/>
+      <point x="647" y="158" type="curve"/>
+      <point x="301" y="158" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.dieresis_yi.ss05" format="2">
+  <advance width="1016"/>
+  <anchor x="508" y="1056" name="_top"/>
+  <anchor x="508" y="1425" name="top"/>
+  <outline>
+    <contour>
+      <point x="395.0" y="1317.0"/>
+      <point x="416.0" y="1338.0"/>
+      <point x="416.0" y="1364.0" type="curve" smooth="yes"/>
+      <point x="416.0" y="1364.0" type="line" smooth="yes"/>
+      <point x="416.0" y="1390.0"/>
+      <point x="395.0" y="1411.0"/>
+      <point x="369.0" y="1411.0" type="curve" smooth="yes"/>
+      <point x="369.0" y="1411.0" type="line" smooth="yes"/>
+      <point x="344.0" y="1411.0"/>
+      <point x="323.0" y="1390.0"/>
+      <point x="323.0" y="1364.0" type="curve" smooth="yes"/>
+      <point x="323.0" y="1364.0" type="line" smooth="yes"/>
+      <point x="323.0" y="1338.0"/>
+      <point x="344.0" y="1317.0"/>
+      <point x="369.0" y="1317.0" type="curve" smooth="yes"/>
+      <point x="369.0" y="1317.0" type="line" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="672.0" y="1317.0"/>
+      <point x="693.0" y="1338.0"/>
+      <point x="693.0" y="1364.0" type="curve" smooth="yes"/>
+      <point x="693.0" y="1364.0" type="line" smooth="yes"/>
+      <point x="693.0" y="1390.0"/>
+      <point x="672.0" y="1411.0"/>
+      <point x="647.0" y="1411.0" type="curve" smooth="yes"/>
+      <point x="647.0" y="1411.0" type="line" smooth="yes"/>
+      <point x="621.0" y="1411.0"/>
+      <point x="600.0" y="1390.0"/>
+      <point x="600.0" y="1364.0" type="curve" smooth="yes"/>
+      <point x="600.0" y="1364.0" type="line" smooth="yes"/>
+      <point x="600.0" y="1338.0"/>
+      <point x="621.0" y="1317.0"/>
+      <point x="647.0" y="1317.0" type="curve" smooth="yes"/>
+      <point x="647.0" y="1317.0" type="line" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

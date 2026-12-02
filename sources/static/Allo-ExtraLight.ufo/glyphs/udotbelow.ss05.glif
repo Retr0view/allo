@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udotbelow.ss05" format="2">
+  <advance width="1173.0"/>
+  <anchor x="589.6666666666666" y="0.0" name="bottom"/>
+  <anchor x="1004.3333333333333" y="0.0" name="ogonek"/>
+  <anchor x="911.3333333333333" y="1118.0" name="rtophorn"/>
+  <anchor x="589.3333333333334" y="1118.0" name="top"/>
+  <outline>
+    <component base="u"/>
+    <component base="dotbelow.ss05" xOffset="391.33333333333337"/>
+  </outline>
+</glyph>

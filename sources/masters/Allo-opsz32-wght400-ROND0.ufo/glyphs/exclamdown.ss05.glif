@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="exclamdown.ss05" format="2">
+  <advance width="416"/>
+  <outline>
+    <contour>
+      <point x="111" y="-437"/>
+      <point x="111" y="-437"/>
+      <point x="111" y="-437" type="curve"/>
+      <point x="111" y="-437"/>
+      <point x="305" y="-437"/>
+      <point x="305" y="-437" type="curve"/>
+      <point x="305" y="-437"/>
+      <point x="305" y="-437"/>
+      <point x="305" y="-437" type="curve"/>
+      <point x="291" y="655" type="line"/>
+      <point x="291" y="655"/>
+      <point x="291" y="655"/>
+      <point x="291" y="655" type="curve"/>
+      <point x="291" y="655"/>
+      <point x="125" y="655"/>
+      <point x="125" y="655" type="curve"/>
+      <point x="125" y="655"/>
+      <point x="125" y="655"/>
+      <point x="125" y="655" type="curve"/>
+      <point x="111" y="-437" type="line"/>
+    </contour>
+    <contour>
+      <point x="278.0" y="800.0"/>
+      <point x="337.0" y="858.0"/>
+      <point x="337.0" y="928.0" type="curve"/>
+      <point x="337.0" y="928.0" type="line"/>
+      <point x="337.0" y="1001.0"/>
+      <point x="278.0" y="1059.0"/>
+      <point x="207.0" y="1059.0" type="curve"/>
+      <point x="207.0" y="1059.0" type="line"/>
+      <point x="137.0" y="1059.0"/>
+      <point x="80.0" y="1001.0"/>
+      <point x="80.0" y="928.0" type="curve"/>
+      <point x="80.0" y="928.0" type="line"/>
+      <point x="80.0" y="858.0"/>
+      <point x="137.0" y="800.0"/>
+      <point x="207.0" y="800.0" type="curve"/>
+      <point x="207.0" y="800.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

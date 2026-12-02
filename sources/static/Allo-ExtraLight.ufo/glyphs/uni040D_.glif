@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni040D" format="2">
+  <advance width="1535.6666666666667"/>
+  <unicode hex="040D"/>
+  <anchor x="765.6666666666666" y="0.0" name="bottom"/>
+  <anchor x="1331.6666666666667" y="0.0" name="lfthook"/>
+  <anchor x="202.66666666666666" y="0.0" name="lfthook2"/>
+  <anchor x="763.3333333333334" y="1929.3333333333335" name="top"/>
+  <anchor x="1331.3333333333335" y="0.0" name="cyrtic"/>
+  <outline>
+    <component base="Ii-cy"/>
+    <component base="gravecomb" xOffset="396.66666666666663" yOffset="372.0"/>
+  </outline>
+</glyph>

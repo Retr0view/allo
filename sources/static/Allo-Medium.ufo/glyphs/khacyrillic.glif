@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="khacyrillic" format="2">
+  <advance width="1115.3200000000002"/>
+  <unicode hex="0445"/>
+  <anchor x="563.3399999999999" y="0.0" name="bottom"/>
+  <anchor x="1020.54" y="0.0" name="cyrtic"/>
+  <anchor x="883.06" y="0.0" name="right"/>
+  <anchor x="563.3399999999999" y="1118.0" name="top"/>
+  <outline>
+    <component base="x"/>
+  </outline>
+</glyph>

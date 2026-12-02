@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bullet.case.ss05" format="2">
+  <advance width="973"/>
+  <outline>
+    <component base="bullet.ss05" yOffset="175"/>
+  </outline>
+</glyph>

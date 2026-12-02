@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="_part.cyrtic" format="2">
+  <advance width="393"/>
+  <anchor x="218" y="0" name="_cyrtic"/>
+  <outline>
+    <contour>
+      <point x="111.0" y="-197.622789410255"/>
+      <point x="111.0" y="-197.622789410255"/>
+      <point x="111.0" y="-197.622789410255" type="curve"/>
+      <point x="111.0" y="-265.20985654580267"/>
+      <point x="165.79014345419733" y="-320.0"/>
+      <point x="233.377210589745" y="-320.0" type="curve"/>
+      <point x="233.377210589745" y="-320.0" type="line"/>
+      <point x="300.2752263084849" y="-320.0"/>
+      <point x="354.77572813080627" y="-266.28082694166267"/>
+      <point x="355.7416637527249" y="-199.38978512379984" type="curve"/>
+      <point x="359.58583301688526" y="66.81893641930316" type="line"/>
+      <point x="361.3615400504929" y="189.7866484966333"/>
+      <point x="317.78203891779515" y="234.0"/>
+      <point x="194.80150651936077" y="234.0" type="curve"/>
+      <point x="109.0" y="234.0" type="line"/>
+      <point x="65.3695047633673" y="234.0"/>
+      <point x="30.0" y="198.6304952366327"/>
+      <point x="30.0" y="155.0" type="curve"/>
+      <point x="30.0" y="79.0" type="line"/>
+      <point x="30.0" y="35.36950476336731"/>
+      <point x="65.3695047633673" y="0.0"/>
+      <point x="109.0" y="0.0" type="curve"/>
+      <point x="111.0" y="0.0" type="line"/>
+      <point x="111.0" y="-197.622789410255" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Hdotbelow.ss05" format="2">
+  <advance width="1529.04"/>
+  <anchor x="766.52" y="0.0" name="bottom"/>
+  <anchor x="291.84" y="0.64" name="cedilla"/>
+  <anchor x="1374.92" y="0.0" name="cyrtic"/>
+  <anchor x="1107.6" y="0.0" name="lfthook"/>
+  <anchor x="1374.92" y="0.0" name="right"/>
+  <anchor x="159.12" y="1490.0" name="tonos"/>
+  <anchor x="766.52" y="1490.0" name="top"/>
+  <outline>
+    <component base="H"/>
+    <component base="dotbelow.ss05" xOffset="498.84"/>
+  </outline>
+</glyph>

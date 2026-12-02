@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tshecyrillic" format="2">
+  <advance width="1119.84"/>
+  <unicode hex="045B"/>
+  <anchor x="562.92" y="0.0" name="bottom"/>
+  <anchor x="218.64" y="0.0" name="cedilla"/>
+  <anchor x="303.6" y="1262.0" name="cross"/>
+  <anchor x="779.52" y="0.0" name="lfthook"/>
+  <anchor x="218.64" y="1490.0" name="top"/>
+  <outline>
+    <component base="hbar"/>
+  </outline>
+</glyph>

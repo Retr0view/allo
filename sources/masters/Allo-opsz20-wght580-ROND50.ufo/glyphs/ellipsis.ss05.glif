@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ellipsis.ss05" format="2">
+  <advance width="1669.84"/>
+  <outline>
+    <component base="period.ss05"/>
+    <component base="period.ss05" xOffset="551.96"/>
+    <component base="period.ss05" xOffset="1104.28"/>
+  </outline>
+</glyph>

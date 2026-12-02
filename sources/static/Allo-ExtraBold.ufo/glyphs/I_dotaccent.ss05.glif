@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idotaccent.ss05" format="2">
+  <advance width="562.96"/>
+  <anchor x="279.96000000000004" y="0.0" name="bottom"/>
+  <anchor x="279.96000000000004" y="783.44" name="cross"/>
+  <anchor x="456.03999999999996" y="0.0" name="ogonek"/>
+  <anchor x="479.64" y="0.0" name="right"/>
+  <anchor x="106.92" y="1490.0" name="tonos"/>
+  <anchor x="282.24" y="1957.3600000000001" name="top"/>
+  <outline>
+    <component base="I"/>
+    <component base="dotaccentcomb.ss05" xOffset="-19.12" yOffset="372.0"/>
+  </outline>
+</glyph>

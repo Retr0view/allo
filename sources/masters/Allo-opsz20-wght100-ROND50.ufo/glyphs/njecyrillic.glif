@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="njecyrillic" format="2">
+  <advance width="1711"/>
+  <unicode hex="045A"/>
+  <anchor x="796" y="1081" name="top"/>
+  <outline>
+    <contour>
+      <point x="163.00051906075024" y="-3.734670604386711"/>
+      <point x="167.6648274911308" y="-8.4"/>
+      <point x="178.74999999635338" y="-8.4" type="curve"/>
+      <point x="184.82318744578046" y="-8.4"/>
+      <point x="186.17697081999313" y="-8.4"/>
+      <point x="192.25000000368755" y="-8.4" type="curve"/>
+      <point x="203.33488363211143" y="-8.4"/>
+      <point x="207.99974323197122" y="-3.734635365508735"/>
+      <point x="208" y="7.349999996332915" type="curve"/>
+      <point x="208" y="532" type="line"/>
+      <point x="901" y="532" type="line"/>
+      <point x="901" y="16.31" type="line"/>
+      <point x="901" y="4.26"/>
+      <point x="905.26" y="0"/>
+      <point x="917.31" y="0" type="curve"/>
+      <point x="1248" y="0" type="line"/>
+      <point x="1470" y="0"/>
+      <point x="1616" y="110"/>
+      <point x="1616" y="288" type="curve"/>
+      <point x="1616" y="465"/>
+      <point x="1470" y="575"/>
+      <point x="1248" y="575" type="curve"/>
+      <point x="947" y="575" type="line"/>
+      <point x="947" y="1080.6200000037475" type="line"/>
+      <point x="946.9988854002887" y="1091.9510750180439"/>
+      <point x="942.2321529160394" y="1096.72"/>
+      <point x="930.9000000037695" y="1096.72" type="curve"/>
+      <point x="924.6930770249744" y="1096.72"/>
+      <point x="923.3064177040561" y="1096.72"/>
+      <point x="917.0999999962305" y="1096.72" type="curve"/>
+      <point x="905.7687695713038" y="1096.72"/>
+      <point x="901.0002770465582" y="1091.9509625541168"/>
+      <point x="901" y="1080.6200000037486" type="curve"/>
+      <point x="901" y="575" type="line"/>
+      <point x="208" y="575" type="line"/>
+      <point x="208" y="1080.970000003667" type="line"/>
+      <point x="207.99893207977382" y="1092.0547442881202"/>
+      <point x="203.33577703841326" y="1096.72"/>
+      <point x="192.25000000364662" y="1096.72" type="curve"/>
+      <point x="186.17724972429835" y="1096.72"/>
+      <point x="184.82218186255315" y="1096.72"/>
+      <point x="178.74999999635338" y="1096.72" type="curve"/>
+      <point x="167.66526059711236" y="1096.72"/>
+      <point x="163.00012580725573" y="1092.054617764667"/>
+      <point x="163.00000000000003" y="1080.9700000036673" type="curve"/>
+      <point x="163" y="7.349999996332791" type="line"/>
+    </contour>
+    <contour>
+      <point x="947" y="531" type="line"/>
+      <point x="1248" y="531" type="line"/>
+      <point x="1444" y="531"/>
+      <point x="1570" y="441"/>
+      <point x="1570" y="291" type="curve"/>
+      <point x="1570" y="136"/>
+      <point x="1444" y="43"/>
+      <point x="1248" y="43" type="curve"/>
+      <point x="947" y="43" type="line"/>
+    </contour>
+  </outline>
+</glyph>

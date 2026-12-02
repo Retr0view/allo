@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="adotbelow.ss05" format="2">
+  <advance width="1181.56"/>
+  <anchor x="579.84" y="0.0" name="bottom"/>
+  <anchor x="1043.72" y="0.0" name="ogonek"/>
+  <anchor x="585.52" y="1118.0" name="top"/>
+  <outline>
+    <component base="a"/>
+    <component base="dotbelow.ss05" xOffset="310.8"/>
+  </outline>
+</glyph>

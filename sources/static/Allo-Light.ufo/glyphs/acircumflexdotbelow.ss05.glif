@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acircumflexdotbelow.ss05" format="2">
+  <advance width="1097.6666666666667"/>
+  <anchor x="538.0" y="0.0" name="bottom"/>
+  <anchor x="943.3333333333335" y="0.0" name="ogonek"/>
+  <anchor x="534.0" y="1559.6666666666667" name="top"/>
+  <outline>
+    <component base="a"/>
+    <component base="circumflexcomb" xOffset="120.33333333333334"/>
+    <component base="dotbelow.ss05" xOffset="320.33333333333337"/>
+  </outline>
+</glyph>

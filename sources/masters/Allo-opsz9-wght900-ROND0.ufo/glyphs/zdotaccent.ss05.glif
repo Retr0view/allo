@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zdotaccent.ss05" format="2">
+  <advance width="1214"/>
+  <anchor x="613" y="0" name="bottom"/>
+  <anchor x="1092" y="0" name="bottomr"/>
+  <anchor x="605" y="558" name="cross"/>
+  <anchor x="608" y="1600" name="top"/>
+  <outline>
+    <component base="z"/>
+    <component base="dotaccentcomb.ss05" xOffset="286"/>
+  </outline>
+</glyph>

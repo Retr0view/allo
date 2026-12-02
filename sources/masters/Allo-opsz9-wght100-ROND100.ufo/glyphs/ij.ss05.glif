@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ij.ss05" format="2">
+  <advance width="899"/>
+  <anchor x="643" y="-442" name="bottom"/>
+  <anchor x="671" y="628" name="cross"/>
+  <anchor x="250" y="0" name="ogonek"/>
+  <anchor x="672" y="1507" name="top"/>
+  <outline>
+    <component base="i.ss05"/>
+    <component base="j.ss05" xOffset="438"/>
+  </outline>
+</glyph>

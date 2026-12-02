@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Kacyr" format="2">
+  <advance width="1383"/>
+  <unicode hex="041A"/>
+  <anchor x="736" y="0" name="bottom"/>
+  <anchor x="697" y="1490" name="top"/>
+  <anchor x="1403" y="0" name="cyrtic"/>
+  <outline>
+    <component base="K"/>
+  </outline>
+</glyph>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Te-cy" format="2">
+  <advance width="1298.94"/>
+  <unicode hex="0422"/>
+  <anchor x="650.2" y="0.0" name="bottom"/>
+  <anchor x="759.28" y="0.0" name="bottomr"/>
+  <anchor x="651.2" y="0.0" name="cedilla"/>
+  <anchor x="654.38" y="745.54" name="cross"/>
+  <anchor x="763.28" y="0.0" name="cyrtic"/>
+  <anchor x="713.64" y="0.0" name="right"/>
+  <anchor x="650.2" y="1490.0" name="top"/>
+  <outline>
+    <component base="T"/>
+  </outline>
+</glyph>
