@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carved Study specimen</title>
+<style>
+@font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); }
+* { box-sizing: border-box }
+body { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
+h1 { font-size: 1.25rem }
+form { display: flex; flex-wrap: wrap; gap: 1rem 3rem; padding: 1.5rem 0; border-block: 1px solid }
+label { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem }
+input { grid-column: span 2; accent-color: #704326 }
+textarea { width: 100%; min-height: 3.8em; margin-top: .4em; border: 0; color: inherit; background: transparent; font: clamp(2.8rem,8vw,7rem)/1.2 Carved,sans-serif; resize: vertical }
+</style>
+<h1>Carved Study</h1>
+<form>
+<label>Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="80"></label>
+<label>Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="55"></label>
+</form>
+<textarea aria-label="Specimen text" spellcheck="false">Hill Country
+Hand cut in stone</textarea>
+<script>
+const specimen = document.querySelector("textarea");
+const sliders = document.querySelectorAll("input");
+function update() {
+  for (const slider of sliders) slider.labels[0].querySelector("output").value = slider.value;
+  specimen.style.fontVariationSettings = '"FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value;
+}
+document.querySelector("form").addEventListener("input", update);
+update();
+</script>
+</html>
