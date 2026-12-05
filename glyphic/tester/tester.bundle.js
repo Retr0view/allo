@@ -387,6 +387,7 @@
     ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
     ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
     ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
+    ["balance", "Counter balance", 0, 100, 0, "", "#c6a9ec"],
     ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
     ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
     ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
@@ -403,7 +404,7 @@
     text.style.fontWeight = values.weight;
     text.style.fontVariantNumeric = figures.querySelector(":checked").value;
     text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
-    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "CNTR" ' + values.counter + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
+    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
@@ -413,7 +414,7 @@
       values[id] = value;
       dial.textContent = value + (unit === "%" ? unit : "");
       dial.setAttribute("aria-valuenow", value);
-      dial.setAttribute("aria-valuetext", value + unit);
+      dial.setAttribute("aria-valuetext", id === "balance" ? 100 - value + "% inner, " + value + "% outer" : value + unit);
       dial.style.setProperty("--angle", (value - min) / (max - min) * 270 + "deg");
     };
     const group = document.createElement("div");
@@ -429,6 +430,11 @@
     dial.setAttribute("aria-valuemax", max);
     dial.style.setProperty("--accent", color);
     group.append(dial, label);
+    if (id === "balance") {
+      const endpoints = document.createElement("small");
+      endpoints.textContent = "0 inner \xB7 100 outer";
+      group.append(endpoints);
+    }
     section.querySelector(".dials").append(group);
     const range = { min, max, step: 1 };
     set(initial);
@@ -461,7 +467,7 @@
   function updateControls() {
     for (const group of section.querySelectorAll(".dial-group")) {
       const axis = group.dataset.axis;
-      group.hidden = font.value === "allo" && ["flare", "cut", "trap", "counter", "relief"].includes(axis) || axis === "optical" && autoOptical.checked;
+      group.hidden = font.value === "allo" && ["flare", "cut", "trap", "counter", "balance", "relief"].includes(axis) || axis === "optical" && autoOptical.checked;
     }
     applyType();
   }
@@ -471,6 +477,7 @@
   updateControls();
   var samples = {
     Headline: "Ensor",
+    Counters: "Ensor \xB7 minimum \xB7 success\nSUGAR \xB7 JUG \xB7 \u0424\u043E\u0440\u043C\u0430\n23569 \xB7 8088 \xB7 \u215C \xB7 \u20AC68",
     Joins: "corner \xB7 minimum\nKMNWY  kmnrw",
     Pangram: "Sphinx of black quartz, judge my vow.",
     Numbers: "0123456789\n147.25  \xB7  2 + 2 = 4",

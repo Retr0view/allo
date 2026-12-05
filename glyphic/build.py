@@ -5,6 +5,8 @@ from unicodedata import category
 from pathlib import Path
 
 from counters import tune_counters
+from counter_balance import add_counter_balance
+from family_counters import tune_family_counters
 from spacing import tune_spacing
 
 from fontTools.misc.fixedTools import otRound
@@ -294,7 +296,7 @@ def extend_axes(font, axes):
         record.AxisOrdering = stat.DesignAxisCount
         stat.DesignAxisRecord.Axis.append(record)
         stat.DesignAxisCount += 1
-    # Positions, advances and kerning are independent of the two new axes.
+    # Positions, advances and kerning are independent of the added outline axes.
     for table in ("GDEF", "HVAR", "MVAR"):
         store = font[table].table.VarStore
         if store:
@@ -529,7 +531,9 @@ def build(reach, filename):
     tune_spacing(font)
     add_ink_traps(font)
     tune_counters(font)
-    extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension")])
+    extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension"), ("CBAL", 0, 0, 100, "Counter balance")])
+    add_counter_balance(font)
+    tune_family_counters(font)
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 

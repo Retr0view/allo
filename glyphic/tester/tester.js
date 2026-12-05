@@ -11,6 +11,7 @@ const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
   ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
+  ["balance", "Counter balance", 0, 100, 0, "", "#c6a9ec"],
   ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
   ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
@@ -30,7 +31,7 @@ function applyType() {
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
-      ', "CNTR" ' + values.counter + ', "SHLD" ' + values.relief) +
+      ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
@@ -51,13 +52,20 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
   dial.setAttribute("aria-valuemax", max);
   dial.style.setProperty("--accent", color);
   group.append(dial, label);
+  if (id === "balance") {
+    const endpoints = document.createElement("small");
+    endpoints.textContent = "0 inner · 100 outer";
+    group.append(endpoints);
+  }
   section.querySelector(".dials").append(group);
   const range = { min, max, step: 1 };
   function set(value) {
     values[id] = value;
     dial.textContent = value + (unit === "%" ? unit : "");
     dial.setAttribute("aria-valuenow", value);
-    dial.setAttribute("aria-valuetext", value + unit);
+    dial.setAttribute("aria-valuetext", id === "balance"
+      ? (100 - value) + "% inner, " + value + "% outer"
+      : value + unit);
     dial.style.setProperty("--angle", (value - min) / (max - min) * 270 + "deg");
   }
   set(initial);
@@ -85,7 +93,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "relief"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "balance", "relief"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
@@ -97,6 +105,7 @@ updateControls();
 
 const samples = {
   Headline: "Ensor",
+  Counters: "Ensor · minimum · success\nSUGAR · JUG · Форма\n23569 · 8088 · ⅜ · €68",
   Joins: "corner · minimum\nKMNWY  kmnrw",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",
