@@ -11,7 +11,7 @@ const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
   ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
-  ["balance", "Counter balance", 0, 100, 0, "", "#c6a9ec"],
+  ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
   ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
   ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
@@ -105,7 +105,7 @@ updateControls();
 
 const samples = {
   Headline: "Ensor",
-  Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →",
+  Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →\n@ © ® ¶ & § ∞",
   Joins: "corner · minimum\nKMNWY  kmnrw",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",

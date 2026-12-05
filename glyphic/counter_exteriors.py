@@ -28,14 +28,15 @@ BOWL_GROUPS = {
     'iucyrillic.BGR': (((28, 33, 38), 33, 38, 1, 0.26),),
     'o.sups ordmasculine': (((0, 4, 8, 12, 0), 0, 4, 1, 0.24),),
     'a aogonek': (((4, 8, 12), 8, 4, 1, 0.12),),
-    'a.sups ordfeminine': (((3, 6, 10), 6, 3, 1, 0.12),),
-    'e.sups': (((7, 11, 15), 7, 11, 1, 0.09),),
+    'a.sups ordfeminine': (((3, 6, 10), 6, 3, 1, 0.23),),
+    'e.sups': (((7, 11, 15), 7, 11, 1, 0.24),),
     'D': (((14, 0, 5), 0, 5, 1, 0.2),),
-    'P': (((10, 14, 18), 14, 10, 1, 0.2),),
-    'R': (((10, 14, 18), 14, 10, 1, 0.2),),
-    'Thorn': (((14, 18, 22), 18, 22, 1, 0.2),),
+    'njecyrillic': (((39, 43, 47), 43, 39, 1, .80),),
+    'ljecyrillic': (((24, 28, 32), 28, 24, 1, .80),),
+    'P R': (((10, 14, 18), 14, 10, 1, 0.36),),
+    'Thorn': (((14, 18, 22), 18, 22, 1, 0.36),),
     'OE': (((1, 6, 11), 6, 1, 1, 0.2),),
-    'B': (((8, 12, 16), 12, 8, 2, 0.18), ((17, 21, 25), 21, 25, 1, 0.2)),
+    'B': (((8, 12, 16), 12, 8, 2, 0.29), ((17, 21, 25), 21, 25, 1, 0.32)),
     'theta': (((0, 4, 8), 0, 4, 2, 0.16), ((9, 13, 17), 9, 13, 1, 0.18)),
 }
 
@@ -112,12 +113,11 @@ GRAPHIC_SECTORS = {
          ((36, 0), 1, 0, 49, 0.09, 0.0585)),
     'currency': (((0, 3, 6), 1, 3, 96, 0.15, 0.0975), ((23, 26, 29), 0, 26, 92, 0.15, 0.0975),
          ((46, 49, 52), 1, 49, 104, 0.15, 0.0975), ((69, 72, 75), 0, 72, 100, 0.15, 0.0975)),
-    'infinity': (((0, 4, 8), 0, 4, 39, 0.12, 0.078), ((18, 22, 26), 0, 22, 58, 0.12, 0.078)),
-    'ampersand': (((0, 3, 7, 10), 1, 3, 67, 0.12, 0.078),
-         ((12, 16, 20, 24, 28), 1, 20, 93, 0.11, 0.0715)),
+    'infinity': (((0, 4, 8), 0, 4, 39, 0.27, 0.18), ((18, 22, 26), 0, 22, 58, 0.27, 0.18)),
+    'ampersand': (((0, 3, 7, 10), 1, 3, 67, 0.24, 0.16),
+         ((12, 16, 20, 24, 28), 1, 20, 93, 0.22, 0.15)),
     'section': (((34, 37, 41), 0, 37, 102, 0.14, 0.091),
          ((77, 80, 84), 0, 80, 94, 0.14, 0.091)),
-    'at': (((4, 9, 14, 19), 0, 9, 78, 0.1, 0.065),),
     'two': (((42, 46, 51, 56), 1, 46, 24, 0.18, 0.117),),
     'two.sups': (((35, 38, 42, 45), 1, 38, 20, 0.15, 0.0975),),
     'three': (((91, 0, 4, 8), 1, 4, 26, 0.17, 0.1105),
@@ -190,4 +190,34 @@ def graphics_shifts(name, coords, flags, ends):
     for anchors, axis, p, q, gain, wall_limit in GRAPHIC_SECTORS[name]:
         limit = wall_limit * abs(coords[p][axis] - coords[q][axis])
         shift_chain(shifts, coords, flags, ends, anchors, [gain] * len(anchors), [limit] * len(anchors), True)
+    return shifts
+
+
+def at_shifts(coords, flags, ends, exterior):
+    """Tighten the spiral and the letter inside it at their own stroke widths."""
+    shifts = GlyphCoordinates.zeros(len(coords))
+    wrap_wall = min(coords[78][0] - coords[9][0], coords[14][1] - coords[73][1],
+                    coords[83][1] - coords[4][1], coords[19][0] - coords[68][0])
+    eye_wall = min(coords[99][0] - coords[36][0], coords[40][1] - coords[111][1],
+                   coords[103][1] - coords[32][1])
+    if exterior:
+        # Keep the outer lowercase bowl clear of the spiral surrounding it.
+        gap = min(coords[36][0] - coords[78][0], coords[73][1] - coords[40][1],
+                  coords[32][1] - coords[83][1])
+        wrap = (0, 4, 9, 14, 19, 24)
+        bowl = (29, 32, 36, 40, 44)
+        bowl_limit = min(.23 * eye_wall, .18 * gap)
+        wrap_tapers = (.55, 1, 1, 1, .6)
+        bowl_tapers = (.5, 1, 1, .5)
+    else:
+        wrap = (64, 68, 73, 78, 83, 87)
+        bowl = (99, 103, 107, 111, 99)
+        bowl_limit = .23 * eye_wall
+        wrap_tapers = (.6, 1, 1, 1, .55)
+        bowl_tapers = (1, 1, 1, 1)
+    # The taper lets the open end and the spiral-to-stem join keep their angle.
+    for anchors, tapers, gain, limit in ((wrap, wrap_tapers, .22, .27 * wrap_wall),
+                                         (bowl, bowl_tapers, .18, bowl_limit)):
+        shift_chain(shifts, coords, flags, ends, anchors, [gain * t for t in tapers],
+                    [limit * t for t in tapers], True)
     return shifts

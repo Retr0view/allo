@@ -8,6 +8,7 @@ from counter_balance import apply_balance_variations, fit_ink_budget, ink_area
 from counter_exteriors import shift_chain
 from counters import apply_counter_variations, master_grid, upper_curve_gain
 from open_counters import tighten_arc
+from symbol_curves import CURVED_SIGNS, sign_curves
 
 
 # C and G share a rhythm. The aperture and spur, S spine, and Q tail have
@@ -24,20 +25,23 @@ CAPS = {
 
 CAPS['Uhorn'] = CAPS['U']
 CAPS['Uogonek'] = (((3, 7), (1,), (25, 29, 33), (1, 1), (3, 29, 1), .26),)
-CAPS['registered'] = (((68, 71, 74), (1, 1), (87, 91, 95), (1, 1), (71, 91, 0), .12),)
 
 # Add a second swept stroke on selected already-treated letters.
 SUPPLEMENTAL = {
     'a': {(17, 21), (21, 25), (38, 42), (42, 47)},
     'aogonek': {(17, 21), (21, 25), (38, 42), (42, 47)},
+    'a.sups': {(14, 17), (17, 20), (31, 34), (34, 38)},
+    'ordfeminine': {(14, 17), (17, 20), (31, 34), (34, 38)},
+    'e.sups': {(20, 23), (23, 26), (0, 3), (3, 7)},
     'g': {(21, 25), (25, 29), (0, 5), (5, 9)},
+    'ljecyrillic': {(10, 14), (39, 43)},
 }
 
 # The construction pass shapes these strokes and diagrams. In Д, the short
 # clockwise return belongs to the triangular counter rather than the exterior.
 GEOMETRIC = {'circleblack', 'uni25CB', 'brokenCircleNorthWestArrow', 'placeofinterestsign',
              'asciitilde', 'afii57636', 'approxequal', 'uni2248', 'blackSquare', 'whiteSquare',
-             'blackstar', 'afii10021'}
+             'blackstar', 'afii10021', 'decyrillic'}
 
 
 def capital_shifts(name, glyph, exterior):
@@ -64,8 +68,7 @@ def curved_spans(name, glyph):
     for ring, last in enumerate(glyph.endPtsOfContours):
         anchors = [i for i in range(first, last + 1) if glyph.flags[i] & 1]
         for a, b in zip(anchors, anchors[1:] + anchors[:1]):
-            if ((name in ('copyright', 'registered') and ring < 2) or
-                    (name.startswith('question') and ring > 0) or (name.startswith('uni060B') and ring > 1)):
+            if (name.startswith('question') and ring > 0) or (name.startswith('uni060B') and ring > 1):
                 continue
             handles = list(range(a + 1, b)) if a < b else [*range(a + 1, last + 1), *range(first, b)]
             if len(handles) < 2:
@@ -91,17 +94,50 @@ def curved_spans(name, glyph):
     return result
 
 
+def tighten_hook_return(shifts, glyph, a, b, handles, limit):
+    """Shorten the bend of a hook while giving its adjoining return the same tangent."""
+    coords = glyph.coordinates
+    # The apex is the endpoint with a horizontal tangent. The opposite end
+    # meets the stem. Move the apex towards that stem to lengthen the flat.
+    choices = ((a, b, handles[0], -1), (b, a, handles[-1], 1))
+    for pole, stem, handle, step in choices:
+        px, py = coords[pole]
+        hx, hy = coords[handle]
+        span = coords[stem][0] - px
+        if abs(span) < 32 or abs(hy - py) > .12 * abs(hx - px):
+            continue
+        first = next((end + 1 for end in reversed(glyph.endPtsOfContours) if end < pole), 0)
+        last = next(end for end in glyph.endPtsOfContours if end >= pole)
+        i = first + (pole - first + step) % (last - first + 1)
+        returning = []
+        while not glyph.flags[i] & 1:
+            returning.append(i)
+            i = first + (i - first + step) % (last - first + 1)
+        if not returning or (coords[i][0] - px) * span >= 0:
+            continue
+        gain = min(.15, .38 * limit / abs(span))
+        for j in (*handles, pole):
+            dx, dy = shifts[j]
+            shifts[j] = dx + round(gain * (coords[stem][0] - coords[j][0])), dy
+        for k, j in enumerate(returning):
+            dx, dy = shifts[j]
+            shifts[j] = dx + round(gain * span * (1 - k / len(returning))), dy
+        break
+
+
 def family_shifts(name, glyph, spans, limit, strength):
     inner = GlyphCoordinates.zeros(len(glyph.coordinates))
     outer = GlyphCoordinates.zeros(len(glyph.coordinates))
+    hook = (name in {'jdotless', 'esh', 't', 'tbar', 'f', 'f.short', '_part.f_base'}
+            or (len(name) > 1 and set(name.split('_')) <= {'f', 't'}))
     for a, b, handles, is_outer in spans:
         target = outer if is_outer else inner
         # The outer perimeter is usually longer. Give the inner space the
         # firmer turn and taper both to the ink available in the current master.
         gain = strength * (.76 if is_outer else 1)
-        if name == 'copyright' and is_outer:
-            gain *= .38  # Keep the small C clear of its enclosing ring.
         tighten_arc(target, glyph.coordinates, glyph.flags, a, b, gain, limit * gain, handles, True, True)
+        if hook:
+            tighten_hook_return(target, glyph, a, b, handles, limit)
     base_area = ink_area(glyph)
     inner = fit_ink_budget(glyph, inner, base_area, .035 * base_area)
     original = glyph.coordinates
@@ -132,7 +168,7 @@ def tune_family_counters(font, strength=.30):
         variations = font['gvar'].variations[name]
         if name in fixed_marks or 'comb' in name or name.startswith(('ogonek.', 'commaaccent')):
             continue
-        if name not in SUPPLEMENTAL and any('CNTR' in v.axes for v in variations):
+        if name not in SUPPLEMENTAL and name not in CURVED_SIGNS and any('CNTR' in v.axes for v in variations):
             continue
         spans = curved_spans(name, sharp[name]._getGlyphInstance())
         if name in SUPPLEMENTAL:
@@ -140,12 +176,14 @@ def tune_family_counters(font, strength=.30):
         gain = min(strength, .21) if name.split('.')[0] in symbols else strength
         # Route dots, solid emblems and single-sided shapes through the
         # construction pass when they lack a pair of curved strokes.
-        if name not in CAPS and {outer for *_, outer in spans} != {False, True}:
+        if name not in CAPS and name not in CURVED_SIGNS and {outer for *_, outer in spans} != {False, True}:
             continue
         inner_masters, outer_masters = [], []
         for gs, limit in zip(sets, limits):
             instance = gs[name]._getGlyphInstance()
-            if name in CAPS:
+            if name in CURVED_SIGNS:
+                inside, outside = sign_curves(name, instance)
+            elif name in CAPS:
                 inside, outside = (capital_shifts(name, instance, exterior) for exterior in (False, True))
             else:
                 inside, outside = family_shifts(name, instance, spans, limit, gain)
@@ -156,5 +194,5 @@ def tune_family_counters(font, strength=.30):
         start = len(variations)
         upper = [m * upper_curve_gain(name) for m in inner_masters]
         apply_counter_variations(font, name, model, inner_masters, 0, len(glyph.coordinates), upper)
-        outer_gain = 1.10 if name in {"copyright", "registered"} else 1.28
+        outer_gain = upper_curve_gain(name) if name in CURVED_SIGNS else 1.28
         apply_balance_variations(variations, variations[start:], model, outer_masters, outer_gain)

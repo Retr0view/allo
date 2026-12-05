@@ -17,11 +17,16 @@ EXTENDED = (
     ("b d p q g a.1 aogonek.1 thorn dong eth", 0, (.28,)),
     ("becyrillic becyrillic.SRB afii10048 iucyrillic iucyrillic.BGR", 0, (.26,)),
     ("o.sups ordmasculine", 0, (.24,)),
-    ("a aogonek a.sups ordfeminine", 0, (.12,)),
-    ("e eogonek eturn e.sups", 0, (.14,)),
+    ("a aogonek", 0, (.12,)),
+    ("a.sups ordfeminine", 0, (.23,)),
+    ("e eogonek eturn", 0, (.14,)),
+    ("e.sups", 0, (.24,)),
     ("ae", 0, (.12, .14)),
-    ("D P R Thorn OE peso uni20BD", 0, (.20,)),
-    ("B bitcoin baht", 0, (.20, .18)),
+    ("D OE peso uni20BD", 0, (.20,)),
+    ("P R Thorn", 0, (.36,)),
+    ("njecyrillic ljecyrillic", 0, (.80,)),
+    ("bitcoin baht", 0, (.20, .18)),
+    ("B", 0, (.32, .29)),
     ("theta", 0, (.18, .16)),
     ("six nine", 0, (.17,)),
     ("six.ss01 nine.ss01", 0, (.19,)),
@@ -31,17 +36,16 @@ EXTENDED = (
     ("_zero_percent degree", 0, (.18,)),
     ("currency uni2315", 0, (.15,)),
     ("numero", 1, (.18,)),
-    ("infinity", 0, (.10, .10)),
-    ("ampersand", 0, (.11, .11)),
+    ("infinity", 0, (.24, .24)),
+    ("ampersand", 0, (.22, .22)),
     ("section", 0, (.10,)),
-    ("at", 0, (.055,)),
 )
 
 
 # Scale only the second half of the dial. Small, enclosed details have less
 # room than open shoulders and the two large lobes of an eight.
 def upper_curve_gain(name):
-    if name in {"at", "copyright", "registered"}:
+    if name in {"copyright", "registered"}:
         return 1.18
     if name in {"ampersand", "infinity", "section", "currency", "degree", "_zero_percent", "uni2315", "numero"}:
         return 1.45

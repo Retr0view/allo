@@ -6,9 +6,26 @@ All **164 encoded punctuation marks and symbols** respond to Counter tension in 
 
 In **€ £ ? ( )**, the broad curves tighten first. In **¥ # + →**, the visible change occurs where strokes meet or turn. In **– = · …**, the contour of the stroke end or dot carries the adjustment. The dial follows each construction through case-positioned variants, figure substitutions and components such as the two rings and slash in **%**.
 
-**Counter tension (CNTR)** sets the amount. **Counter balance (CBAL)** moves the effect from inward curves and joins at 0, through both at 50, to exterior turns at 100. At a single-sided dot or bar, the available edge carries the effect throughout. Balance is calibrated from movement perpendicular to the outline. At zero tension, turning balance leaves the drawing fixed.
+**Counter tension (CNTR)** sets the amount. **Counter balance (CBAL)** moves the effect from inward curves and joins at 0, through both at the default of 50, to exterior turns at 100. At a single-sided dot or bar, the available edge carries the effect throughout. Balance is calibrated from movement perpendicular to the outline. At zero tension, turning balance leaves the drawing fixed.
 
 Apparat’s specimen distinguishes tightly drawn counters from gentler outer curves and opens the junctions where strokes meet. In Carved Study, the corresponding choices are firmer bowl corners, shoulders on open forms and short relief at angular joins. Figure spacing, glyph substitutions and the separate Ink traps control stay available in the tester. [Apparat specimen](https://kimeracorp.eu/typefaces/apparat)
+
+## Visibility at specimen size
+
+The raster scan covers all 1,016 drawings with ink in each cut, including components and OpenType alternates. It compares tension 0 and 100 at inner, balanced and outer settings. Text samples use 24 px, weight 400 and Roundness 50. Display samples use 104 px, weight 640 and Roundness 33 with Flare and Chisel at 100.
+
+The percentages below measure the sum of absolute changes in pixel coverage divided by the neutral drawing’s ink coverage, with both drawings aligned to the same pen origin. They show how much of the printed shape changes at full inner tension in the long cut.
+
+| Mark | Previous at 24 px | Revised at 24 px | Previous at 104 px | Revised at 104 px |
+|---|---:|---:|---:|---:|
+| @ | 0.30% | 12.10% | 0.29% | 10.39% |
+| © | 0.83% | 8.49% | 0.82% | 7.98% |
+| ® | 0.20% | 8.44% | 0.17% | 7.79% |
+| ¶ | 0.04% | 9.16% | 0.08% | 7.97% |
+| # | 0.52% | 8.11% | 0.34% | 8.55% |
+| ↔ | 0.08% | 7.57% | 0.06% | 8.02% |
+
+Reproduce the full inventory with `python glyphic/scan_counter_visibility.py glyphic/CarvedStudy.ttf glyphic/CarvedStudyShort.ttf > visibility.csv` from the repository root.
 
 ## Reading the measurements
 
@@ -22,9 +39,9 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 |---|---|---|---:|---:|---|---|
 | ! | U+0021 | `exclam` | 48 / 48 | 48 / 48 | 0,1 / 0,1 | The stem ends and the detached dot respond at their own scale. |
 | " | U+0022 | `quotedbl` | 31 / 31 | 31 / 31 | 0,1 / 0,1 | The end corners tighten along the original stroke direction. |
-| # | U+0023 | `numbersign` | 36 / 36 | 7.8 / 13 | 0,1 / 0,1 | Tension reaches the inner turns of the lattice and the ends of its four strokes. |
+| # | U+0023 | `numbersign` | 65.2 / 65.2 | 45.9 / 53.1 | 0,1 / 0 | Inner balance opens the four-sided central counter. Outer balance shapes the projecting stroke ends. |
 | % | U+0025 | `percent` | 36 / 36 | 36 / 36 | 1,2,4 / 0,2,3 | The miniature rings change together. The diagonal inherits the fraction slash’s end treatment. |
-| &#x26; | U+0026 | `ampersand` | 9.9 / 14.1 | 12 / 17.2 | 1,2 / 0 | Inside balance shapes both eyes. Exterior balance shapes the two outer lobes. |
+| &#x26; | U+0026 | `ampersand` | 19.8 / 29.7 | 24 / 35 | 1,2 / 0 | Inside balance shapes both eyes. Exterior balance shapes the two outer lobes. |
 | ' | U+0027 | `quotesingle` | 31 / 31 | 31 / 31 | 0 / 0 | The end corners tighten along the original stroke direction. |
 | ( | U+0028 | `parenleft` | 52.2 / 89.5 | 49.4 / 89.7 | 0 / 0 | The long concave and convex sweeps form a matched pair. Their ends and heights hold. |
 | ) | U+0029 | `parenright` | 52.2 / 89.5 | 50 / 89.7 | 0 / 0 | The long concave and convex sweeps form a matched pair. Their ends and heights hold. |
@@ -36,7 +53,7 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 | : | U+003A | `colon` | 39 / 39 | 39 / 39 | 0,1 / 0,1 | The edge of each dot tightens. Repeated dots inherit the same treatment. |
 | ; | U+003B | `semicolon` | 39 / 39 | 39 / 39 | 0,1 / 0,1 | The lower comma hook and upper dot each inherit their own treatment. |
 | ? | U+003F | `question` | 41.9 / 72.1 | 20.6 / 30.5 | 0 / 0 | The curved hook responds above the neck. The separate dot stays in position. |
-| @ | U+0040 | `at` | 4.2 / 5 | 4 / 4 | 1 / 0 | The inner eye and the outer spiral take turns carrying tension. Its terminal holds. |
+| @ | U+0040 | `at` | 82 / 128 | 67 / 97 | 0,1 / 0 | Inner balance shapes the open spiral channel and the eye of the a. Outer balance shapes the spiral silhouette and the outside of its bowl. |
 | &#x5B; | U+005B | `bracketleft` | 29 / 29 | 13 / 13 | 0 / 0 | The two inside elbows and the outside corners of the bracket carry tension. |
 | &#x5C; | U+005C | `backslash` | 45 / 45 | 45 / 45 | 0 / 0 | The corners at each end carry tension along the diagonal. |
 | &#x5D; | U+005D | `bracketright` | 29 / 29 | 13 / 13 | 0 / 0 | The two inside elbows and the outside corners of the bracket carry tension. |
@@ -44,9 +61,9 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 | { | U+007B | `braceleft` | 16.3 / 27.5 | 18 / 29 | 0 / 0 | The paired curves retain the center cusp, straight shaft portions and enclosing direction. |
 | } | U+007D | `braceright` | 15.5 / 26 | 17 / 30 | 0 / 0 | The paired curves retain the center cusp, straight shaft portions and enclosing direction. |
 | ¡ | U+00A1 | `exclamdown` | 46 / 46 | 46 / 46 | 0,1 / 0,1 | The stem ends and the detached dot respond at their own scale. |
-| § | U+00A7 | `section` | 7.8 / 11 | 8 / 11.2 | 1 / 0 | The central eye responds inside. Its two flanking curves take the exterior treatment. |
+| § | U+00A7 | `section` | 32 / 46.6 | 23.1 / 30.4 | 0,1 / 0 | The two open hooks turn along with the central eye. |
 | « | U+00AB | `guillemetleft` | 28.4 / 28.4 | 12.8 / 16 | 0,1 / 0,1 | The inside elbow and outside tip give the chevron two places to carry tension. |
-| ¶ | U+00B6 | `paragraph` | 29 / 29 | 13 / 13 | 0 / 0 | The bowl and the shoulders adjoining the stems respond. |
+| ¶ | U+00B6 | `paragraph` | 71 / 122 | 71 / 122 | 0 / 0 | The two broad quadrants of the solid bowl tighten together across the balance range. |
 | · | U+00B7 | `periodcentered` | 39 / 39 | 39 / 39 | 0 / 0 | The edge of each dot tightens. Repeated dots inherit the same treatment. |
 | » | U+00BB | `guillemetright` | 28.4 / 28.4 | 12.8 / 16 | 0,1 / 0,1 | The inside elbow and outside tip give the chevron two places to carry tension. |
 | ¿ | U+00BF | `questiondown` | 41.9 / 72.1 | 20.9 / 31.1 | 0 / 0 | The curved hook responds above the neck. The separate dot stays in position. |
@@ -125,28 +142,28 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 
 | Mark | Code point | Glyph | CBAL 0 | CBAL 100 | Moving contours (in / out) | Shape review |
 |---|---|---|---:|---:|---|---|
-| + | U+002B | `plus` | 29 / 29 | 12 / 12 | 0 / 0 | The inward corners around the crossing and the outward stroke ends carry tension. |
+| + | U+002B | `plus` | 81 / 64 | 16 / 26 | 0 / 0 | The inward corners around the crossing and the outward stroke ends carry tension. |
 | &#x3C; | U+003C | `less` | 61.4 / 61 | 42 / 63 | 0 / 0 | The inside elbow and outside tip give the chevron two places to carry tension. |
 | = | U+003D | `equal` | 30 / 30 | 30 / 30 | 0,1 / 0,1 | The same end treatment is applied to both bars. |
 | &#x3E; | U+003E | `greater` | 61.4 / 61 | 37 / 64 | 0 / 0 | The inside elbow and outside tip give the chevron two places to carry tension. |
 | &#x7C; | U+007C | `bar` | 36 / 36 | 36 / 36 | 0 / 0 | The vertical stems carry tension at their ends. |
 | &#x7E; | U+007E | `asciitilde` | 28 / 28 | 13.7 / 12.2 | 0 / 0 | The crests and troughs carry the treatment along the waves. |
-| ¬ | U+00AC | `logicalnot` | 32 / 32 | 32 / 32 | 0 / 0 | The horizontal bar and vertical return carry tension at the elbow and ends. |
-| ± | U+00B1 | `plusminus` | 29 / 29 | 13 / 13 | 0 / 0,1 | The inward corners around the crossing and the outward stroke ends carry tension. |
-| × | U+00D7 | `multiply` | 29.7 / 29.7 | 10 / 19 | 0 / 0 | The inward corners around the crossing and the outward stroke ends carry tension. |
+| ¬ | U+00AC | `logicalnot` | 59 / 59 | 59 / 59 | 0 / 0 | The horizontal bar and vertical return carry tension at the elbow and ends. |
+| ± | U+00B1 | `plusminus` | 53 / 53 | 14 / 21 | 0 / 0,1 | The inward corners around the crossing and the outward stroke ends carry tension. |
+| × | U+00D7 | `multiply` | 96.2 / 70.7 | 39 / 55 | 0 / 0 | The inward corners around the crossing and the outward stroke ends carry tension. |
 | ÷ | U+00F7 | `divide` | 39 / 39 | 39 / 39 | 0,1,2 / 0,1,2 | The two dots and the bar carry tension. |
 | ⁄ | U+2044 | `fraction` | 36 / 36 | 36 / 36 | 0 / 0 | The corners at each end carry tension along the diagonal. |
-| ← | U+2190 | `leftArrow` | 59 / 59 | 27 / 27 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↑ | U+2191 | `upArrow` | 59 / 59 | 27 / 27 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| → | U+2192 | `rightArrow` | 59 / 59 | 27 / 27 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↓ | U+2193 | `downArrow` | 59 / 59 | 27 / 27 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↔ | U+2194 | `leftRightArrow` | 59 / 59 | 27 / 32 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ⇒ | U+21D2 | `rightDoubleArrow` | 59 / 59 | 25.5 / 25.5 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ⇔ | U+21D4 | `leftRightDoubleArrow` | 59 / 59 | 16 / 29 | 0,1 / 0,1 | The head and shaft carry the treatment at their turns and ends. |
+| ← | U+2190 | `leftArrow` | 84 / 84 | 65 / 60 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↑ | U+2191 | `upArrow` | 84 / 84 | 62 / 58 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| → | U+2192 | `rightArrow` | 84 / 84 | 65 / 60 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↓ | U+2193 | `downArrow` | 84 / 84 | 62 / 58 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↔ | U+2194 | `leftRightArrow` | 84 / 84 | 67 / 62 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ⇒ | U+21D2 | `rightDoubleArrow` | 84 / 84 | 62 / 59 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ⇔ | U+21D4 | `leftRightDoubleArrow` | 84 / 84 | 62 / 58 | 0,1 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
 | − | U+2212 | `minus` | 30 / 30 | 30 / 30 | 0 / 0 | The four end corners carry the treatment along a level bar. |
-| ∞ | U+221E | `infinity` | 7.3 / 10.8 | 13 / 20 | 1,2 / 0 | Inside balance shapes both eyes. Exterior balance shapes the outside shoulders of each loop. |
+| ∞ | U+221E | `infinity` | 17.2 / 25.3 | 32 / 49 | 1,2 / 0 | Inside balance shapes both eyes. Exterior balance shapes the outside shoulders of each loop. |
 | ≈ | U+2248 | `approxequal` | 28 / 28 | 15 / 13.2 | 0,1 / 0,1 | The crests and troughs carry the treatment along the waves. |
-| ≠ | U+2260 | `notequal` | 40 / 40 | 8.8 / 14 | 0 / 0 | The crossing diagonal and horizontal strokes receive a local treatment. |
+| ≠ | U+2260 | `notequal` | 53 / 47 | 21 / 41 | 0 / 0 | The crossing diagonal and horizontal strokes receive a local treatment. |
 | ≤ | U+2264 | `lessequal` | 70.3 / 70.3 | 7 / 12 | 0 / 0,1 | The angled stroke and the separate lower bar carry tension. |
 | ≥ | U+2265 | `greaterequal` | 70.3 / 70.3 | 7 / 12 | 0 / 0,1 | The angled stroke and the separate lower bar carry tension. |
 | ⋯ | U+22EF | `uni22EF` | 39 / 39 | 39 / 39 | 0,1,2 / 0,1,2 | The edge of each dot tightens. Repeated dots inherit the same treatment. |
@@ -156,24 +173,24 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 | Mark | Code point | Glyph | CBAL 0 | CBAL 100 | Moving contours (in / out) | Shape review |
 |---|---|---|---:|---:|---|---|
 | ¦ | U+00A6 | `brokenbar` | 33 / 33 | 33 / 33 | 0,1 / 0,1 | The vertical stems carry tension at their ends. |
-| © | U+00A9 | `copyright` | 27 / 33 | 17 / 19 | 2 / 2 | The C inside the mark carries tension. The enclosing ring holds. |
-| ® | U+00AE | `registered` | 13 / 15 | 6 / 7 | 3 / 2 | The small R carries tension. Keep its leg, stem and enclosing ring distinct. |
+| © | U+00A9 | `copyright` | 55 / 65 | 43 / 48 | 1,2 / 0,2 | The frame and inset C tighten together. Balance selects the inside or outside curves of each. |
+| ® | U+00AE | `registered` | 31 / 37 | 28 / 31 | 1,3 / 0,2 | The frame and inset R tighten together, with a shallower turn in the small bowl. |
 | ° | U+00B0 | `degree` | 9.9 / 14.1 | 11 / 15 | 1 / 0 | The inner or outer quarters of the ring respond at the respective endpoint. |
 | ℃ | U+2103 | `degreecentigrade` | 68 / 117 | 47.8 / 75.8 | 1,2 / 0,2 | The degree ring and adjacent C both inherit changes from their component glyphs. |
 | ℉ | U+2109 | `degreefarenheit` | 29 / 29 | 28 / 28 | 1,2 / 0,2 | The degree ring and adjacent F both inherit the treatment. |
 | № | U+2116 | `numero` | 12.8 / 18.6 | 15 / 23 | 2 / 1 | The raised o responds on its inner or outer edges. The N and underline hold. |
 | ™ | U+2122 | `trademark` | 63.2 / 63.2 | 8.5 / 14 | 0,1 / 0,1 | The small T and M carry tension through their stroke junctions. |
-| ↕ | U+2195 | `upDownArrow` | 59 / 59 | 27 / 32 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↖ | U+2196 | `northWestArrow` | 59 / 59 | 10 / 18 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↗ | U+2197 | `northEastArrow` | 59 / 59 | 10 / 19 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↘ | U+2198 | `southEastArrow` | 59 / 59 | 10 / 18 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ↙ | U+2199 | `southWestArrow` | 59 / 59 | 10 / 19 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
+| ↕ | U+2195 | `upDownArrow` | 84 / 84 | 58 / 54 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↖ | U+2196 | `northWestArrow` | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↗ | U+2197 | `northEastArrow` | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↘ | U+2198 | `southEastArrow` | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ↙ | U+2199 | `southWestArrow` | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
 | ↩ | U+21A9 | `leftHookArrow` | 34 / 59 | 24 / 36.8 | 0 / 0 | The hooked shaft carries the change. The straight shaft and head hold. |
-| ↵ | U+21B5 | `carriagereturn` | 59 / 59 | 11 / 22 | 0 / 0 | The inner junctions and external turns of the arrow carry tension. |
+| ↵ | U+21B5 | `carriagereturn` | 84 / 84 | 65 / 60 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
 | ↺ | U+21BA | `anticlockwiseOpenCircleArrow` | 52 / 88 | 35 / 53 | 0 / 0 | The circular path carries the change. Its arrowhead keeps its direction. |
 | ↻ | U+21BB | `clockwiseOpenCircleArrow` | 52 / 88 | 35 / 54 | 0 / 0 | The circular path carries the change. Its arrowhead keeps its direction. |
-| ⇐ | U+21D0 | `leftDoubleArrow` | 59 / 59 | 7.1 / 12 | 0 / 0 | The head and shaft carry the treatment at their turns and ends. |
-| ⇥ | U+21E5 | `arrowtabright` | 59 / 59 | 8 / 16 | 0 / 0,1 | The inner junctions and external turns of the arrow carry tension. |
+| ⇐ | U+21D0 | `leftDoubleArrow` | 84 / 84 | 64 / 60 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
+| ⇥ | U+21E5 | `arrowtabright` | 84 / 84 | 65 / 61 | 0 / 0 | Inner balance moves the fork along the shaft. Outer balance draws back the point. The opposing wings stay aligned. |
 | ⇧ | U+21E7 | `upWhiteArrow` | 59 / 59 | 23 / 20 | 0,1 / 0,1 | The head and shaft carry the treatment at their turns and ends. |
 | ⌃ | U+2303 | `control` | 29.7 / 29.7 | 28.3 / 28.3 | 0 / 0 | The inside elbow and outside tip give the chevron two places to carry tension. |
 | ⌄ | U+2304 | `downArrowHead` | 29 / 29 | 28.3 / 28.3 | 0 / 0 | The inside elbow and outside tip give the chevron two places to carry tension. |
@@ -183,7 +200,7 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 | ⌦ | U+2326 | `deleteright` | 40 / 40 | 28.3 / 24 | 1,2 / 0,1,2 | The enclosing key shape and inset cross carry tension. |
 | ⌫ | U+232B | `deleteleft` | 39.6 / 39.6 | 28.3 / 24 | 1,2 / 0,1,2 | The enclosing key shape and inset cross carry tension. |
 | ⎋ | U+238B | `brokenCircleNorthWestArrow` | 64 / 64 | 39.5 / 37.3 | 0,1 / 0,1 | The circular path and angled arrow receive the treatment. |
-| ⏎ | U+23CE | `returnsymbol` | 59 / 59 | 11 / 22 | 0 / 0 | The inner junctions and external turns of the arrow carry tension. |
+| ⏎ | U+23CE | `returnsymbol` | 84 / 84 | 65 / 60 | 0 / 0 | The inner junctions and external turns of the arrow carry tension. |
 | ␣ | U+2423 | `spaceopenbox` | 27 / 27 | 13 / 13 | 0 / 0 | The open box carries tension in its two elbows and exterior corners. |
 | ■ | U+25A0 | `blackSquare` | 43 / 43 | 43 / 43 | 0 / 0 | Corners carry the treatment around the geometric outline. |
 | □ | U+25A1 | `whiteSquare` | 29 / 29 | 16 / 14 | 1 / 0,1 | Corners carry the treatment around the geometric outline. |
@@ -199,7 +216,7 @@ Both cuts were measured at every combination of weight 100, 400 and 900, Roundne
 | ○ | U+25CB | `uni25CB` | 84 / 84 | 65 / 60 | 1 / 0 | Balance moves tension between the two circles forming the ring. |
 | ● | U+25CF | `circleblack` | 84 / 84 | 84 / 84 | 0 / 0 | The solid disk carries tension in its curved outline. |
 | ★ | U+2605 | `blackstar` | 29.2 / 29.2 | 10.7 / 15 | 0 / 0 | The inner angles between the rays and the star’s tips carry tension. |
-| ♥ | U+2665 | `heartBlackSuit` | 34.7 / 34.7 | 7 / 9 | 0 / 0 | The notch, shoulders and point carry tension around the silhouette. |
+| ♥ | U+2665 | `heartBlackSuit` | 52.5 / 89.4 | 39.1 / 61.6 | 0 / 0 | Inner balance shapes the curves facing the cleft. Outer balance shapes the lobes descending toward the tip. |
 | ⚠ | U+26A0 | `warningSign` | 31.1 / 31.1 | 43 / 39 | 1,2 / 0 | The triangular boundary and central exclamation respond. |
 | ✓ | U+2713 | `dngb_check` | 29 / 29 | 29 / 29 | 0 / 0 | Interior junctions and exterior stroke ends carry tension. |
 | ✕ | U+2715 | `uni2715` | 29 / 29 | 12 / 22 | 0 / 0 | Interior junctions and exterior stroke ends carry tension. |
@@ -219,7 +236,7 @@ These 78 additional drawings include case forms, stylistic alternates, spacing-a
 | `bracketright.case` | U+E084 | 29 / 29 | 13 / 13 | 0 / 0 | Case-positioned form. |
 | `braceleft.case` | U+E085 | 16.3 / 27.5 | 18 / 29 | 0 / 0 | Case-positioned form. |
 | `braceright.case` | U+E086 | 15.5 / 26 | 17 / 30 | 0 / 0 | Case-positioned form. |
-| `at.case` | U+E087 | 4.2 / 5 | 4 / 4 | 1 / 0 | Case-positioned form. |
+| `at.case` | U+E087 | 82 / 128 | 67 / 97 | 0,1 / 0 | Raised @ inherits the same spiral and eye treatment. |
 | `hyphen.case` | U+E088 | 28 / 28 | 28 / 28 | 0 / 0 | Case-positioned form. |
 | `hyphennobreak.case` | — | 28 / 28 | 28 / 28 | 0 / 0 | Case-positioned form. |
 | `endash.case` | U+E089 | 28 / 28 | 28 / 28 | 0 / 0 | Case-positioned form. |
@@ -232,27 +249,27 @@ These 78 additional drawings include case forms, stylistic alternates, spacing-a
 | `lessequal.case` | U+E099 | 70.3 / 70.3 | 7 / 12 | 0 / 0,1 | Case-positioned form. |
 | `greaterequal.case` | U+E09A | 70.3 / 70.3 | 7 / 12 | 0 / 0,1 | Case-positioned form. |
 | `equal.case` | U+E09B | 30 / 30 | 30 / 30 | 0,1 / 0,1 | Case-positioned form. |
-| `notequal.case` | U+E09C | 40 / 40 | 8.8 / 14 | 0 / 0 | Case-positioned form. |
-| `plus.case` | U+E09D | 29 / 29 | 12 / 12 | 0 / 0 | Case-positioned form. |
+| `notequal.case` | U+E09C | 53 / 47 | 21 / 41 | 0 / 0 | Case-positioned form. |
+| `plus.case` | U+E09D | 81 / 64 | 16 / 26 | 0 / 0 | Case-positioned form. |
 | `minus.case` | U+E09E | 30 / 30 | 30 / 30 | 0 / 0 | Case-positioned form. |
-| `multiply.case` | U+E09F | 29.7 / 29.7 | 10 / 19 | 0 / 0 | Case-positioned form. |
+| `multiply.case` | U+E09F | 96.2 / 70.7 | 39 / 55 | 0 / 0 | Case-positioned form. |
 | `divide.case` | U+E0A0 | 39 / 39 | 39 / 39 | 0,1,2 / 0,1,2 | Case-positioned form. |
-| `plusminus.case` | U+E0A1 | 29 / 29 | 13 / 13 | 0 / 0,1 | Case-positioned form. |
+| `plusminus.case` | U+E0A1 | 53 / 53 | 14 / 21 | 0 / 0,1 | Case-positioned form. |
 | `approxequal.case` | U+E0A2 | 28 / 28 | 15 / 13.2 | 0,1 / 0,1 | Case-positioned form. |
 | `asciitilde.case` | U+E0A3 | 28 / 28 | 13.7 / 12.2 | 0 / 0 | Case-positioned form. |
 | `asterisk.case` | U+E0A4 | 55.1 / 55.1 | 12 / 23 | 0 / 0 | Case-positioned form. |
-| `infinity.case` | — | 7.3 / 10.8 | 13 / 20 | 1,2 / 0 | Case-positioned form. |
+| `infinity.case` | — | 17.2 / 25.3 | 32 / 49 | 1,2 / 0 | Case-positioned form. |
 | `_zero_percent` | — | 10.6 / 15.6 | 12 / 17 | 1 / 0 | Miniature ring shared by % and ‰. |
-| `leftArrow.case` | U+E1D2 | 59 / 59 | 27 / 27 | 0 / 0 | Case-positioned form. |
-| `leftDoubleArrow.case` | U+E1D5 | 59 / 59 | 7.1 / 12 | 0 / 0 | Case-positioned form. |
-| `rightArrow.case` | U+E1D7 | 59 / 59 | 27 / 27 | 0 / 0 | Case-positioned form. |
-| `rightDoubleArrow.case` | U+E1DA | 59 / 59 | 25.5 / 25.5 | 0 / 0 | Case-positioned form. |
-| `leftRightArrow.case` | U+E1DC | 59 / 59 | 27 / 32 | 0 / 0 | Case-positioned form. |
-| `leftRightDoubleArrow.case` | U+E1DE | 59 / 59 | 16 / 29 | 0,1 / 0,1 | Case-positioned form. |
-| `northEastArrow.case` | — | 59 / 59 | 10 / 19 | 0 / 0 | Case-positioned form. |
-| `southEastArrow.case` | — | 59 / 59 | 10 / 18 | 0 / 0 | Case-positioned form. |
-| `southWestArrow.case` | — | 59 / 59 | 10 / 19 | 0 / 0 | Case-positioned form. |
-| `northWestArrow.case` | — | 59 / 59 | 10 / 18 | 0 / 0 | Case-positioned form. |
+| `leftArrow.case` | U+E1D2 | 84 / 84 | 65 / 60 | 0 / 0 | Case-positioned form. |
+| `leftDoubleArrow.case` | U+E1D5 | 84 / 84 | 64 / 60 | 0 / 0 | Case-positioned form. |
+| `rightArrow.case` | U+E1D7 | 84 / 84 | 65 / 60 | 0 / 0 | Case-positioned form. |
+| `rightDoubleArrow.case` | U+E1DA | 84 / 84 | 62 / 59 | 0 / 0 | Case-positioned form. |
+| `leftRightArrow.case` | U+E1DC | 84 / 84 | 67 / 62 | 0 / 0 | Case-positioned form. |
+| `leftRightDoubleArrow.case` | U+E1DE | 84 / 84 | 62 / 58 | 0,1 / 0 | Case-positioned form. |
+| `northEastArrow.case` | — | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Case-positioned form. |
+| `southEastArrow.case` | — | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Case-positioned form. |
+| `southWestArrow.case` | — | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Case-positioned form. |
+| `northWestArrow.case` | — | 84.9 / 84.9 | 60.8 / 56.6 | 0 / 0 | Case-positioned form. |
 | `exclamdown.case` | U+E1E1 | 46 / 46 | 46 / 46 | 0,1 / 0,1 | Case-positioned form. |
 | `questiondown.case` | — | 41.9 / 72.1 | 20.9 / 31.1 | 0 / 0 | Case-positioned form. |
 | `bullet.case.ss05` | — | 59 / 59 | 59 / 59 | 0 / 0 | Alternate dot or punctuation detail. The response is measured on its complete drawing. |

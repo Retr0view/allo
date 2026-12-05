@@ -9,6 +9,8 @@ import numpy as np
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 
+from scan_counter_visibility import difference, render
+
 
 class QuadraticPen(BasePen):
     """Record the drawn path, including implied TrueType points and closing segments."""
@@ -65,7 +67,7 @@ class CounterTensionTest(unittest.TestCase):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 for weight, optical, roundness in ((100, 9, 0), (580, 20, 33), (900, 32, 100)):
                     location = dict(wght=weight, opsz=optical, ROND=roundness, FLAR=100, CHSL=100)
-                    low, high = [font.getGlyphSet(location={**location, "CNTR": value})
+                    low, high = [font.getGlyphSet(location={**location, "CNTR": value, "CBAL": 0})
                                  for value in (0, 100)]
                     for name, moving in holes.items():
                         with self.subTest(font=filename, location=location, glyph=name):
@@ -87,8 +89,33 @@ class CounterTensionTest(unittest.TestCase):
                                     # The open lower bowl also responds on these letters.
                                     self.assertNotEqual(before, after)
                                 else:
-                                    self.assertEqual(before, after)
+                                    np.testing.assert_allclose(before, after, rtol=0, atol=1e-8)
                                 start = end + 1
+
+    def test_at_wrap_and_bowl_have_visible_tension(self):
+        # Runs of drawn Bézier segments in @, also used by its raised case form.
+        regions = (("outer wrap", 3, 19, 100), ("outer bowl", 25, 31, 100),
+                   ("inside wrap", 52, 64, 0), ("eye", 77, 89, 0))
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                scale = 104 / font["head"].unitsPerEm
+                for name in ("at", "at.case"):
+                    loc = dict(wght=400, opsz=14, ROND=50)
+                    base = path_segments(font.getGlyphSet(location={**loc, "CNTR": 0}), name)
+                    for balance in (0, 50, 100):
+                        high = font.getGlyphSet(location={**loc, "CNTR": 100, "CBAL": balance})
+                        tuned = path_segments(high, name)
+                        for label, first, last, side in regions:
+                            with self.subTest(font=filename, glyph=name, balance=balance, edge=label):
+                                old, new = base[first:last], tuned[first:last]
+                                if balance in (side, 50):
+                                    # Length-normalized normal displacement of the drawn arc.
+                                    # Each active edge must move at specimen scale.
+                                    length = np.linalg.norm(old[:, 2] - old[:, 0], axis=1).sum()
+                                    rms_px = scale * normal_displacement(old, new) / np.sqrt(2 * length)
+                                    self.assertGreater(rms_px, .65)
+                                else:
+                                    np.testing.assert_allclose(old, new, atol=1e-6)
 
     def test_open_lobes_and_fixed_terminals(self):
         # Each span is one open scoop. In particular both lobes must move on s and 3.
@@ -106,14 +133,14 @@ class CounterTensionTest(unittest.TestCase):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 for weight, optical, rnd in ((100, 9, 0), (500, 14, 33), (900, 32, 100)):
                     loc = dict(wght=weight, opsz=optical, ROND=rnd, FLAR=100, CHSL=100, TRAP=100)
-                    low, high = [font.getGlyphSet(location={**loc, "CNTR": t}) for t in (0, 100)]
+                    low, high = [font.getGlyphSet(location={**loc, "CNTR": t, "CBAL": 0}) for t in (0, 100)]
                     for name, spans in handles.items():
                         with self.subTest(font=filename, location=loc, glyph=name):
                             g = low[name]._getGlyphInstance()
                             adjusted = high[name]._getGlyphInstance().coordinates
                             # six and nine also vary inside their separate enclosed counters.
                             changed = {i for i in range(g.endPtsOfContours[0] + 1)
-                                       if g.coordinates[i] != adjusted[i]}
+                                       if max(abs(x - y) for x, y in zip(g.coordinates[i], adjusted[i])) > 1e-8}
                             allowed = set()
                             for start, end in spans:
                                 scoop = {i for i in range(start, end + 1) if not g.flags[i] & 1}
@@ -127,7 +154,13 @@ class CounterTensionTest(unittest.TestCase):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 axis = font["fvar"].axes[-1]
                 self.assertEqual((axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue),
-                                 ("CBAL", 0, 0, 100))
+                                 ("CBAL", 0, 50, 100))
+                for instance in font["fvar"].instances:
+                    self.assertEqual(instance.coordinates["CBAL"], 50)
+                for name in font.getGlyphOrder():
+                    glyph = font["glyf"][name]
+                    if glyph.numberOfContours:
+                        self.assertEqual(font["hmtx"][name][1], glyph.xMin, name)
                 for weight, optical, rnd in ((100, 9, 0), (600, 24, 33), (900, 32, 100)):
                     loc = dict(wght=weight, opsz=optical, ROND=rnd, FLAR=100, CHSL=100, TRAP=100)
                     sets = [font.getGlyphSet(location={**loc, "CNTR": t, "CBAL": b})
@@ -156,7 +189,7 @@ class CounterTensionTest(unittest.TestCase):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 cases = (
-                    (dict(wght=400, opsz=14, ROND=50), ("O", "eight")),
+                    (dict(wght=400, opsz=14, ROND=50), ("O", "eight", "at", "registered")),
                     (dict(wght=640, opsz=24, ROND=33, FLAR=100, CHSL=100, TRAP=100), ("M", "plus")),
                 )
                 for location, names in cases:
@@ -206,6 +239,30 @@ class CounterTensionTest(unittest.TestCase):
                                 self.assertNotEqual(base[name]._getGlyphInstance().coordinates, drawings[0])
                                 for drawing in drawings[1:]:
                                     self.assertEqual(drawings[0], drawing)
+
+    def test_prominent_shapes_survive_rasterization(self):
+        # A few shifted handles on an inset letter can leave the whole frame
+        # looking static. Exercise the drawn marks and actual substituted forms.
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            path = Path(__file__).with_name(filename)
+            face = freetype.Face(str(path))
+            axes = face.get_variation_info().axes
+            with TTFont(path) as font:
+                ids = {n: font.getGlyphID(n) for n in
+                       ("at", "at.case", "copyright", "registered", "paragraph",
+                        "rightDoubleArrow", "leftRightDoubleArrow", "a.sups", "e.sups")}
+            face.set_pixel_sizes(0, 104)
+            location = dict(wght=640, opsz=32, ROND=33, FLAR=100, CHSL=100, TRAP=0)
+            for t, b in ((0, 0), (100, 0), (100, 50), (100, 100)):
+                loc = dict(location, CNTR=t, CBAL=b)
+                face.set_var_design_coords(tuple(loc.get(axis.tag, axis.default) for axis in axes))
+                masks = {name: render(face, index) for name, index in ids.items()}
+                if t == 0:
+                    neutral = masks
+                else:
+                    for name, mask in masks.items():
+                        with self.subTest(font=filename, glyph=name, balance=b):
+                            self.assertGreater(difference(neutral[name], mask), .012 * neutral[name][2].sum())
 
     def test_visible_coverage(self):
         # Rendering also checks composite glyphs and catches point movements

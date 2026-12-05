@@ -387,7 +387,7 @@
     ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
     ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
     ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
-    ["balance", "Counter balance", 0, 100, 0, "", "#c6a9ec"],
+    ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
     ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
     ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
     ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
@@ -477,7 +477,7 @@
   updateControls();
   var samples = {
     Headline: "Ensor",
-    Counters: "Ensor \xB7 minimum \xB7 success\nOMEGA \xB7 \u0424\u043E\u0440\u043C\u0430 \xB7 14:47\n8088 \xB7 \u215C \xB7 \u20AC68 \xB7 [\xB1] \u2192",
+    Counters: "Ensor \xB7 minimum \xB7 success\nOMEGA \xB7 \u0424\u043E\u0440\u043C\u0430 \xB7 14:47\n8088 \xB7 \u215C \xB7 \u20AC68 \xB7 [\xB1] \u2192\n@ \xA9 \xAE \xB6 & \xA7 \u221E",
     Joins: "corner \xB7 minimum\nKMNWY  kmnrw",
     Pangram: "Sphinx of black quartz, judge my vow.",
     Numbers: "0123456789\n147.25  \xB7  2 + 2 = 4",

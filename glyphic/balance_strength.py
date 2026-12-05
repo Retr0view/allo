@@ -177,12 +177,14 @@ def calibrate_glyph(font, name, glyph, variations, angular=False):
         else:
             glyph.coordinates += coords
 
-    # Each knot has its own triangular support above the calibrated inner curve.
+    # Store balance 50 in the default outline. Other knots encode their
+    # difference from that midpoint on the two halves of the normalized axis.
     # All corrections cancel exactly at zero tension, even between physical masters.
-    for index, support in enumerate((None, (0, .25, .5), (.25, .5, .75), (.5, .75, 1), (.75, 1, 1))):
+    knots = ((-1, -1, -.5), (-1, -.5, 0), None, (0, .5, 1), (.5, 1, 1))
+    for index, support in enumerate(knots):
         region = {'CBAL': support} if support else {}
-        m = mid[index] - (mid[0] if support else inner_mid)
-        h = high[index] - (high[0] if support else inner_high)
+        m = mid[index] - (mid[2] if support else inner_mid)
+        h = high[index] - (high[2] if support else inner_high)
         for field, t in ((m, 0), (h-m, 1)):
             deltas = np.floor(np.einsum('ij,jkc->ikc', inverse, field) + .5).astype(int)
             for s, d in zip(supports, deltas):

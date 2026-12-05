@@ -7,7 +7,8 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.models import VariationModel
 
-from counter_exteriors import BOWLS, GRAPHIC_SECTORS, LETTER_SECTORS, bowl_shifts, graphics_shifts, letter_shifts
+from counters import apply_counter_variations
+from counter_exteriors import BOWLS, GRAPHIC_SECTORS, LETTER_SECTORS, at_shifts, bowl_shifts, graphics_shifts, letter_shifts
 
 
 def ink_area(glyph):
@@ -20,7 +21,7 @@ def graphic_master(name, neutral, inside, flags, ends):
     glyph = neutral[name]._getGlyphInstance()
     shifts = graphics_shifts(name, glyph.coordinates, flags, ends)
     # A long outer perimeter can gain much more ink than a small eye loses,
-    # particularly in bold @, % and degree. Balance their visible strength.
+    # particularly in bold % and degree. Balance their visible strength.
     base_area = ink_area(glyph)
     inner_change = abs(ink_area(inside[name]._getGlyphInstance()) - base_area)
     return fit_ink_budget(glyph, shifts, base_area, 1.25 * inner_change)
@@ -35,7 +36,7 @@ def fit_ink_budget(glyph, shifts, base_area, budget, keep_visible=False):
         return shifts
 
     # At small counters one font unit matters. Check the rounded shape when
-    # fitting the gain, so the outside of @ cannot overpower its small eye.
+    # fitting the gain, so a long outer edge stays in proportion to its eye.
     low, high = 0., 1.
     best = GlyphCoordinates.zeros(len(shifts))
     gain = budget / outer_change
@@ -77,10 +78,22 @@ def add_counter_balance(font):
             else:
                 masters = [shaping(name, gs[name]._getGlyphInstance().coordinates, glyph.flags,
                                    glyph.endPtsOfContours) for gs in sets]
-            # The exterior turns more gently than the counter, especially on
-            # compound signs where the enclosed letter needs clearance.
-            gain = 1.10 if name in {"at", "registered"} else 1.28
-            apply_balance_variations(variations, variations, model, masters, gain)
+            apply_balance_variations(variations, variations, model, masters, 1.28)
+
+    # The two sides of the spiral are part of the same contour. Give the open
+    # channel its own weight instead of limiting the whole glyph by its small eye.
+    name = "at"
+    glyph = font["glyf"][name]
+    inner, outer = [], []
+    for gs in sets:
+        coords = gs[name]._getGlyphInstance().coordinates
+        inner.append(at_shifts(coords, glyph.flags, glyph.endPtsOfContours, False))
+        outer.append(at_shifts(coords, glyph.flags, glyph.endPtsOfContours, True))
+    variations = font["gvar"].variations[name]
+    start = len(variations)
+    upper = [master * 1.55 for master in inner]
+    apply_counter_variations(font, name, model, inner, 0, len(glyph.coordinates), upper)
+    apply_balance_variations(variations, variations[start:], model, outer, 1.55)
 
 
 def apply_balance_variations(variations, inner_variations, model, masters, upper_gain=1):

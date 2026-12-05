@@ -460,6 +460,17 @@ def add_ink_traps(font):
     extend_axes(font, [("TRAP", 0, 0, 100, "Ink traps"), ("SHLD", 0, 50, 100, "Shoulder relief")])
 
 
+def update_default_bearings(font):
+    # Allo places the pen origin at x=0. The balanced default can move the
+    # left edge, including in composites that inherit a wider base glyph.
+    outlines, metrics = font["glyf"], font["hmtx"].metrics
+    for name in font.getGlyphOrder():
+        glyph = outlines[name]
+        if glyph.numberOfContours:
+            glyph.recalcBounds(outlines)
+            metrics[name] = (metrics[name][0], glyph.xMin)
+
+
 def build(reach, filename):
     source = HERE.parent / "fonts/variable/AlloVariable.ttf"
     font = TTFont(source, lazy=False)
@@ -533,11 +544,12 @@ def build(reach, filename):
     tune_spacing(font)
     add_ink_traps(font)
     tune_counters(font)
-    extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension"), ("CBAL", 0, 0, 100, "Counter balance")])
+    extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension"), ("CBAL", 0, 50, 100, "Counter balance")])
     add_counter_balance(font)
     tune_family_counters(font)
     angular_names = tune_construction_counters(font)
     calibrate_balance(font, angular_names)
+    update_default_bearings(font)
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 

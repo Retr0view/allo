@@ -3,6 +3,7 @@ from math import hypot
 
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
+from angular_joins import diagonal_joins
 from counter_balance import apply_balance_variations
 from counters import apply_counter_variations, master_grid
 from open_counters import tighten_arc
@@ -86,7 +87,7 @@ def corner_groups(glyph, name=''):
             if not length or (ax * bx + ay * by) / length < -.82:
                 continue
             cross = bx * ay - by * ax
-            if name == 'afii10021' and not hole and cross > 0:
+            if name in ('afii10021', 'decyrillic') and not hole and cross > 0:
                 # The hanging feet frame the enclosed counter of Cyrillic De.
                 continue
             if abs(cross) > .05 * length:
@@ -104,7 +105,7 @@ def corner_groups(glyph, name=''):
             vx, vy = q[0] - v[0], q[1] - v[1]
             turn = ux * vy - uy * vx
             if abs(turn) > .25 * hypot(ux, uy) * hypot(vx, vy):
-                arcs.append((ring[a], ring[b], between, hole or (turn > 0 and name != 'afii10021')))
+                arcs.append((ring[a], ring[b], between, hole or (turn > 0 and name not in ('afii10021', 'decyrillic'))))
     return corners, arcs, ledges, straights
 
 
@@ -127,7 +128,7 @@ def corner_topology(glyph, corners, ledges):
     return mapping, indices, flags, ends
 
 
-def shape_corner(target, coords, flags, indices, corner, wall, extended):
+def shape_corner(target, coords, flags, indices, corner, wall, extended, open_join_reach=0):
     group, a, b, before, after, inner = corner
     begin, end = indices[a], indices[b] + (3 if a == b else 0)
     ring = [indices[i] for i in group]
@@ -145,7 +146,8 @@ def shape_corner(target, coords, flags, indices, corner, wall, extended):
     if hypot(q[0] - p[0], q[1] - p[1]) > 2:
         handles = ring[ring.index(begin) + 1:ring.index(end)]
         if handles and not any(flags[i] & 1 for i in handles):
-            tighten_arc(target, coords, flags, begin, end, .30, wall * .22,
+            gain, reach = (.55, .40) if open_join_reach else (.30, .22)
+            tighten_arc(target, coords, flags, begin, end, gain, wall * reach,
                         handles, True, True)
         return
     if min(al, bl) < 5 or (bx * ay - by * ax) * (1 if inner else -1) <= 0:
@@ -167,7 +169,12 @@ def shape_corner(target, coords, flags, indices, corner, wall, extended):
     # on the old limbs while the two handles form a blunt floor.
     acute = max(0., ax * bx + ay * by)
     reach = .23 + .13 * acute
-    length = min(wall * (.075 + .11 * acute), reach * min(al, bl))
+    if open_join_reach:
+        # A long straight operator draws its character from the crossing.
+        # Let the white corners reach into it while leaving the flat arms level.
+        length = min(.30 * wall, open_join_reach * min(al, bl))
+    else:
+        length = min(wall * (.075 + .11 * acute), reach * min(al, bl))
     left, right = ring.index(begin), ring.index(end)
     for j, i in enumerate(ring):
         t = max(0., min(1., (j - left) / max(1, right - left)))
@@ -242,6 +249,55 @@ def extend_straights(target, coords, indices, straights, extended):
             target[k] = tuple(round((1 - t) * u + t * v) for u, v in zip(target[i], target[j]))
 
 
+# Tip and fork corners in the sharp source, in contour order. Case forms
+# reference these drawings. Double shafts have a third pocket between the bars.
+ARROW_HEADS = {
+    'rightArrow': ((51, (15, 33), 1, 0),),
+    'leftArrow': ((6, (27, 45), -1, 0),),
+    'upArrow': ((6, (27, 45), 0, 1),),
+    'downArrow': ((6, (27, 45), 0, -1),),
+    'northEastArrow': ((51, (15, 33), 1, 1),),
+    'northWestArrow': ((6, (27, 45), -1, 1),),
+    'southWestArrow': ((51, (15, 33), -1, -1),),
+    'southEastArrow': ((6, (27, 45), 1, -1),),
+    'leftRightArrow': ((6, (27, 68), -1, 0), (46, (28, 67), 1, 0)),
+    'upDownArrow': ((34, (16, 55), 0, 1), (74, (15, 56), 0, -1)),
+    'leftDoubleArrow': ((6, (27, 45, 46, 47, 65), -1, 0),),
+    'rightDoubleArrow': ((71, (15, 33, 34, 35, 53), 1, 0),),
+    'leftRightDoubleArrow': ((34, (16, 55, 80, 81, 85), -1, 0),
+                             (74, (15, 56, 82, 83, 84), 1, 0)),
+    'arrowtabright': ((33, (15, 54), 1, 0),),
+    'carriagereturn': ((0, (21, 44), -1, 0),),
+}
+
+
+def arrow_shifts(name, glyph, corners, straights, layout, wall):
+    mapping, indices, _, _ = layout
+    coords = GlyphCoordinates(glyph.coordinates[i] for i in mapping)
+    inner, outer = (GlyphCoordinates.zeros(len(coords)) for _ in range(2))
+    by_start = {group[0]: group for group, *_ in corners}
+    moved_inner, moved_outer = set(), set()
+    for tip, forks, x, y in ARROW_HEADS[name]:
+        length = hypot(x, y)
+        dx, dy = x / length, y / length
+        # Push the white pockets into the head along the shaft. Pull back
+        # the outside tip along that same line. Both wings retain their
+        # symmetry and the shaft, tail, tab and double-bar gap stay level.
+        for nodes, target, moved, reach in ((forks, inner, moved_inner, .22),
+                                            ((tip,), outer, moved_outer, -.24)):
+            shift = round(reach * wall * dx), round(reach * wall * dy)
+            for node in nodes:
+                for i in by_start[node]:
+                    first = indices[i]
+                    stop = indices[i + 1] if i + 1 < len(indices) else len(mapping)
+                    for j in range(first, stop):
+                        target[j] = shift
+                        moved.add(j)
+    extend_straights(inner, coords, indices, straights, moved_inner)
+    extend_straights(outer, coords, indices, straights, moved_outer)
+    return inner, outer
+
+
 def ballot_terminals(target, coords, indices, wall):
     # The ballot X can carry a deep oblique chisel. Extend both corners of
     # each whole cut face together, along the arm, so the cut cannot fold.
@@ -258,6 +314,8 @@ def ballot_terminals(target, coords, indices, wall):
 
 
 def construction_shifts(name, glyph, corners, arcs, ledges, straights, layout, wall):
+    if name in ARROW_HEADS:
+        return arrow_shifts(name, glyph, corners, straights, layout, wall)
     mapping, indices, flags, _ = layout
     coords = GlyphCoordinates(glyph.coordinates[i] for i in mapping)
     sides = [GlyphCoordinates.zeros(len(coords)) for _ in range(2)]
@@ -267,15 +325,41 @@ def construction_shifts(name, glyph, corners, arcs, ledges, straights, layout, w
                     .26 if inner else .21, .22 * wall,
                     [indices[i] for i in handles], True, True)
     extended = set()
+    join_reach = {'plus': .38, 'multiply': .38, 'plusminus': .38, 'logicalnot': .38,
+                  'notequal': .20}.get(name, 0)  # Neighboring joins share the slash of ≠.
     for corner in corners:
         if name == 'dngb_ballotx' and not corner[-1]:
             continue
-        shape_corner(sides[corner[-1]], coords, flags, indices, corner, wall, extended)
+        shape_corner(sides[corner[-1]], coords, flags, indices, corner, wall, extended, join_reach)
     extend_straights(sides[0], coords, indices, straights, extended)
     if name == 'dngb_ballotx':
         ballot_terminals(sides[0], coords, indices, wall)
     for ledge in ledges:
         shape_ledge(sides[1], coords, indices, ledge, wall)
+    if name == 'numbersign':
+        # The four interior corners define one slanted window. Give that
+        # window a little more room across both dimensions; preserve the
+        # direction of its sides as the corner relief grows.
+        start = layout[3][0] + 1
+        left, bottom, right, top = GlyphCoordinates(coords[start:]).calcBounds()
+        if right > left and top > bottom:
+            for i in range(start, len(coords)):
+                x, y = coords[i]
+                dx, dy = sides[1][i]
+                sides[1][i] = (dx + round(.105 * wall * (2*x-left-right) / (right-left)),
+                               dy + round(.105 * wall * (2*y-bottom-top) / (top-bottom)))
+        # On the exterior the four projecting arms lengthen together.
+        # Taper their movement from the join to the cut face.
+        for begin, end, side in ((26, 42, -1), (45, 61, -1), (100, 116, 1), (119, 135, 1)):
+            a, b = indices[begin], indices[end]
+            xs = [coords[i][0] * side for i in range(a, b + 1)]
+            left = min(xs)
+            projection = max(1, max(xs) - left)
+            for i, x in enumerate(xs, a):
+                along = (x - left) / projection
+                dx, dy = sides[0][i]
+                sides[0][i] = dx + round(.23 * wall * along * side), dy
+    diagonal_joins(name, coords, sides, corners, ledges, layout, wall)
     return sides[1], sides[0]
 
 
