@@ -4,12 +4,14 @@ import { scrubTo, stepBy, stepFromKey } from "@ui-sdk/core/number";
 const section = document.querySelector("#try");
 const text = section.querySelector(".type-text");
 const font = section.querySelector("select");
+const autoOptical = section.querySelector(".optical-mode input");
 const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
   ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
+  ["optical", "Optical size", 9, 32, 14, "", "#b19dff"],
   ["size", "Size", 8, 240, 104, "px", "#45a4ff"],
   ["height", "Line height", 80, 200, 98, "%", "#ff5376"],
   ["space", "Spacing", -8, 20, 0, "%", "#ffdc46"],
@@ -19,8 +21,10 @@ function applyType() {
   const original = font.value === "allo";
   text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
   text.style.fontWeight = values.weight;
+  text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
-    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut);
+    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut) +
+    (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
@@ -70,15 +74,17 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
     });
   };
 }
-function switchFont() {
+function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = font.value === "allo" && ["flare", "cut"].includes(axis);
+    group.hidden = (font.value === "allo" && ["flare", "cut"].includes(axis)) ||
+      (axis === "optical" && autoOptical.checked);
   }
   applyType();
 }
-font.onchange = switchFont;
-switchFont();
+font.onchange = updateControls;
+autoOptical.onchange = updateControls;
+updateControls();
 
 const samples = {
   Headline: "Ensor",

@@ -21,3 +21,6 @@
 .segments button:active { background: #555 }
 .align svg { display: block }
 .dial-group[hidden] { display: none }
+
+.optical-mode { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2rem; cursor: pointer }
+.optical-mode input { accent-color: #b19dff }
