@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carved Study specimen</title>
 <style>
-@font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); }
-@font-face { font-family: CarvedShort; src: url("CarvedStudyShort.ttf") format("truetype"); }
+@font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: CarvedShort; src: url("CarvedStudyShort.ttf") format("truetype"); font-weight: 100 900; }
 * { box-sizing: border-box }
 body { margin: 0; background: #f5f2ea }
 .study { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
@@ -40,7 +40,7 @@ const specimen = document.querySelector("textarea");
 const sliders = document.querySelectorAll("input");
 function update() {
   for (const slider of sliders) slider.labels[0].querySelector("output").value = slider.value;
-  document.documentElement.style.setProperty("--axes", '"FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value);
+  document.documentElement.style.setProperty("--axes", '"opsz" 14, "ROND" 0, "FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value);
   for (const sample of document.querySelectorAll('.sample')) sample.textContent = specimen.value;
 }
 specimen.addEventListener("input", update);

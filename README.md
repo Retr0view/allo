@@ -11,9 +11,9 @@ Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable speci
 | Terminal flare (`FLAR`) | 0–100 | Curves the sides of stems into level feet and flares the arms of E |
 | Chisel cut (`CHSL`) | 0–100 | Carves asymmetric upper entries and shapes the terminals of E, s and r |
 
-Both default to zero. The base is Allo Regular at optical size 14, weight 400 and roundness 0. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. The lowercase o retains its original bowl. Accented composites inherit their base letters’ changes.
+Flare and Chisel default to zero. Both fonts also retain Allo’s Weight (100–900), Roundness (0–100), and Optical Size (9–32) axes. The comparison above uses weight 400, roundness 0, and optical size 14. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. The lowercase o retains its original bowl. Accented composites inherit their base letters’ changes.
 
-The [type tester](glyphic/specimen.html#try) supports both Carved Study profiles and original Allo. Drag a dial vertically or focus it and use the arrow keys. The interaction code uses UI SDK. To rebuild its browser bundle, run `npm ci` and `npm run build` inside `glyphic/tester`.
+The [type tester](glyphic/specimen.html#try) supports both Carved Study profiles and original Allo. Both Carved Study profiles have seven dials: Weight, Roundness, Flare, Chisel, Size, Line height, and Spacing. Optical sizing follows the text size automatically. Drag a dial vertically or focus it and use the arrow keys. The interaction code uses UI SDK. To rebuild its browser bundle, run `npm ci` and `npm run build` inside `glyphic/tester`.
 
 To rebuild the fonts, install `fonttools==4.60.2` and run `python glyphic/build.py`. The original Allo family and build instructions follow.
 

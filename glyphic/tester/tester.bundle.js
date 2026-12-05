@@ -393,8 +393,8 @@
   function applyType() {
     const original = font.value === "allo";
     text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
-    text.style.fontWeight = original ? values.weight : 400;
-    text.style.fontVariationSettings = original ? '"ROND" ' + values.round : '"FLAR" ' + values.flare + ', "CHSL" ' + values.cut;
+    text.style.fontWeight = values.weight;
+    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut);
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
@@ -451,8 +451,7 @@
   function switchFont() {
     for (const group of section.querySelectorAll(".dial-group")) {
       const axis = group.dataset.axis;
-      const excluded = font.value === "allo" ? ["flare", "cut"] : ["weight", "round"];
-      group.hidden = excluded.includes(axis);
+      group.hidden = font.value === "allo" && ["flare", "cut"].includes(axis);
     }
     applyType();
   }

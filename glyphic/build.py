@@ -1,7 +1,9 @@
 """Build the carved-terminal study from Allo's released variable TTF."""
 from pathlib import Path
 
-from fontTools.fontBuilder import FontBuilder
+from fontTools.misc.fixedTools import otRound
+from fontTools.ttLib.tables import otTables
+from fontTools.ttLib.tables._f_v_a_r import Axis
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
@@ -57,6 +59,29 @@ def terminals(points, flags, name, reach):
             if i == end:
                 break
             i = (i + 1) % n
+    if name == "E":
+        # The sharp master has coincident corner points. Give each copy the
+        # same displacement so the original rounded corners can open up.
+        for i, (x, y) in enumerate(points):
+            if x == 170:
+                moves[i] = ((-32, 0), (0, 0))
+            for tip, high, low, lift, drop, skew in [
+                (1123, 1490, 1322, 0, -70, 38),
+                (1075, 836, 668, 30, -30, 0),
+                (1132, 168, 0, 70, 0, -38),
+            ]:
+                if x == tip and low <= y <= high:
+                    t = (high - y) / (high - low)
+                    moves[i] = ((0, round(lift + (drop - lift) * t)),
+                                (round(max(-skew, 0) * (1 - t) + max(skew, 0) * t), 0))
+            j = (i + 1) % n
+            xx, yy = points[j]
+            if x == xx == 170 and abs(y - yy) > 2 * reach:
+                shoulders[i] = [((x, d), flag) for d, flag in
+                                [(reach // 3, 0), (reach, 1), (1490 - reach, 1), (1490 - reach // 3, 0)]]
+            if y == yy and abs(x - xx) > reach and max(x, xx) > 1000:
+                tip = max(x, xx)
+                shoulders[i] = [((tip - reach, y), 1), ((tip - reach // 3, y), 0)]
     result = []
     for i, point in enumerate(points):
         flare, cut = moves.get(i, ((0, 0), (0, 0)))
@@ -73,73 +98,91 @@ def terminals(points, flags, name, reach):
             cut = (round(13*t), round(-50*t))
         elif name == "r" and i in (39, 40):
             cut = ((10, -38) if i == 39 else (3, -6))
-        result.append((point, flags[i], flare, cut))
-        for shoulder, flag in sorted(shoulders.get(i, []), key=lambda item: abs(item[0][1] - point[1])):
-            result.append((shoulder, flag, (0, 0), (0, 0)))
+        result.append(((i, i, 0), flags[i], flare, cut))
+        for shoulder, flag in sorted(shoulders.get(i, []), key=lambda item: abs(item[0][1] - y) + abs(item[0][0] - x)):
+            j = (i + 1) % n
+            axis = 0 if points[j][1] == y else 1
+            t = (shoulder[axis] - point[axis]) / (points[j][axis] - point[axis])
+            result.append(((i, j, t), flag, (0, 0), (0, 0)))
     return result
 
 
-def capital_e(reach):
-    # Straight segments at zero; off-curve controls hold the tangents at each root.
-    rows = []
-    def point(x, y, flare=(0, 0), cut=(0, 0), on=1):
-        rows.append(((x, y), on, flare, cut))
+def project(coords, mapping):
+    """Split the same straight segments in the base outline and every master."""
+    return [coords[i] if i == j else tuple(otRound(a + (b - a) * t)
+            for a, b in zip(coords[i], coords[j])) for i, j, t in mapping]
 
-    point(170, 0, (-32, 0))
-    point(170, reach // 3, on=0)
-    point(170, reach)
-    point(170, 1490 - reach)
-    point(170, 1490 - reach // 3, on=0)
-    point(170, 1490, (-32, 0))
-    for tip, high, low, top_lift, bottom_lift, skew in [
-        (1123, 1490, 1322, 0, -70, 38),
-        (1075, 836, 668, 30, -30, 0),
-        (1132, 168, 0, 70, 0, -38),
-    ]:
-        point(tip - reach, high)
-        point(tip - reach // 3, high, on=0)
-        point(tip, high, (0, top_lift), (max(-skew, 0), 0))
-        point(tip, low, (0, bottom_lift), (max(skew, 0), 0))
-        point(tip - reach // 3, low, on=0)
-        point(tip - reach, low)
-        if low:
-            point(358, low)
-            point(358, 836 if high == 1490 else 168)
-    return rows
+
+def extend_axes(font):
+    for tag, low, default, high, label in AXES:
+        axis = Axis()
+        axis.axisTag = tag
+        axis.minValue, axis.defaultValue, axis.maxValue = low, default, high
+        axis.axisNameID = font["name"].addName(label)
+        font["fvar"].axes.append(axis)
+        for instance in font["fvar"].instances:
+            instance.coordinates[tag] = default
+        font["avar"].segments[tag] = {-1: -1, 0: 0, 1: 1}
+        stat = font["STAT"].table
+        record = otTables.AxisRecord()
+        record.AxisTag, record.AxisNameID = tag, axis.axisNameID
+        record.AxisOrdering = stat.DesignAxisCount
+        stat.DesignAxisRecord.Axis.append(record)
+        stat.DesignAxisCount += 1
+    # Positions, advances and kerning are independent of the two new axes.
+    for table in ("GDEF", "HVAR", "MVAR"):
+        store = font[table].table.VarStore
+        if store:
+            regions = store.VarRegionList
+            for region in regions.Region:
+                for _ in AXES:
+                    neutral = otTables.VarRegionAxis()
+                    neutral.StartCoord = neutral.PeakCoord = neutral.EndCoord = 0
+                    region.VarRegionAxis.append(neutral)
+            regions.RegionAxisCount += len(AXES)
 
 
 def build(reach, filename):
     source = HERE.parent / "fonts/variable/AlloVariable.ttf"
-    font = instantiateVariableFont(TTFont(source), {"opsz": 14, "wght": 400, "ROND": 0})
-    builder = FontBuilder(font=font)
-    builder.setupFvar(AXES, [])
-    builder.setupStat([dict(tag=tag, name=name) for tag, _, _, _, name in AXES])
-    variations = {}
+    font = TTFont(source, lazy=False)
+    sharp = instantiateVariableFont(font, {"opsz": 14, "wght": 400, "ROND": 0})
+    variations = font["gvar"].variations
+    count = 0
     for name in font.getGlyphOrder():
-        glyph = font["glyf"][name]
-        if glyph.numberOfContours <= 0:
+        ref = sharp["glyf"][name]
+        if ref.numberOfContours <= 0:
             continue
-        rows, ends = [], []
+        mapping, flags, flare, cut, ends = [], bytearray(), [], [], []
         start = 0
-        for end in glyph.endPtsOfContours:
-            if name == "E":
-                rows.extend(capital_e(reach))
-            else:
-                rows.extend(terminals(glyph.coordinates[start:end + 1], glyph.flags[start:end + 1], name, reach))
-            ends.append(len(rows) - 1)
+        for end in ref.endPtsOfContours:
+            rows = terminals(ref.coordinates[start:end + 1], ref.flags[start:end + 1], name, reach)
+            for (i, j, t), flag, fl, ch in rows:
+                mapping.append((start + i, start + j, t))
+                flags.append(flag)
+                flare.append(fl)
+                cut.append(ch)
+            ends.append(len(mapping) - 1)
             start = end + 1
-        if not any(flare != (0, 0) or cut != (0, 0) for _, _, flare, cut in rows):
+        if not any(delta != (0, 0) for delta in flare + cut):
             continue
-        coords, flags, flare, cut = zip(*rows)
-        glyph.coordinates = GlyphCoordinates(coords)
-        glyph.flags = bytearray(flags)
+        glyph = font["glyf"][name]
+        coords, _ = font["glyf"]._getCoordinatesAndControls(name, font["hmtx"].metrics)
+        for variation in variations[name]:
+            variation.calcInferredDeltas(coords, glyph.endPtsOfContours)
+            variation.coordinates = project(variation.coordinates, mapping) + variation.coordinates[-4:]
+            variation.roundDeltas()
+        glyph.coordinates = GlyphCoordinates(project(coords, mapping))
+        glyph.flags = flags
         glyph.endPtsOfContours = ends
-        variations[name] = [
-            TupleVariation({tag: (0, 1, 1)}, list(deltas) + [(0, 0)] * 4)
-            for tag, deltas in [("FLAR", flare), ("CHSL", cut)]
-        ]
-
-    builder.setupGvar(variations)
+        for tag, deltas in [("FLAR", flare), ("CHSL", cut)]:
+            if any(delta != (0, 0) for delta in deltas):
+                variations[name].append(TupleVariation({tag: (0, 1, 1)}, deltas + [(0, 0)] * 4))
+                # Scale the carving down as the strokes approach hairline weight.
+                thin = [(round(-0.88 * x), round(-0.88 * y)) for x, y in deltas]
+                variations[name].append(TupleVariation({tag: (0, 1, 1), "wght": (-1, -1, 0)},
+                                                       thin + [(0, 0)] * 4))
+        count += 1
+    extend_axes(font)
     names = {1: "Carved Study", 2: "Regular", 3: "Carved Study Regular 1.0",
              4: "Carved Study Regular", 6: "CarvedStudy-Regular", 16: "Carved Study",
              17: "Regular", 25: "CarvedStudy"}
@@ -150,7 +193,7 @@ def build(reach, filename):
                 record.string = record.string.replace(" ", "")
     font.recalcTimestamp = False
     font.save(HERE / filename)
-    print(f"Added terminal variations to {len(variations)} base outlines.")
+    print(f"Added terminal variations to {count} base outlines.")
 
 
 if __name__ == "__main__":
