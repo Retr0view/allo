@@ -465,7 +465,7 @@
     Headline: "Ensor",
     Pangram: "Sphinx of black quartz, judge my vow.",
     Numbers: "0123456789\n147.25  \xB7  2 + 2 = 4",
-    Symbols: "\u20AC \xA3 $ \xA5  % & @ #\n+ \u2212 \xD7 \xF7 =  ! ? \u2192",
+    Symbols: "8 + 8 = 16   8 \xF7 2 = 4\n\u2212 \xD7 \xB1 \u2260   \u20AC \xA3 $ \xA5\n% & @ # ! ?   (8) [8] {8}   \u2190 \u2191 \u2192 \u2193",
     Body: "In the soft light of the studio, every letter casts a different shadow. A curve widens, a corner catches the light, and the word takes shape."
   };
   var sampleGroup = section.querySelector('[aria-label="Sample"]');

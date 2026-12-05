@@ -126,6 +126,15 @@ def separate_spacing_accents(font):
     font.setGlyphOrder(order)
 
 
+def operator_finish(base, height, nx, ny, width, fraction, spread, bevel):
+    """Keep mathematical bars straight, with matching cuts across either face."""
+    if base in {"plus", "minus", "equal", "divide", "multiply", "plusminus", "notequal"}:
+        edge = min(fraction, 1 - fraction)
+        bevel = min(20, .10 * width) * max(0, 1 - edge / .24)
+        spread /= 3
+    return spread, bevel
+
+
 def graphic_glyphs(font):
     # Stylistic, tabular and fraction variants share their encoded base name.
     bases = {name.split(".")[0] for code, name in font.getBestCmap().items()
@@ -134,17 +143,34 @@ def graphic_glyphs(font):
             if name.split(".")[0] in bases or name == "_zero_percent"}
 
 
+def currency_finish(base, height, nx, ny, width, fraction, spread, bevel):
+    """Keep the repeated strokes subordinate to each sign's main terminal."""
+    if base not in {"dollar", "euro", "sterling", "yen"}:
+        return spread, bevel
+
+    if base == "dollar":
+        if abs(ny) > .95 and (height < .15 or height > .85):
+            return spread * .25, fraction * width * .09
+        return 0, 0
+
+    # Identical clips at the two corners keep a bar's face centered. Use
+    # the face normal as well as height to separate €'s bowl from its bars.
+    edge = min(fraction, 1 - fraction)
+    clip = min(12, width * .06) * max(0, 1 - edge / .24)
+    if .20 < height < .80 and abs(nx) > .90:
+        return spread * .25, clip
+    if base == "yen":
+        return spread * (.45 if height > .85 else .2), clip
+    if base == "sterling" and height < .25:
+        return spread * .35, clip
+    return spread * .55, bevel * .8
+
+
 def chisel_depth(base, height, normal_x, normal_y, width, fraction):
     """Choose the cut from the cap's role and position in the glyph."""
     if base in {"one", "four", "seven"} and height < .05 and normal_y > .9:
         # Keep the bearing surface flat and clip its outside (right) corner.
         return min(28, .14 * width) * max(0, 1 - fraction / .28)
-
-    crossbar = base in {"euro", "yen"} and .20 < height < .80 and abs(normal_x) > .9
-    if crossbar or base in {"plus", "minus", "equal", "divide"}:
-        # Clip both corners equally, with a square face through the middle.
-        edge = min(fraction, 1 - fraction)
-        return min(20, .10 * width) * max(0, 1 - edge / .24)
 
     depth = fraction * min(65, width * .30)
     if base == "three" and .4 < height < .6 and abs(normal_x) > .9:
@@ -202,6 +228,8 @@ def graphic_terminals(points, flags, reach, base, bottom, top):
             fraction = ((px - x) * ux + (py - y) * uy) / width
             spread = (2 * fraction - 1) * min(38, width * .19)
             bevel = chisel_depth(base, height, nx, ny, width, fraction)
+            for finish in (operator_finish, currency_finish, paired_finish):
+                spread, bevel = finish(base, height, nx, ny, width, fraction, spread, bevel)
             for i in group:
                 shifts[i] = ((round(spread * ux), round(spread * uy)),
                              (round(bevel * nx), round(bevel * ny)))
@@ -225,6 +253,27 @@ def project(coords, mapping):
     """Split the same straight segments in the base outline and every master."""
     return [coords[i] if i == j else tuple(otRound(a + (b - a) * t)
             for a, b in zip(coords[i], coords[j])) for i, j, t in mapping]
+
+
+def paired_finish(base, height, nx, ny, width, fraction, spread, bevel):
+    """Mirror terminal cuts across paired symbols' axes of reflection."""
+    if base in {"leftArrow", "rightArrow", "upArrow", "downArrow"}:
+        # Only the tail has an axial normal. Keep both diagonal head caps intact.
+        if max(abs(nx), abs(ny)) < .99:
+            return 0, 0
+        # Cut the lower corner on horizontal arrows and the left on verticals.
+        corner = fraction if nx < -.99 or ny > .99 else 1 - fraction
+        return spread / 5, min(18, .10 * width) * corner
+
+    if base in {"parenleft", "parenright", "bracketleft", "bracketright",
+                "braceleft", "braceright"}:
+        if .4 < height < .6:
+            # The central face of a brace stays square about its waist.
+            return 0, 0
+        # Keep the outer corner and pare the corner facing the enclosed text.
+        corner = fraction if (nx < 0) == (height > .5) else 1 - fraction
+        return spread, min(30, .18 * width) * corner
+    return spread, bevel
 
 
 def extend_axes(font):
