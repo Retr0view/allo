@@ -94,8 +94,8 @@ class CounterTensionTest(unittest.TestCase):
 
     def test_at_wrap_and_bowl_have_visible_tension(self):
         # Runs of drawn Bézier segments in @, also used by its raised case form.
-        regions = (("outer wrap", 3, 19, 100), ("outer bowl", 25, 31, 100),
-                   ("inside wrap", 52, 64, 0), ("eye", 77, 89, 0))
+        regions = (("outer wrap", 3, 19, 100), ("outer bowl", 28, 34, 100),
+                   ("inside wrap", 58, 70, 0), ("eye", 83, 95, 0))
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 scale = 104 / font["head"].unitsPerEm
@@ -239,6 +239,46 @@ class CounterTensionTest(unittest.TestCase):
                                 self.assertNotEqual(base[name]._getGlyphInstance().coordinates, drawings[0])
                                 for drawing in drawings[1:]:
                                     self.assertEqual(drawings[0], drawing)
+
+    def test_ink_traps_open_both_at_joins_and_reach_alternates(self):
+        names = ("at", "at.case", "h", "dcaron", "eight", "eight.tf", "six.sups",
+                 "ampersand", "registered", "section", "becyrillic", "O", "copyright")
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            path = Path(__file__).with_name(filename)
+            face = freetype.Face(str(path))
+            face.set_pixel_sizes(0, 104)
+            axes = face.get_variation_info().axes
+            with TTFont(path) as font:
+                ids = {n: font.getGlyphID(n) for n in names}
+            masks = []
+            for t in (0, 50, 100):
+                loc = dict(wght=640, opsz=32, ROND=33, FLAR=100, CHSL=100, TRAP=t)
+                face.set_var_design_coords(tuple(loc.get(axis.tag, axis.default) for axis in axes))
+                masks.append({n: render(face, i) for n, i in ids.items()})
+            for name in names:
+                with self.subTest(font=filename, glyph=name):
+                    change = difference(masks[0][name], masks[-1][name])
+                    if name in ("O", "copyright"):
+                        self.assertEqual(change, 0)
+                    else:
+                        self.assertGreater(change, 0)
+            x, y, closed = masks[0]["at"]
+            rows, cols = np.indices(closed.shape)
+            # Window coordinates are in pixels relative to the 104 px pen origin.
+            near_stem = (x + cols >= 57) & (x + cols <= 69)
+            upper = near_stem & (y + rows >= -55) & (y + rows <= -42)
+            lower = near_stem & (y + rows >= -16) & (y + rows <= -3)
+            previous = [0, 0]
+            for mask in masks[1:]:
+                dx, dy, opened = mask["at"]
+                self.assertEqual((dx, dy), (x, y))
+                removed = closed.astype(np.int16) - opened
+                self.assertFalse(removed[~(upper | lower)].any())
+                current = [removed[part].sum() for part in (upper, lower)]
+                self.assertGreater(current[1], current[0])
+                for old, new in zip(previous, current):
+                    self.assertGreater(new, old)
+                previous = current
 
     def test_prominent_shapes_survive_rasterization(self):
         # A few shifted handles on an inset letter can leave the whole frame

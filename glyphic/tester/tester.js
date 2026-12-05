@@ -106,7 +106,7 @@ updateControls();
 const samples = {
   Headline: "Ensor",
   Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →\n@ © ® ¶ & § ∞",
-  Joins: "corner · minimum\nKMNWY  kmnrw",
+  Joins: "corner · minimum\n@ & § ∞ · 689\nbdpq · бв · KMNWY",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",
   Clock: "11:11\n08:08\n£101.10",
