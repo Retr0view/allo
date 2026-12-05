@@ -60,11 +60,16 @@ update();
     </header>
     <label class="optical-mode"><input type="checkbox" checked> Auto optical size</label>
     <div class="dials"></div>
+    <p id="relief-hint">Raise Ink traps to see Shoulder relief in n, m, and r.</p>
     <div class="type-frame"><div class="type-text" contenteditable="plaintext-only" role="textbox"
       aria-label="Type tester text" aria-multiline="true" spellcheck="false">Ensor</div></div>
     <div class="tester-bar">
       <div class="segments" role="group" aria-label="Sample">
-        <button aria-pressed="true">Headline</button><button>Joins</button><button>Pangram</button><button>Numbers</button><button>Symbols</button><button>Body</button>
+        <button aria-pressed="true">Headline</button><button>Joins</button><button>Pangram</button><button>Numbers</button><button>Clock</button><button>Symbols</button><button>Body</button>
+      </div>
+      <div class="figure-spacing" role="radiogroup" aria-label="Figure spacing">
+        <label><input type="radio" name="figures" value="proportional-nums" checked> Proportional figures</label>
+        <label><input type="radio" name="figures" value="tabular-nums"> Tabular figures</label>
       </div>
       <div class="segments align" role="group" aria-label="Text alignment"></div>
     </div>

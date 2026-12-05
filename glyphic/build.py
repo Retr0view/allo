@@ -4,6 +4,7 @@ from math import exp, hypot
 from unicodedata import category
 from pathlib import Path
 
+from counters import tune_counters
 from spacing import tune_spacing
 
 from fontTools.misc.fixedTools import otRound
@@ -13,6 +14,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.varLib.instancer import instantiateVariableFont
+from fontTools.varLib.models import VariationModel
 
 HERE = Path(__file__).resolve().parent
 AXES = [("FLAR", 0, 0, 100, "Terminal flare"), ("CHSL", 0, 0, 100, "Chisel cut")]
@@ -353,7 +355,8 @@ def add_ink_traps(font):
             continue
         coords = reference[name]._getGlyphInstance().coordinates
         indices, flags, ends = [], bytearray(), []
-        profiles = {level: [] for level in (0, 50, 100)}
+        relief_levels = (0, 50, 100) if name in {"n", "m", "r"} else (50,)
+        profiles = {(level, relief): [] for level in (0, 50, 100) for relief in relief_levels}
         start = 0
         for end in glyph.endPtsOfContours:
             for i in range(start, end + 1):
@@ -369,6 +372,19 @@ def add_ink_traps(font):
                 ax, ay = previous[0] - x, previous[1] - y
                 bx, by = following[0] - x, following[1] - y
                 a, b = hypot(ax, ay), hypot(bx, by)
+                if (name == "r" and 0 < -ax < 22 and ay == 0 and by > 0
+                        and i > start and glyph.flags[i - 1] & 1):
+                    # The shoulder already has a short horizontal ledge.
+                    # Extend its stem-side tangent into a shallow rounded well.
+                    indices[-1:] = [i - 1, i, i]
+                    flags[-1:] = bytes((0, 0, 1))
+                    for level, relief in profiles:
+                        profile = {0: (45, 12), 50: (40, 17), 100: (31, 23)}
+                        wide = {0: (50, 24), 50: (45, 30), 100: (37, 40)}
+                        depth, opening = (wide if relief == 100 else profile)[level]
+                        profiles[level, relief][-1:] = ([(0, -depth), (opening, -depth), (opening, 4)]
+                                                        if relief else [(0, 0)] * 3)
+                    continue
                 if min(a, b) < 22 or ax * by - ay * bx >= 0:
                     continue
                 ax, ay, bx, by = ax / a, ay / a, bx / b, by / b
@@ -400,14 +416,20 @@ def add_ink_traps(font):
                 flags.extend((0, 0, 0, 0, 1))
                 # Work in the join’s own coordinate system: a round well
                 # gains width across the stroke and loses depth into it.
-                for level, across, along in [(0, .80, 1.04), (50, 1, 1), (100, 1.55, .78)]:
+                for level, relief in profiles:
+                    across, along = {0: (.80, 1.04), 50: (1, 1), 100: (1.55, .78)}[level]
                     shaped = []
                     for dx, dy in curve:
                         axial = dx * ux + dy * uy
                         lateral = -dx * uy + dy * ux
+                        if name in {"n", "m"} and relief:
+                            # Open the shoulder side of the join, preserving
+                            # the stem-side lip and the letter's exterior.
+                            lateral *= (1.50 if relief == 50 else 2.10) if lateral < 0 else .90
+                            axial *= .83
                         shaped.append((round(along * axial * ux - across * lateral * uy),
                                        round(along * axial * uy + across * lateral * ux)))
-                    profiles[level][-1:] = shaped
+                    profiles[level, relief][-1:] = shaped
             ends.append(len(indices) - 1)
             start = end + 1
         if len(indices) == len(coords):
@@ -419,19 +441,19 @@ def add_ink_traps(font):
         glyph.coordinates = GlyphCoordinates([glyph.coordinates[i] for i in indices])
         glyph.flags = flags
         glyph.endPtsOfContours = ends
+        model = VariationModel([{"ROND": (level - 50) / 50, "SHLD": (relief - 50) / 50}
+                                for level, relief in profiles])
         for weight, factor in [(None, 1), ((-1, -1, 0), -.94), ((0, 1, 1), .45)]:
             support = {"TRAP": (0, 1, 1)}
             if weight:
                 support["wght"] = weight
-            middle = [(round(dx * factor), round(dy * factor)) for dx, dy in profiles[50]]
-            variations.append(TupleVariation(support, middle + [(0, 0)] * 4))
-            # ROND 50 is Allo's default. The two corrections interpolate
-            # independently on either side and vanish when TRAP is zero.
-            for level, region in [(0, (-1, -1, 0)), (100, (0, 1, 1))]:
-                delta = [(round(x * factor) - mx, round(y * factor) - my)
-                         for (x, y), (mx, my) in zip(profiles[level], middle)]
-                variations.append(TupleVariation({**support, "ROND": region}, delta + [(0, 0)] * 4))
-    extend_axes(font, [("TRAP", 0, 0, 100, "Ink traps")])
+            masters = [GlyphCoordinates([(round(x * factor), round(y * factor)) for x, y in pts])
+                       for pts in profiles.values()]
+            for region, deltas in zip(model.supports, model.getDeltas(masters)):
+                if any(x or y for x, y in deltas):
+                    deltas.toInt()
+                    variations.append(TupleVariation({**support, **region}, list(deltas) + [(0, 0)] * 4))
+    extend_axes(font, [("TRAP", 0, 0, 100, "Ink traps"), ("SHLD", 0, 50, 100, "Shoulder relief")])
 
 
 def build(reach, filename):
@@ -506,6 +528,8 @@ def build(reach, filename):
     font.recalcTimestamp = False
     tune_spacing(font)
     add_ink_traps(font)
+    tune_counters(font)
+    extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension")])
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 

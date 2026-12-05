@@ -3,12 +3,15 @@ import { scrubTo, stepBy, stepFromKey } from "@ui-sdk/core/number";
 
 const section = document.querySelector("#try");
 const text = section.querySelector(".type-text");
-const font = section.querySelector("select");
+const font = section.querySelector('[aria-label="Typeface"]');
+const figures = section.querySelector('[aria-label="Figure spacing"]');
 const autoOptical = section.querySelector(".optical-mode input");
 const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
+  ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
+  ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
   ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
   ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
@@ -20,11 +23,14 @@ const settings = [
 
 function applyType() {
   const original = font.value === "allo";
+  section.querySelector("#relief-hint").hidden = original || values.trap > 0;
   text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
   text.style.fontWeight = values.weight;
+  text.style.fontVariantNumeric = figures.querySelector(":checked").value;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
-    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap) +
+    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
+      ', "CNTR" ' + values.counter + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
@@ -40,6 +46,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
   dial.tabIndex = 0;
   dial.setAttribute("role", "slider");
   dial.setAttribute("aria-label", label);
+  if (id === "relief") dial.setAttribute("aria-describedby", "relief-hint");
   dial.setAttribute("aria-valuemin", min);
   dial.setAttribute("aria-valuemax", max);
   dial.style.setProperty("--accent", color);
@@ -78,20 +85,22 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "cut", "trap"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "relief"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
 }
 font.onchange = updateControls;
+figures.onchange = applyType;
 autoOptical.onchange = updateControls;
 updateControls();
 
 const samples = {
   Headline: "Ensor",
-  Joins: "Minimum ink\nKMNWY  kmnw",
+  Joins: "corner · minimum\nKMNWY  kmnrw",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",
+  Clock: "11:11\n08:08\n£101.10",
   Symbols: "8 + 8 = 16   8 ÷ 2 = 4\n− × ± ≠   € £ $ ¥\n% & @ # ! ?   (8) [8] {8}   ← ↑ → ↓",
   Body: "In the soft light of the studio, every letter casts a different shadow. A curve widens, a corner catches the light, and the word takes shape."
 };
