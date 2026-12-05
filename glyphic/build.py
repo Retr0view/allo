@@ -1,4 +1,5 @@
 """Build the carved-terminal study from Allo's released variable TTF."""
+from math import exp, hypot
 from pathlib import Path
 
 from fontTools.misc.fixedTools import otRound
@@ -86,14 +87,7 @@ def terminals(points, flags, name, reach):
     for i, point in enumerate(points):
         flare, cut = moves.get(i, ((0, 0), (0, 0)))
         x, y = point
-        # The two faces of s turn in opposite directions toward their counters.
-        if name == "s" and 8 <= i <= 19:
-            t = (x - 108) / 152
-            cut = (round(30 - 144*t), round(-38 + 118*t))
-        elif name == "s" and 41 <= i <= 54:
-            t = (930 - x) / 143
-            cut = (round(-20 + 133*t), round(38 - 118*t))
-        elif name == "r" and 25 <= i <= 38:
+        if name == "r" and 25 <= i <= 38:
             t = (1123 - y) / 174
             cut = (round(13*t), round(-50*t))
         elif name == "r" and i in (39, 40):
@@ -142,10 +136,51 @@ def extend_axes(font):
             regions.RegionAxisCount += len(AXES)
 
 
+def rounded_deltas(coords, ends, deltas, radius):
+    """Spread each displacement along the rounded contour's control polygon.
+
+    Round caps can collapse several original points to one location. Sampling
+    by arc length gives those points the same motion and keeps the tip joined.
+    """
+    result = []
+    start = 0
+    for end in ends:
+        contour = coords[start:end + 1]
+        shifts = deltas[start:end + 1]
+        start = end + 1
+        if not any(x or y for x, y in shifts):
+            result.extend(shifts)
+            continue
+        lengths = [hypot(x - u, y - v) for (x, y), (u, v) in
+                   zip(contour, contour[1:] + contour[:1])]
+        perimeter = sum(lengths)
+        sites = []
+        distance = 0
+        for i, length in enumerate(lengths):
+            sites.append((distance, (lengths[i - 1] + length) / 2))
+            distance += length
+        for at, _ in sites:
+            total = dx = dy = 0
+            for (position, span), (x, y) in zip(sites, shifts):
+                gap = abs(position - at)
+                gap = min(gap, perimeter - gap)
+                if gap < 4 * radius:
+                    weight = span * exp(-0.5 * (gap / radius) ** 2)
+                    total += weight
+                    dx += weight * x
+                    dy += weight * y
+            result.append((round(dx / total), round(dy / total)) if total else (0, 0))
+    return result
+
+
 def build(reach, filename):
     source = HERE.parent / "fonts/variable/AlloVariable.ttf"
     font = TTFont(source, lazy=False)
     sharp = instantiateVariableFont(font, {"opsz": 14, "wght": 400, "ROND": 0})
+    round_masters = {
+        level: instantiateVariableFont(font, {"opsz": 14, "wght": 400, "ROND": level})
+        for level in (50, 100)
+    }
     variations = font["gvar"].variations
     count = 0
     for name in font.getGlyphOrder():
@@ -176,11 +211,21 @@ def build(reach, filename):
         glyph.endPtsOfContours = ends
         for tag, deltas in [("FLAR", flare), ("CHSL", cut)]:
             if any(delta != (0, 0) for delta in deltas):
-                variations[name].append(TupleVariation({tag: (0, 1, 1)}, deltas + [(0, 0)] * 4))
-                # Scale the carving down as the strokes approach hairline weight.
-                thin = [(round(-0.88 * x), round(-0.88 * y)) for x, y in deltas]
-                variations[name].append(TupleVariation({tag: (0, 1, 1), "wght": (-1, -1, 0)},
-                                                       thin + [(0, 0)] * 4))
+                rounded = {}
+                for level, master in round_masters.items():
+                    points = project(master["glyf"][name].coordinates, mapping)
+                    rounded[level] = rounded_deltas(points, ends, deltas, 85 if level == 50 else 125)
+                # ROND's normalized origin is 50. Add corrections on either
+                # side so zero roundness recovers the original sharp carving.
+                for support, target in [({}, rounded[50]), ({"ROND": (-1, -1, 0)}, deltas),
+                                        ({"ROND": (0, 1, 1)}, rounded[100])]:
+                    change = target if not support else [
+                        (x - u, y - v) for (x, y), (u, v) in zip(target, rounded[50])]
+                    axes = {tag: (0, 1, 1), **support}
+                    variations[name].append(TupleVariation(axes, change + [(0, 0)] * 4))
+                    thin = [(round(-0.88 * x), round(-0.88 * y)) for x, y in change]
+                    variations[name].append(TupleVariation({**axes, "wght": (-1, -1, 0)},
+                                                           thin + [(0, 0)] * 4))
         count += 1
     extend_axes(font)
     names = {1: "Carved Study", 2: "Regular", 3: "Carved Study Regular 1.0",
