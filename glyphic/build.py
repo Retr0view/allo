@@ -134,30 +134,72 @@ def graphic_glyphs(font):
             if name.split(".")[0] in bases or name == "_zero_percent"}
 
 
-def graphic_deltas(points, glyph, reach):
-    """Broaden outer stroke ends and angle their faces in glyph coordinates.
-
-    Use a single field for the silhouette and its counters so nested contours
-    move together. Horizontal bars use their own thickness to limit the cut.
-    """
-    half_width = max((glyph.xMax - glyph.xMin) / 2, 1)
-    half_height = max((glyph.yMax - glyph.yMin) / 2, 1)
-    amount_x = min(72, half_width * .19)
-    amount_y = min(65, half_height * .22)
-    power = 2 if reach > 200 else 4
-    flare, cut = [], []
-    for x, y in points:
-        u = (x - glyph.xMin) / half_width - 1
-        v = (y - glyph.yMin) / half_height - 1
-        flare.append((round(amount_x * u * abs(v) ** power),
-                      round(amount_y * v * abs(u) ** power)))
-        cut.append((round(-amount_x * .65 * v * abs(u) ** 2),
-                    round(amount_y * u * (.35 + .65 * abs(v)))))
-    if not any(dx or dy for dx, dy in flare):
-        # A diamond has every vertex on a centerline. Widen its side tips.
-        flare = [(round(amount_x * ((x - glyph.xMin) / half_width - 1)), 0)
-                 for x, _ in points]
-    return flare, cut
+def graphic_terminals(points, flags, reach):
+    """Find a flat cap between converging stroke sides in any orientation."""
+    count = len(points)
+    shifts = [((0, 0), (0, 0))] * count
+    inserts = {}
+    # Rounded-master corners collapse to repeated coordinates in the sharp
+    # master. Keep their source indices so the other masters stay compatible.
+    groups = []
+    for i, point in enumerate(points):
+        if not groups or point != points[groups[-1][0]]:
+            groups.append([])
+        groups[-1].append(i)
+    if len(groups) > 1 and points[groups[0][0]] == points[groups[-1][0]]:
+        groups[0] = groups.pop() + groups[0]
+    corners = [k for k, group in enumerate(groups) if any(flags[i] & 1 for i in group)]
+    for k, start in enumerate(corners):
+        end = corners[(k + 1) % len(corners)]
+        # A true cap has two redrawn corners and a nearly straight face.
+        if start == end or min(len(groups[start]), len(groups[end])) < 2:
+            continue
+        x, y = points[groups[start][0]]
+        xx, yy = points[groups[end][0]]
+        width = hypot(xx - x, yy - y)
+        if not 30 <= width <= 285:
+            continue
+        ux, uy = (xx - x) / width, (yy - y) / width
+        nx, ny = uy, -ux  # inward normal on a clockwise outer contour
+        face = [groups[i % len(groups)] for i in
+                range(start, start + (end - start) % len(groups) + 1)]
+        if any(abs((points[g[0]][0] - x) * nx + (points[g[0]][1] - y) * ny) > 1.6 for g in face):
+            continue
+        sides = [(groups[start][0], groups[(start - 1) % len(groups)][-1]),
+                 (groups[end][-1], groups[(end + 1) % len(groups)][0])]
+        directions = []
+        for tip, side in sides:
+            dx, dy = points[side][0] - points[tip][0], points[side][1] - points[tip][1]
+            length = hypot(dx, dy)
+            directions.append((dx / length, dy / length, length))
+        if any(dx * nx + dy * ny < .56 for dx, dy, _ in directions):
+            continue
+        if sum(directions[0][i] * directions[1][i] for i in (0, 1)) < .55:
+            continue
+        if max((px - x) * nx + (py - y) * ny for px, py in points) < 1.65 * width:
+            continue
+        for group in face:
+            px, py = points[group[0]]
+            fraction = ((px - x) * ux + (py - y) * uy) / width
+            spread = (2 * fraction - 1) * min(38, width * .19)
+            bevel = fraction * min(65, width * .30)
+            for i in group:
+                shifts[i] = ((round(spread * ux), round(spread * uy)),
+                             (round(bevel * nx), round(bevel * ny)))
+        # On long straight sides, anchor the flare locally. A quadratic
+        # control between the cap and shoulder gives a tangent into the stem.
+        for (tip, side), (_, _, length) in zip(sides, directions):
+            if flags[tip] & flags[side] & 1 and length > .6 * width:
+                edge = tip if (tip + 1) % count == side else side
+                depth = min(reach, 1.5 * width, length * .44) / length
+                for t, flag in [(depth / 3, 0), (depth, 1)]:
+                    inserts.setdefault(edge, []).append((t if edge == tip else 1 - t, flag))
+    rows = []
+    for i, (flare, cut) in enumerate(shifts):
+        rows.append(((i, i, 0), flags[i], flare, cut))
+        for t, flag in sorted(inserts.get(i, [])):
+            rows.append(((i, (i + 1) % count, t), flag, (0, 0), (0, 0)))
+    return rows
 
 
 def project(coords, mapping):
@@ -251,7 +293,11 @@ def build(reach, filename):
         mapping, flags, flare, cut, ends = [], bytearray(), [], [], []
         start = 0
         for end in ref.endPtsOfContours:
-            rows = terminals(ref.coordinates[start:end + 1], ref.flags[start:end + 1], name, reach)
+            points, on_curve = ref.coordinates[start:end + 1], ref.flags[start:end + 1]
+            if name in graphics:
+                rows = graphic_terminals(points, on_curve, reach)
+            else:
+                rows = terminals(points, on_curve, name, reach)
             for (i, j, t), flag, fl, ch in rows:
                 mapping.append((start + i, start + j, t))
                 flags.append(flag)
@@ -259,12 +305,6 @@ def build(reach, filename):
                 cut.append(ch)
             ends.append(len(mapping) - 1)
             start = end + 1
-        if name in graphics:
-            graphic_flare, graphic_cut = graphic_deltas(project(ref.coordinates, mapping), ref, reach)
-            if not any(dx or dy for dx, dy in flare):
-                flare = graphic_flare
-            if not any(dx or dy for dx, dy in cut):
-                cut = graphic_cut
         if not any(delta != (0, 0) for delta in flare + cut):
             continue
         glyph = font["glyf"][name]
