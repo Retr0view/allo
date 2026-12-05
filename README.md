@@ -2,16 +2,16 @@
 
 An experimental upright cut of Allo with two independent variable-font controls inspired by the carved lettering in [Faculty Glyphic](https://github.com/DylanYoungKoto/FacultyGlyphic). All outlines come from Allo.
 
-![Hill Country with neutral stems, full flare, and full flare plus chisel](glyphic/comparison.png)
+![Ensor with neutral stems, short curved flares, and long curved flares](glyphic/comparison.png)
 
-Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable specimen](glyphic/specimen.html) from a local checkout. Keep the HTML and TTF together.
+Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable specimen](glyphic/specimen.html) from a local checkout. Keep the HTML beside both TTF files. The specimen opens on “Ensor” with both controls at 100. Its short and long profiles share terminal widths and slider settings.
 
 | Axis | Range | Effect |
 |---|---|---|
-| Terminal flare (`FLAR`) | 0–100 | Widens the ends of straight stems into wedges |
-| Chisel cut (`CHSL`) | 0–100 | Tilts flat stem ends upward to the right |
+| Terminal flare (`FLAR`) | 0–100 | Curves the sides of stems into level feet and flares the arms of E |
+| Chisel cut (`CHSL`) | 0–100 | Carves asymmetric upper entries and shapes the terminals of E, s and r |
 
-Both default to zero. The base is Allo Regular at optical size 14, weight 400 and roundness 0. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. Round bowls, diagonal strokes and short joins keep their original shapes. Accented composites inherit their base letters’ changes.
+Both default to zero. The base is Allo Regular at optical size 14, weight 400 and roundness 0. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. The lowercase o retains its original bowl. Accented composites inherit their base letters’ changes.
 
 To rebuild, install `fonttools==4.60.2` and run `python glyphic/build.py`. The original Allo family and build instructions follow.
 

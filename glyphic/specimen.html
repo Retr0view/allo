@@ -5,28 +5,41 @@
 <title>Carved Study specimen</title>
 <style>
 @font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); }
+@font-face { font-family: CarvedShort; src: url("CarvedStudyShort.ttf") format("truetype"); }
 * { box-sizing: border-box }
 body { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
 h1 { font-size: 1.25rem }
 form { display: flex; flex-wrap: wrap; gap: 1rem 3rem; padding: 1.5rem 0; border-block: 1px solid }
 label { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem }
 input { grid-column: span 2; accent-color: #704326 }
-textarea { width: 100%; min-height: 3.8em; margin-top: .4em; border: 0; color: inherit; background: transparent; font: clamp(2.8rem,8vw,7rem)/1.2 Carved,sans-serif; resize: vertical }
+textarea { width: 100%; min-height: 1.6em; margin-top: .4em; border: 0; color: #10188e; background: transparent; font: clamp(4rem,16vw,14rem)/1.2 Carved,sans-serif; resize: vertical }
+.profiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem }
+figure { margin: 0; min-inline-size: 0 }
+figcaption { font-size: .9rem }
+.sample { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: clamp(2.5rem,6vw,5rem)/1.25 Carved,sans-serif; color: #10188e }
+.short { font-family: CarvedShort,sans-serif }
+textarea, .sample { font-variation-settings: var(--axes) }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 </style>
 <h1>Carved Study</h1>
 <form>
-<label>Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="80"></label>
-<label>Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="55"></label>
+<label>Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="100"></label>
+<label>Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="100"></label>
 </form>
-<textarea aria-label="Specimen text" spellcheck="false">Hill Country
-Hand cut in stone</textarea>
+<textarea aria-label="Specimen text" rows="1" spellcheck="false">Ensor</textarea>
+<div class="profiles">
+<figure><figcaption>Short flare</figcaption><span class="sample short"></span></figure>
+<figure><figcaption>Long flare</figcaption><span class="sample"></span></figure>
+</div>
 <script>
 const specimen = document.querySelector("textarea");
 const sliders = document.querySelectorAll("input");
 function update() {
   for (const slider of sliders) slider.labels[0].querySelector("output").value = slider.value;
-  specimen.style.fontVariationSettings = '"FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value;
+  document.documentElement.style.setProperty("--axes", '"FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value);
+  for (const sample of document.querySelectorAll('.sample')) sample.textContent = specimen.value;
 }
+specimen.addEventListener("input", update);
 document.querySelector("form").addEventListener("input", update);
 update();
 </script>
