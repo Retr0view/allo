@@ -90,6 +90,7 @@ const samples = {
   Headline: "Ensor",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n€128.50  ·  7/16",
+  Symbols: "€ £ $ ¥  % & @ #\n+ − × ÷ =  ! ? →",
   Body: "In the soft light of the studio, every letter casts a different shadow. A curve widens, a corner catches the light, and the word takes shape."
 };
 const sampleGroup = section.querySelector('[aria-label="Sample"]');

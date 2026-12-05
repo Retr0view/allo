@@ -1,5 +1,7 @@
 """Build the carved-terminal study from Allo's released variable TTF."""
+from copy import deepcopy
 from math import exp, hypot
+from unicodedata import category
 from pathlib import Path
 
 from spacing import tune_spacing
@@ -103,6 +105,61 @@ def terminals(points, flags, name, reach):
     return result
 
 
+def separate_spacing_accents(font):
+    # These standalone symbols use the same zero-width drawings as letter
+    # accents. Give their components independent variation data.
+    glyf = font["glyf"]
+    metrics = font["hmtx"].metrics
+    variations = font["gvar"].variations
+    advances = font["HVAR"].table.AdvWidthMap.mapping
+    order = list(font.getGlyphOrder())
+    for name in ("grave", "dieresis", "macron", "acute", "cedilla"):
+        component, = glyf[name].components
+        source = component.glyphName
+        target = name + ".spacingPart"
+        glyf[target] = deepcopy(glyf[source])
+        metrics[target] = metrics[source]
+        variations[target] = deepcopy(variations[source])
+        advances[target] = advances[source]
+        component.glyphName = target
+        order.append(target)
+    font.setGlyphOrder(order)
+
+
+def graphic_glyphs(font):
+    # Stylistic, tabular and fraction variants share their encoded base name.
+    bases = {name.split(".")[0] for code, name in font.getBestCmap().items()
+             if category(chr(code))[0] in "NPS"}
+    return {name for name in font.getGlyphOrder()
+            if name.split(".")[0] in bases or name == "_zero_percent"}
+
+
+def graphic_deltas(points, glyph, reach):
+    """Broaden outer stroke ends and angle their faces in glyph coordinates.
+
+    Use a single field for the silhouette and its counters so nested contours
+    move together. Horizontal bars use their own thickness to limit the cut.
+    """
+    half_width = max((glyph.xMax - glyph.xMin) / 2, 1)
+    half_height = max((glyph.yMax - glyph.yMin) / 2, 1)
+    amount_x = min(72, half_width * .19)
+    amount_y = min(65, half_height * .22)
+    power = 2 if reach > 200 else 4
+    flare, cut = [], []
+    for x, y in points:
+        u = (x - glyph.xMin) / half_width - 1
+        v = (y - glyph.yMin) / half_height - 1
+        flare.append((round(amount_x * u * abs(v) ** power),
+                      round(amount_y * v * abs(u) ** power)))
+        cut.append((round(-amount_x * .65 * v * abs(u) ** 2),
+                    round(amount_y * u * (.35 + .65 * abs(v)))))
+    if not any(dx or dy for dx, dy in flare):
+        # A diamond has every vertex on a centerline. Widen its side tips.
+        flare = [(round(amount_x * ((x - glyph.xMin) / half_width - 1)), 0)
+                 for x, _ in points]
+    return flare, cut
+
+
 def project(coords, mapping):
     """Split the same straight segments in the base outline and every master."""
     return [coords[i] if i == j else tuple(otRound(a + (b - a) * t)
@@ -178,12 +235,14 @@ def rounded_deltas(coords, ends, deltas, radius):
 def build(reach, filename):
     source = HERE.parent / "fonts/variable/AlloVariable.ttf"
     font = TTFont(source, lazy=False)
+    separate_spacing_accents(font)
     sharp = instantiateVariableFont(font, {"opsz": 14, "wght": 400, "ROND": 0})
     round_masters = {
         level: instantiateVariableFont(font, {"opsz": 14, "wght": 400, "ROND": level})
         for level in (50, 100)
     }
     variations = font["gvar"].variations
+    graphics = graphic_glyphs(font)
     count = 0
     for name in font.getGlyphOrder():
         ref = sharp["glyf"][name]
@@ -200,6 +259,12 @@ def build(reach, filename):
                 cut.append(ch)
             ends.append(len(mapping) - 1)
             start = end + 1
+        if name in graphics:
+            graphic_flare, graphic_cut = graphic_deltas(project(ref.coordinates, mapping), ref, reach)
+            if not any(dx or dy for dx, dy in flare):
+                flare = graphic_flare
+            if not any(dx or dy for dx, dy in cut):
+                cut = graphic_cut
         if not any(delta != (0, 0) for delta in flare + cut):
             continue
         glyph = font["glyf"][name]

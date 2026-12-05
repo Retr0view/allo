@@ -119,6 +119,9 @@ def tune_spacing(font):
             locations.append(font.normalizeLocation(dict(base, FLAR=flare, CHSL=cut)))
 
     used = np.logical_or.reduce([m != 0 for m in masters])
+    # Tabular figures must keep equal column widths at every axis location.
+    tabular = [i for i, name in enumerate(names) if "tf" in name.split(".")[1:]]
+    used[np.ix_(tabular, tabular)] = False
     pairs = np.argwhere(used)
     model = VariationModel(locations)
     deltas = model.getDeltas([m[used].astype(np.int16) * QUANTUM for m in masters])
