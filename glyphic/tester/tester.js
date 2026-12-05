@@ -54,7 +54,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
   group.append(dial, label);
   if (id === "balance") {
     const endpoints = document.createElement("small");
-    endpoints.textContent = "0 inner · 100 outer";
+    endpoints.textContent = "0 inner · 50 both · 100 outer";
     group.append(endpoints);
   }
   section.querySelector(".dials").append(group);
@@ -64,7 +64,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
     dial.textContent = value + (unit === "%" ? unit : "");
     dial.setAttribute("aria-valuenow", value);
     dial.setAttribute("aria-valuetext", id === "balance"
-      ? (100 - value) + "% inner, " + value + "% outer"
+      ? ({ 0: "0, inner", 50: "50, balanced", 100: "100, outer" }[value] || value + " on the inner-to-outer scale")
       : value + unit);
     dial.style.setProperty("--angle", (value - min) / (max - min) * 270 + "deg");
   }
@@ -105,7 +105,7 @@ updateControls();
 
 const samples = {
   Headline: "Ensor",
-  Counters: "Ensor · minimum · success\nSUGAR · JUG · Форма\n23569 · 8088 · ⅜ · €68",
+  Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →",
   Joins: "corner · minimum\nKMNWY  kmnrw",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",

@@ -414,7 +414,7 @@
       values[id] = value;
       dial.textContent = value + (unit === "%" ? unit : "");
       dial.setAttribute("aria-valuenow", value);
-      dial.setAttribute("aria-valuetext", id === "balance" ? 100 - value + "% inner, " + value + "% outer" : value + unit);
+      dial.setAttribute("aria-valuetext", id === "balance" ? { 0: "0, inner", 50: "50, balanced", 100: "100, outer" }[value] || value + " on the inner-to-outer scale" : value + unit);
       dial.style.setProperty("--angle", (value - min) / (max - min) * 270 + "deg");
     };
     const group = document.createElement("div");
@@ -432,7 +432,7 @@
     group.append(dial, label);
     if (id === "balance") {
       const endpoints = document.createElement("small");
-      endpoints.textContent = "0 inner \xB7 100 outer";
+      endpoints.textContent = "0 inner \xB7 50 both \xB7 100 outer";
       group.append(endpoints);
     }
     section.querySelector(".dials").append(group);
@@ -477,7 +477,7 @@
   updateControls();
   var samples = {
     Headline: "Ensor",
-    Counters: "Ensor \xB7 minimum \xB7 success\nSUGAR \xB7 JUG \xB7 \u0424\u043E\u0440\u043C\u0430\n23569 \xB7 8088 \xB7 \u215C \xB7 \u20AC68",
+    Counters: "Ensor \xB7 minimum \xB7 success\nOMEGA \xB7 \u0424\u043E\u0440\u043C\u0430 \xB7 14:47\n8088 \xB7 \u215C \xB7 \u20AC68 \xB7 [\xB1] \u2192",
     Joins: "corner \xB7 minimum\nKMNWY  kmnrw",
     Pangram: "Sphinx of black quartz, judge my vow.",
     Numbers: "0123456789\n147.25  \xB7  2 + 2 = 4",

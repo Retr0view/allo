@@ -77,31 +77,40 @@ def add_counter_balance(font):
             else:
                 masters = [shaping(name, gs[name]._getGlyphInstance().coordinates, glyph.flags,
                                    glyph.endPtsOfContours) for gs in sets]
-            apply_balance_variations(variations, variations, model, masters)
+            # The exterior turns more gently than the counter, especially on
+            # compound signs where the enclosed letter needs clearance.
+            gain = 1.10 if name in {"at", "registered"} else 1.28
+            apply_balance_variations(variations, variations, model, masters, gain)
 
 
-def apply_balance_variations(variations, inner_variations, model, masters):
-    # At full balance we replace the inner contribution with the outer
-    # one. Use the actual inner tuples, including overlapping treatments
-    # on letters like e, to cancel them at every interpolated location.
-    corrections = {}
-    for region, delta in zip(model.supports, model.getDeltas(masters)):
-        delta.toInt()
-        key = tuple(sorted(region.items()))
-        corrections[key] = GlyphCoordinates(list(delta) + [(0, 0)] * 4)
-    for variation in inner_variations:
-        if variation.axes.get("CNTR") != (0, 1, 1):
-            continue
-        key = tuple(sorted((k, v) for k, v in variation.axes.items() if k != "CNTR"))
-        if key not in corrections:
-            corrections[key] = GlyphCoordinates.zeros(len(variation.coordinates))
-        corrections[key] -= GlyphCoordinates(variation.coordinates)
-    for region, correction in corrections.items():
-        if not any(x or y for x, y in correction):
-            continue
-        support = {**dict(region), "CBAL": (0, 1, 1)}
-        change = list(correction)
-        variations.append(TupleVariation(support, change))
-        variations.append(TupleVariation({**support, "CNTR": (-1, -1, 0)},
-                                         [(-x, -y) for x, y in change]))
-        variations.append(TupleVariation({**support, "CNTR": (0, 1, 1)}, change.copy()))
+def apply_balance_variations(variations, inner_variations, model, masters, upper_gain=1):
+    # At full balance replace the actual inner tuples, including overlapping
+    # treatments on e, by the exterior. Each half of CNTR has its own slope.
+    inner_variations = list(inner_variations)
+    # getDeltas subtracts its supports in place. Prepare the second set of
+    # master coordinates before converting the first to tuple deltas.
+    upper = [m * upper_gain for m in masters]
+    for direction, steps in (((-1, -1, 0), masters), ((0, 1, 1), upper)):
+        lower = direction[0] < 0
+        corrections = {}
+        for region, delta in zip(model.supports, model.getDeltas(steps)):
+            delta.toInt()
+            corrections[tuple(sorted(region.items()))] = GlyphCoordinates(list(delta) + [(0, 0)] * 4)
+        for variation in inner_variations:
+            if variation.axes.get("CNTR") != direction or "CBAL" in variation.axes:
+                continue
+            key = tuple(sorted((k, v) for k, v in variation.axes.items() if k != "CNTR"))
+            if key not in corrections:
+                corrections[key] = GlyphCoordinates.zeros(len(variation.coordinates))
+            if lower:
+                corrections[key] += GlyphCoordinates(variation.coordinates)
+            else:
+                corrections[key] -= GlyphCoordinates(variation.coordinates)
+        for region, correction in corrections.items():
+            if not any(x or y for x, y in correction):
+                continue
+            support = {**dict(region), "CBAL": (0, 1, 1)}
+            if lower:
+                variations.append(TupleVariation(support, list(correction)))
+                correction *= -1
+            variations.append(TupleVariation({**support, "CNTR": direction}, list(correction)))

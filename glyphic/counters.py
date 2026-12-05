@@ -38,7 +38,19 @@ EXTENDED = (
 )
 
 
-def counter_shifts(coords, ends, flags, outer, strengths):
+# Scale only the second half of the dial. Small, enclosed details have less
+# room than open shoulders and the two large lobes of an eight.
+def upper_curve_gain(name):
+    if name in {"at", "copyright", "registered"}:
+        return 1.18
+    if name in {"ampersand", "infinity", "section", "currency", "degree", "_zero_percent", "uni2315", "numero"}:
+        return 1.45
+    if name.startswith(("eight", "six", "nine")) or name in ARCHES:
+        return 2.0
+    return 1.72
+
+
+def counter_shifts(coords, ends, flags, outer, strengths, upper_gain=1):
     """Expand diagonal quarters, limiting the movement by nearby ink thickness."""
     starts = [0] + [end + 1 for end in ends[:-1]]
     contours = [coords[start:end + 1] for start, end in zip(starts, ends)]
@@ -69,7 +81,10 @@ def counter_shifts(coords, ends, flags, outer, strengths):
                 ):
                     continue
                 u = (p[axis] - center) / radius
-                shifts[i][axis] = otRound(amplitude * u * (1 - abs(u)))
+                # In the already tight O/o family, blend the extra pull out
+                # at the pole. Even the heavy counter keeps a monotone turn.
+                extra = (upper_gain - 1) * (1 - abs(u) if strength > .4 else 1)
+                shifts[i][axis] = otRound(amplitude * u * (1 - abs(u)) * (1 + extra))
     return GlyphCoordinates(shifts)
 
 
@@ -79,7 +94,7 @@ def master_grid(font, axes, levels):
     return model, [font.getGlyphSet(location=m) for m in locations]
 
 
-def apply_counter_variations(font, name, model, shifts, first, end):
+def apply_counter_variations(font, name, model, shifts, first, end, upper_steps=None):
     glyph = font['glyf'][name]
     original, _ = font['glyf']._getCoordinatesAndControls(name, font['hmtx'].metrics)
     variations = font['gvar'].variations[name]
@@ -95,17 +110,18 @@ def apply_counter_variations(font, name, model, shifts, first, end):
 
     deltas = model.getDeltas(shifts)
     glyph.coordinates += deltas[0]
-    for support, delta in zip(model.supports, deltas):
+    upper = model.getDeltas(upper_steps) if upper_steps is not None else deltas
+    for support, delta, high in zip(model.supports, deltas, upper):
         delta.toInt()
-        if not any(x or y for x, y in delta):
-            continue
-        values = list(delta) + [(0, 0)] * 4
-        if support:
-            variations.append(TupleVariation(support, values))
-        # At zero cancel the adjustment, at 50 apply it once, at 100 twice.
-        reverse = [(-x, -y) for x, y in values]
-        variations.append(TupleVariation({**support, "CNTR": (-1, -1, 0)}, reverse))
-        variations.append(TupleVariation({**support, "CNTR": (0, 1, 1)}, values.copy()))
+        if any(x or y for x, y in delta):
+            values = list(delta) + [(0, 0)] * 4
+            if support:
+                variations.append(TupleVariation(support, values))
+            reverse = [(-x, -y) for x, y in values]
+            variations.append(TupleVariation({**support, "CNTR": (-1, -1, 0)}, reverse))
+        high.toInt()
+        if any(x or y for x, y in high):
+            variations.append(TupleVariation({**support, "CNTR": (0, 1, 1)}, list(high) + [(0, 0)] * 4))
 
 
 def tune_open_counters(font):
@@ -116,7 +132,8 @@ def tune_open_counters(font):
         for name in names:
             glyph = font['glyf'][name]
             shifts = [shaping(name, gs[name]._getGlyphInstance().coordinates, glyph.flags) for gs in sets]
-            apply_counter_variations(font, name, model, shifts, 0, glyph.endPtsOfContours[0] + 1)
+            upper = [shift * upper_curve_gain(name) for shift in shifts]
+            apply_counter_variations(font, name, model, shifts, 0, glyph.endPtsOfContours[0] + 1, upper)
 
 
 def tune_counters(font):
@@ -124,7 +141,7 @@ def tune_counters(font):
     for names, outer, strengths in ORIGINAL + EXTENDED:
         for name in names.split():
             glyph = font['glyf'][name]
-            shifts = []
+            shifts, upper = [], []
             for gs in sets:
                 local_strengths = strengths
                 if name == "eight":
@@ -133,7 +150,9 @@ def tune_counters(font):
                     thin = max(0, -gs.location.get("wght", 0))
                     local_strengths = tuple(s + thin * (.13 - s) for s in strengths)
                 coords = gs[name]._getGlyphInstance().coordinates
-                shifts.append(counter_shifts(coords, glyph.endPtsOfContours, glyph.flags, outer, local_strengths))
+                args = coords, glyph.endPtsOfContours, glyph.flags, outer, local_strengths
+                shifts.append(counter_shifts(*args))
+                upper.append(counter_shifts(*args, upper_gain=upper_curve_gain(name)))
             apply_counter_variations(font, name, model, shifts, glyph.endPtsOfContours[outer] + 1,
-                                     glyph.endPtsOfContours[outer + len(strengths)] + 1)
+                                     glyph.endPtsOfContours[outer + len(strengths)] + 1, upper)
     tune_open_counters(font)

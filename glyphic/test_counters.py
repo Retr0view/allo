@@ -1,8 +1,54 @@
 """Verify counter tension in the two distributed variable fonts."""
 import unittest
+from ctypes import string_at
 from pathlib import Path
 
+import freetype
+import numpy as np
+
+from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
+
+
+class QuadraticPen(BasePen):
+    """Record the drawn path, including implied TrueType points and closing segments."""
+
+    def __init__(self, glyphs):
+        super().__init__(glyphs)
+        self.segments = []
+
+    def _moveTo(self, point):
+        self.start = self.last = np.array(point)
+
+    def _lineTo(self, end):
+        self._qCurveToOne((self.last + end) / 2, end)
+
+    def _qCurveToOne(self, control, end):
+        self.segments.append([self.last, control, end])
+        self.last = np.array(end)
+
+    def _closePath(self):
+        self._lineTo(self.start)
+
+
+def path_segments(glyphs, name):
+    pen = QuadraticPen(glyphs)
+    glyphs[name].draw(pen)
+    return np.array(pen.segments)
+
+
+def normal_displacement(before, after):
+    # Four-point Gauss quadrature measures the drawn edge, independently of
+    # the generator. Tangential motion along an unchanged stroke has zero cost.
+    nodes, weights = np.polynomial.legendre.leggauss(4)
+    t = (nodes + 1) / 2
+    position = np.array([(1 - t)**2, 2 * t * (1 - t), t**2]).T
+    derivative = np.array([-2 * (1 - t), 2 - 4 * t, 2 * t]).T
+    tangent = np.einsum("ki,nic->nkc", derivative, (before + after) / 2)
+    motion = np.einsum("ki,nic->nkc", position, after - before)
+    cross = tangent[..., 0] * motion[..., 1] - tangent[..., 1] * motion[..., 0]
+    speed = np.maximum(np.linalg.norm(tangent, axis=-1), 1e-10)
+    return np.sqrt(np.sum((cross**2 / speed) * weights))
 
 
 class CounterTensionTest(unittest.TestCase):
@@ -93,18 +139,39 @@ class CounterTensionTest(unittest.TestCase):
                             self.assertEqual(len({g.width for g in glyphs}), 1)
                             base, quiet, inner, middle, outer = [g._getGlyphInstance().coordinates for g in glyphs]
                             inner_points, outer_points = set(), set()
-                            for i, (p, q, a, m, b) in enumerate(zip(base, quiet, inner, middle, outer)):
+                            for i, (p, q, a, b) in enumerate(zip(base, quiet, inner, outer)):
                                 for axis in (0, 1):
                                     self.assertAlmostEqual(q[axis], p[axis])
-                                    self.assertAlmostEqual(m[axis], (a[axis] + b[axis]) / 2)
                                     if abs(a[axis] - p[axis]) > .01:
                                         inner_points.add(i)
                                     if abs(b[axis] - p[axis]) > .01:
                                         outer_points.add(i)
                             self.assertTrue(inner_points and outer_points)
                             self.assertTrue(inner_points.isdisjoint(outer_points))
+                            # Balance 50 must actually use both edges of the stroke.
+                            for points in (inner_points, outer_points):
+                                self.assertTrue(any(middle[i] != base[i] for i in points))
 
-    def test_accent_and_structural_shapes(self):
+    def test_strength_throughout_balance_sweep(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                cases = (
+                    (dict(wght=400, opsz=14, ROND=50), ("O", "eight")),
+                    (dict(wght=640, opsz=24, ROND=33, FLAR=100, CHSL=100, TRAP=100), ("M", "plus")),
+                )
+                for location, names in cases:
+                    base = font.getGlyphSet(location={**location, "CNTR": 0})
+                    for tension in (50, 100):
+                        sweep = [font.getGlyphSet(location={**location, "CNTR": tension, "CBAL": b})
+                                 for b in (0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100)]
+                        for name in names:
+                            with self.subTest(font=filename, location=location, glyph=name, tension=tension):
+                                before = path_segments(base, name)
+                                strengths = [normal_displacement(before, path_segments(gs, name)) for gs in sweep]
+                                self.assertGreater(max(strengths), 0)
+                                self.assertGreater(min(strengths) / max(strengths), .85)
+
+    def test_marks_and_angular_constructions(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:
                 loc = dict(wght=580, opsz=14, ROND=50, FLAR=80, TRAP=75)
@@ -114,11 +181,58 @@ class CounterTensionTest(unittest.TestCase):
                     for name in ("A", "H", "V", "one", "four", "seven", "asciitilde", "afii57636",
                                  "breveacutecomb.cn", "Aogonek"):
                         with self.subTest(font=filename, balance=balance, glyph=name):
-                            self.assertEqual(before[name]._getGlyphInstance().coordinates,
-                                             after[name]._getGlyphInstance().coordinates)
+                            self.assertNotEqual(before[name]._getGlyphInstance().coordinates,
+                                                after[name]._getGlyphInstance().coordinates)
+                            self.assertEqual(before[name].width, after[name].width)
                     for name, first_protected in (("question.ss05", 1), ("uni060B.ss05", 2)):
                         g = before[name]._getGlyphInstance()
                         end = g.endPtsOfContours[first_protected - 1] + 1
                         self.assertEqual(g.coordinates[end:], after[name]._getGlyphInstance().coordinates[end:])
                 hook = before['jdotless']._getGlyphInstance().coordinates
                 self.assertNotEqual(hook, after['jdotless']._getGlyphInstance().coordinates)
+
+    def test_single_sided_marks_keep_their_treatment(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                for weight, optical, rnd in ((100, 9, 0), (400, 14, 50), (900, 32, 100)):
+                    loc = dict(wght=weight, opsz=optical, ROND=rnd)
+                    base = font.getGlyphSet(location={**loc, "CNTR": 0})
+                    for tension in (50, 100):
+                        samples = [font.getGlyphSet(location={**loc, "CNTR": tension, "CBAL": b})
+                                   for b in (0, 25, 50, 75, 100)]
+                        for name in ("period", "bar", "hyphen"):
+                            with self.subTest(font=filename, location=loc, glyph=name, tension=tension):
+                                drawings = [g[name]._getGlyphInstance().coordinates for g in samples]
+                                self.assertNotEqual(base[name]._getGlyphInstance().coordinates, drawings[0])
+                                for drawing in drawings[1:]:
+                                    self.assertEqual(drawings[0], drawing)
+
+    def test_visible_coverage(self):
+        # Rendering also checks composite glyphs and catches point movements
+        # along straight lines that would leave the printed shape identical.
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            path = Path(__file__).with_name(filename)
+            face = freetype.Face(str(path))
+            face.set_pixel_sizes(0, 128)
+            axes = face.get_variation_info().axes
+            with TTFont(path) as font:
+                visible = [(i, name) for i, name in enumerate(font.getGlyphOrder())
+                           if name != ".notdef" and font["glyf"][name].numberOfContours]
+
+            def bitmaps(tension, balance):
+                location = {"wght": 400, "opsz": 14, "ROND": 50, "CNTR": tension, "CBAL": balance}
+                face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
+                result = {}
+                for index, name in visible:
+                    face.load_glyph(index, freetype.FT_LOAD_RENDER | freetype.FT_LOAD_NO_HINTING)
+                    bitmap = face.glyph.bitmap
+                    pixels = string_at(bitmap._FT_Bitmap.buffer, bitmap.rows * bitmap.pitch)
+                    result[name] = (bitmap.width, bitmap.rows, pixels)
+                return result
+
+            base = bitmaps(0, 0)
+            for balance in (0, 50, 100):
+                with self.subTest(font=filename, balance=balance):
+                    self.assertTrue(bitmaps(0, balance) == base, "balance changed a neutral raster")
+                    shaped = bitmaps(100, balance)
+                    self.assertEqual([name for name in base if base[name] == shaped[name]], [])

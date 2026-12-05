@@ -6,7 +6,7 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
 from counter_balance import apply_balance_variations, fit_ink_budget, ink_area
 from counter_exteriors import shift_chain
-from counters import apply_counter_variations, master_grid
+from counters import apply_counter_variations, master_grid, upper_curve_gain
 from open_counters import tighten_arc
 
 
@@ -33,10 +33,11 @@ SUPPLEMENTAL = {
     'g': {(21, 25), (25, 29), (0, 5), (5, 9)},
 }
 
-# These signs encode a geometric diagram, or use stroke symmetry as their
-# distinguishing feature. © and ® keep their enclosing circles.
+# The construction pass shapes these strokes and diagrams. In Д, the short
+# clockwise return belongs to the triangular counter rather than the exterior.
 GEOMETRIC = {'circleblack', 'uni25CB', 'brokenCircleNorthWestArrow', 'placeofinterestsign',
-             'asciitilde', 'afii57636', 'approxequal', 'uni2248', 'blackSquare', 'whiteSquare', 'blackstar'}
+             'asciitilde', 'afii57636', 'approxequal', 'uni2248', 'blackSquare', 'whiteSquare',
+             'blackstar', 'afii10021'}
 
 
 def capital_shifts(name, glyph, exterior):
@@ -137,8 +138,8 @@ def tune_family_counters(font, strength=.30):
         if name in SUPPLEMENTAL:
             spans = [span for span in spans if span[:2] in SUPPLEMENTAL[name]]
         gain = min(strength, .21) if name.split('.')[0] in symbols else strength
-        # A paired treatment needs two sides of a stroke. This also keeps
-        # isolated dots and solid emblems independent of counter tension.
+        # Route dots, solid emblems and single-sided shapes through the
+        # construction pass when they lack a pair of curved strokes.
         if name not in CAPS and {outer for *_, outer in spans} != {False, True}:
             continue
         inner_masters, outer_masters = [], []
@@ -153,5 +154,7 @@ def tune_family_counters(font, strength=.30):
         if not all(any(dx or dy for master in side for dx, dy in master) for side in (inner_masters, outer_masters)):
             continue
         start = len(variations)
-        apply_counter_variations(font, name, model, inner_masters, 0, len(glyph.coordinates))
-        apply_balance_variations(variations, variations[start:], model, outer_masters)
+        upper = [m * upper_curve_gain(name) for m in inner_masters]
+        apply_counter_variations(font, name, model, inner_masters, 0, len(glyph.coordinates), upper)
+        outer_gain = 1.10 if name in {"copyright", "registered"} else 1.28
+        apply_balance_variations(variations, variations[start:], model, outer_masters, outer_gain)

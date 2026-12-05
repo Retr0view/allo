@@ -7,6 +7,8 @@ from pathlib import Path
 from counters import tune_counters
 from counter_balance import add_counter_balance
 from family_counters import tune_family_counters
+from construction_counters import tune_construction_counters
+from balance_strength import calibrate_balance
 from spacing import tune_spacing
 
 from fontTools.misc.fixedTools import otRound
@@ -534,6 +536,8 @@ def build(reach, filename):
     extend_axes(font, [("CNTR", 0, 50, 100, "Counter tension"), ("CBAL", 0, 0, 100, "Counter balance")])
     add_counter_balance(font)
     tune_family_counters(font)
+    angular_names = tune_construction_counters(font)
+    calibrate_balance(font, angular_names)
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 
