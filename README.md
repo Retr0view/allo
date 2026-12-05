@@ -10,7 +10,7 @@ Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable speci
 |---|---|---|
 | Terminal flare (`FLAR`) | 0–100 | Curves the sides of stems into level feet and flares the arms of E |
 | Chisel cut (`CHSL`) | 0–100 | Carves asymmetric upper entries and shapes the terminals of E and r |
-| Ink traps (`TRAP`) | 0–100 | Opens notches at tight inside joins, including those in M, N, W, k, m and n |
+| Ink traps (`TRAP`) | 0–100 | Opens tapered, round-bottomed wells at tight joins in M, N, W, k, m and n |
 
 Flare, Chisel and Ink traps default to zero. Both fonts also retain Allo’s Weight (100–900), Roundness (0–100), and Optical Size (9–32) axes. The comparison above uses weight 400, roundness 0, and optical size 14. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. Roundness softens the carved terminals. S and s keep their original terminals throughout the Chisel range. Accented composites inherit their base letters’ changes. Select **Numbers** or **Symbols** in the tester to inspect individual stroke endings. Flare broadens each exposed cap across its stroke, and Chisel draws one corner inward on exposed tips. It clips the baseline corner on 1, 4 and 7, and uses shallow, symmetric cuts on arithmetic operators. Operator Flare runs at one-third strength to keep the bars straight. The dollar sign is carved at the projecting stem tips, and the crossbars of € and ¥ use a quieter treatment. Parentheses, brackets and braces have mirrored cuts. The four cardinal arrows carry a small flare and bevel at the tail. Closed figures such as 0 and 8 keep their original bowls. Tabular figures retain their equal advances.
 

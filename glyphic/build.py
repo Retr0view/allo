@@ -343,7 +343,7 @@ def rounded_deltas(coords, ends, deltas, radius):
 
 
 def add_ink_traps(font):
-    """Open triangular notches into acute inside joins of letter strokes."""
+    """Open tapered wells with rounded bottoms at acute inside joins."""
     candidates = set("AKMNRVWXYkmnrvwxy")
     location = dict(opsz=14, wght=400, ROND=0, FLAR=0, CHSL=0)
     reference = font.getGlyphSet(location=location)
@@ -376,13 +376,27 @@ def add_ink_traps(font):
                 # in the opposite direction and open the two lips across it.
                 length = hypot(ax + bx, ay + by)
                 ux, uy = (ax + bx) / length, (ay + by) / length
-                depth = min(94, 1.6 * min(a, b))
+                depth = min(72, 1.18 * min(a, b))
                 lip = depth * .23
-                indices.extend((i, i))
-                flags.extend((1, 1))
-                traps[-1] = (round(-uy * lip), round(ux * lip))
-                traps.extend([(-round(ux * depth), -round(uy * depth)),
-                              (round(uy * lip), -round(ux * lip))])
+                # Meet each adjacent segment along its own tangent. The two
+                # central off-curve points share an implied, rounded bottom.
+                def shoulder(tx, ty, side, distance):
+                    px = tx * depth * .30 - side * uy * lip
+                    py = ty * depth * .30 + side * ux * lip
+                    scale = min(.38 * depth / distance, .55)
+                    return (px, py), (px + scale * (px - tx * distance),
+                                      py + scale * (py - ty * distance))
+
+                left, left_handle = shoulder(ax, ay, 1, a)
+                right, right_handle = shoulder(bx, by, -1, b)
+                radius = .72 * lip
+                curve = [left, left_handle,
+                         (-ux * depth - uy * radius, -uy * depth + ux * radius),
+                         (-ux * depth + uy * radius, -uy * depth - ux * radius),
+                         right_handle, right]
+                indices.extend([i] * 5)
+                flags.extend((0, 0, 0, 0, 1))
+                traps[-1:] = [(round(dx), round(dy)) for dx, dy in curve]
             ends.append(len(indices) - 1)
             start = end + 1
         if len(indices) == len(coords):
