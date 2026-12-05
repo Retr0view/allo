@@ -134,7 +134,25 @@ def graphic_glyphs(font):
             if name.split(".")[0] in bases or name == "_zero_percent"}
 
 
-def graphic_terminals(points, flags, reach):
+def chisel_depth(base, height, normal_x, normal_y, width, fraction):
+    """Choose the cut from the cap's role and position in the glyph."""
+    if base in {"one", "four", "seven"} and height < .05 and normal_y > .9:
+        # Keep the bearing surface flat and clip its outside (right) corner.
+        return min(28, .14 * width) * max(0, 1 - fraction / .28)
+
+    crossbar = base in {"euro", "yen"} and .20 < height < .80 and abs(normal_x) > .9
+    if crossbar or base in {"plus", "minus", "equal", "divide"}:
+        # Clip both corners equally, with a square face through the middle.
+        edge = min(fraction, 1 - fraction)
+        return min(20, .10 * width) * max(0, 1 - edge / .24)
+
+    depth = fraction * min(65, width * .30)
+    if base == "three" and .4 < height < .6 and abs(normal_x) > .9:
+        return depth / 2
+    return depth
+
+
+def graphic_terminals(points, flags, reach, base, bottom, top):
     """Find a flat cap between converging stroke sides in any orientation."""
     count = len(points)
     shifts = [((0, 0), (0, 0))] * count
@@ -178,11 +196,12 @@ def graphic_terminals(points, flags, reach):
             continue
         if max((px - x) * nx + (py - y) * ny for px, py in points) < 1.65 * width:
             continue
+        height = ((y + yy) / 2 - bottom) / max(1, top - bottom)
         for group in face:
             px, py = points[group[0]]
             fraction = ((px - x) * ux + (py - y) * uy) / width
             spread = (2 * fraction - 1) * min(38, width * .19)
-            bevel = fraction * min(65, width * .30)
+            bevel = chisel_depth(base, height, nx, ny, width, fraction)
             for i in group:
                 shifts[i] = ((round(spread * ux), round(spread * uy)),
                              (round(bevel * nx), round(bevel * ny)))
@@ -295,7 +314,7 @@ def build(reach, filename):
         for end in ref.endPtsOfContours:
             points, on_curve = ref.coordinates[start:end + 1], ref.flags[start:end + 1]
             if name in graphics:
-                rows = graphic_terminals(points, on_curve, reach)
+                rows = graphic_terminals(points, on_curve, reach, name.split(".")[0], ref.yMin, ref.yMax)
             else:
                 rows = terminals(points, on_curve, name, reach)
             for (i, j, t), flag, fl, ch in rows:
