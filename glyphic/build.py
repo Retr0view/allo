@@ -276,8 +276,8 @@ def paired_finish(base, height, nx, ny, width, fraction, spread, bevel):
     return spread, bevel
 
 
-def extend_axes(font):
-    for tag, low, default, high, label in AXES:
+def extend_axes(font, axes):
+    for tag, low, default, high, label in axes:
         axis = Axis()
         axis.axisTag = tag
         axis.minValue, axis.defaultValue, axis.maxValue = low, default, high
@@ -298,11 +298,11 @@ def extend_axes(font):
         if store:
             regions = store.VarRegionList
             for region in regions.Region:
-                for _ in AXES:
+                for _ in axes:
                     neutral = otTables.VarRegionAxis()
                     neutral.StartCoord = neutral.PeakCoord = neutral.EndCoord = 0
                     region.VarRegionAxis.append(neutral)
-            regions.RegionAxisCount += len(AXES)
+            regions.RegionAxisCount += len(axes)
 
 
 def rounded_deltas(coords, ends, deltas, radius):
@@ -340,6 +340,67 @@ def rounded_deltas(coords, ends, deltas, radius):
                     dy += weight * y
             result.append((round(dx / total), round(dy / total)) if total else (0, 0))
     return result
+
+
+def add_ink_traps(font):
+    """Open triangular notches into acute inside joins of letter strokes."""
+    candidates = set("AKMNRVWXYkmnrvwxy")
+    location = dict(opsz=14, wght=400, ROND=0, FLAR=0, CHSL=0)
+    reference = font.getGlyphSet(location=location)
+    for name in font.getGlyphOrder():
+        glyph = font["glyf"][name]
+        if name.split(".")[0] not in candidates or glyph.numberOfContours <= 0:
+            continue
+        coords = reference[name]._getGlyphInstance().coordinates
+        indices, flags, traps, ends = [], bytearray(), [], []
+        start = 0
+        for end in glyph.endPtsOfContours:
+            for i in range(start, end + 1):
+                indices.append(i)
+                flags.append(glyph.flags[i])
+                traps.append((0, 0))
+                if not glyph.flags[i] & 1:
+                    continue
+                x, y = coords[i]
+                previous = coords[i - 1 if i > start else end]
+                following = coords[i + 1 if i < end else start]
+                ax, ay = previous[0] - x, previous[1] - y
+                bx, by = following[0] - x, following[1] - y
+                a, b = hypot(ax, ay), hypot(bx, by)
+                if min(a, b) < 22 or ax * by - ay * bx >= 0:
+                    continue
+                ax, ay, bx, by = ax / a, ay / a, bx / b, by / b
+                if ax * bx + ay * by < -.12:
+                    continue
+                # The bisector points out into the white space. Extend the tip
+                # in the opposite direction and open the two lips across it.
+                length = hypot(ax + bx, ay + by)
+                ux, uy = (ax + bx) / length, (ay + by) / length
+                depth = min(94, 1.6 * min(a, b))
+                lip = depth * .23
+                indices.extend((i, i))
+                flags.extend((1, 1))
+                traps[-1] = (round(-uy * lip), round(ux * lip))
+                traps.extend([(-round(ux * depth), -round(uy * depth)),
+                              (round(uy * lip), -round(ux * lip))])
+            ends.append(len(indices) - 1)
+            start = end + 1
+        if len(indices) == len(coords):
+            continue
+        variations = font["gvar"].variations[name]
+        for variation in variations:
+            original = variation.coordinates
+            variation.coordinates = [original[i] for i in indices] + original[-4:]
+        glyph.coordinates = GlyphCoordinates([glyph.coordinates[i] for i in indices])
+        glyph.flags = flags
+        glyph.endPtsOfContours = ends
+        for weight, factor in [(None, 1), ((-1, -1, 0), -.94), ((0, 1, 1), .45)]:
+            support = {"TRAP": (0, 1, 1)}
+            if weight:
+                support["wght"] = weight
+            deltas = [(round(dx * factor), round(dy * factor)) for dx, dy in traps]
+            variations.append(TupleVariation(support, deltas + [(0, 0)] * 4))
+    extend_axes(font, [("TRAP", 0, 0, 100, "Ink traps")])
 
 
 def build(reach, filename):
@@ -402,7 +463,7 @@ def build(reach, filename):
                     variations[name].append(TupleVariation({**axes, "wght": (-1, -1, 0)},
                                                            thin + [(0, 0)] * 4))
         count += 1
-    extend_axes(font)
+    extend_axes(font, AXES)
     names = {1: "Carved Study", 2: "Regular", 3: "Carved Study Regular 1.0",
              4: "Carved Study Regular", 6: "CarvedStudy-Regular", 16: "Carved Study",
              17: "Regular", 25: "CarvedStudy"}
@@ -413,6 +474,7 @@ def build(reach, filename):
                 record.string = record.string.replace(" ", "")
     font.recalcTimestamp = False
     tune_spacing(font)
+    add_ink_traps(font)
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 

@@ -9,6 +9,7 @@ const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
+  ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
   ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
   ["optical", "Optical size", 9, 32, 14, "", "#b19dff"],
@@ -23,7 +24,7 @@ function applyType() {
   text.style.fontWeight = values.weight;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
-    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut) +
+    (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
@@ -77,7 +78,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "cut"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "cut", "trap"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
@@ -88,6 +89,7 @@ updateControls();
 
 const samples = {
   Headline: "Ensor",
+  Joins: "Minimum ink\nKMNWY  kmnw",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",
   Symbols: "8 + 8 = 16   8 ÷ 2 = 4\n− × ± ≠   € £ $ ¥\n% & @ # ! ?   (8) [8] {8}   ← ↑ → ↓",
