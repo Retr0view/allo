@@ -352,13 +352,15 @@ def add_ink_traps(font):
         if name.split(".")[0] not in candidates or glyph.numberOfContours <= 0:
             continue
         coords = reference[name]._getGlyphInstance().coordinates
-        indices, flags, traps, ends = [], bytearray(), [], []
+        indices, flags, ends = [], bytearray(), []
+        profiles = {level: [] for level in (0, 50, 100)}
         start = 0
         for end in glyph.endPtsOfContours:
             for i in range(start, end + 1):
                 indices.append(i)
                 flags.append(glyph.flags[i])
-                traps.append((0, 0))
+                for deltas in profiles.values():
+                    deltas.append((0, 0))
                 if not glyph.flags[i] & 1:
                     continue
                 x, y = coords[i]
@@ -396,7 +398,16 @@ def add_ink_traps(font):
                          right_handle, right]
                 indices.extend([i] * 5)
                 flags.extend((0, 0, 0, 0, 1))
-                traps[-1:] = [(round(dx), round(dy)) for dx, dy in curve]
+                # Work in the join’s own coordinate system: a round well
+                # gains width across the stroke and loses depth into it.
+                for level, across, along in [(0, .80, 1.04), (50, 1, 1), (100, 1.55, .78)]:
+                    shaped = []
+                    for dx, dy in curve:
+                        axial = dx * ux + dy * uy
+                        lateral = -dx * uy + dy * ux
+                        shaped.append((round(along * axial * ux - across * lateral * uy),
+                                       round(along * axial * uy + across * lateral * ux)))
+                    profiles[level][-1:] = shaped
             ends.append(len(indices) - 1)
             start = end + 1
         if len(indices) == len(coords):
@@ -412,8 +423,14 @@ def add_ink_traps(font):
             support = {"TRAP": (0, 1, 1)}
             if weight:
                 support["wght"] = weight
-            deltas = [(round(dx * factor), round(dy * factor)) for dx, dy in traps]
-            variations.append(TupleVariation(support, deltas + [(0, 0)] * 4))
+            middle = [(round(dx * factor), round(dy * factor)) for dx, dy in profiles[50]]
+            variations.append(TupleVariation(support, middle + [(0, 0)] * 4))
+            # ROND 50 is Allo's default. The two corrections interpolate
+            # independently on either side and vanish when TRAP is zero.
+            for level, region in [(0, (-1, -1, 0)), (100, (0, 1, 1))]:
+                delta = [(round(x * factor) - mx, round(y * factor) - my)
+                         for (x, y), (mx, my) in zip(profiles[level], middle)]
+                variations.append(TupleVariation({**support, "ROND": region}, delta + [(0, 0)] * 4))
     extend_axes(font, [("TRAP", 0, 0, 100, "Ink traps")])
 
 
