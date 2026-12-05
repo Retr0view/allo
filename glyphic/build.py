@@ -2,6 +2,8 @@
 from math import exp, hypot
 from pathlib import Path
 
+from spacing import tune_spacing
+
 from fontTools.misc.fixedTools import otRound
 from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables._f_v_a_r import Axis
@@ -237,6 +239,7 @@ def build(reach, filename):
             if record.nameID in (6, 25):
                 record.string = record.string.replace(" ", "")
     font.recalcTimestamp = False
+    tune_spacing(font)
     font.save(HERE / filename)
     print(f"Added terminal variations to {count} base outlines.")
 

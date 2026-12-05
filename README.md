@@ -15,7 +15,9 @@ Flare and Chisel default to zero. Both fonts also retain Allo’s Weight (100–
 
 The [type tester](glyphic/specimen.html#try) supports both Carved Study profiles and original Allo. Both Carved Study profiles have dials for Weight, Roundness, Flare, Chisel, Size, Line height, and Spacing. Optical sizing follows the text size automatically. Clear **Auto optical size** to reveal the manual Optical size dial (9–32, initially 14). Drag a dial vertically or focus it and use the arrow keys. The interaction code uses UI SDK. To rebuild its browser bundle, run `npm ci` and `npm run build` inside `glyphic/tester`.
 
-To rebuild the fonts, install `fonttools==4.60.2` and run `python glyphic/build.py`. The original Allo family and build instructions follow.
+Pair kerning is sampled at 108 combinations of optical size, weight, roundness, flare and chisel. The build compares ordered pairs of visible, advancing glyphs, including ligatures and alternates. It adds clearance where carving crowds a pair and tightens the open sides of the lowercase s in ns and so. Combining marks use the existing attachment lookups. The Spacing dial adds tracking on top of the font’s kerning.
+
+To rebuild the fonts, install FreeType and the Python dependencies with `python -m pip install -r glyphic/requirements.txt`, then run `python glyphic/build.py`. The original Allo family and build instructions follow.
 
 # Allo
 
