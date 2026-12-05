@@ -1,0 +1,23 @@
+@font-face { font-family: AlloTester; src: url("../../fonts/webfonts/AlloVariable.woff2"); font-weight: 100 900 }
+#try { color-scheme: dark; background: #111; color: #fff; padding: clamp(2rem,6vw,6rem) clamp(1rem,5vw,5rem); font: 1rem/1.4 system-ui,sans-serif }
+.tester-wrap { max-inline-size: 72rem; margin-inline: auto }
+.tester-head, .tester-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem }
+.tester-head p { display: flex; align-items: center; gap: .55rem; margin: 0 }
+.tester-head p::before { content: ''; inline-size: .6em; aspect-ratio: 1; border-radius: 50%; background: #ff5376 }
+.tester-head h2 { font: 400 clamp(3rem,7vw,6rem)/1 Carved,sans-serif; margin-block: .2em .4em; letter-spacing: -.05em }
+#try select, .segments { background: #232323; border: 1px solid #444; border-radius: 2rem; color: inherit; font: inherit }
+#try select { padding: .6rem 1rem }
+.dials { display: flex; flex-wrap: wrap; gap: clamp(.85rem,3vw,2.7rem); padding-block: 1rem 2rem }
+.dial-group { display: grid; justify-items: center; gap: .2rem; font-size: .9rem }
+.dial { position: relative; display: grid; place-items: center; inline-size: clamp(4.5rem,9vw,6.6rem); aspect-ratio: 1; border-radius: 50%; user-select: none; touch-action: none; cursor: ns-resize; font: 500 1.45rem/1 system-ui; font-variant-numeric: tabular-nums }
+.dial::before { content: ''; position: absolute; inset: 3%; border-radius: inherit; background: conic-gradient(from 225deg,var(--accent) 0deg var(--angle),#414141 var(--angle) 270deg,transparent 270deg); mask: radial-gradient(transparent 62%,black 64%) }
+.dial::after { content: ''; position: absolute; inset: 13%; border-radius: inherit; background: radial-gradient(circle at 50% 4%,var(--accent) 0 2px,transparent 3px); transform: rotate(calc(var(--angle) - 135deg)) }
+.type-frame { display: grid; align-items: center; min-block-size: clamp(15rem,36vw,27rem); padding-block: 1.5rem; border-block: 1px solid #424242 }
+.type-text { min-inline-size: 0; inline-size: 100%; padding: .12em; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: #ff5376; text-align: center; font-feature-settings: "calt","liga" }
+.tester-bar { padding-block-start: 1.25rem }
+.segments { display: inline-flex; flex-wrap: wrap; padding: .2rem }
+.segments button { background: transparent; color: #ccc; border: 0; border-radius: inherit; padding: .55rem .8rem; font: inherit; cursor: pointer }
+.segments button[aria-pressed=true] { background: #eee; color: #181818 }
+.segments button:active { background: #555 }
+.align svg { display: block }
+.dial-group[hidden] { display: none }

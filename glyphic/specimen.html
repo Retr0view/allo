@@ -7,7 +7,8 @@
 @font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); }
 @font-face { font-family: CarvedShort; src: url("CarvedStudyShort.ttf") format("truetype"); }
 * { box-sizing: border-box }
-body { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
+body { margin: 0; background: #f5f2ea }
+.study { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
 h1 { font-size: 1.25rem }
 form { display: flex; flex-wrap: wrap; gap: 1rem 3rem; padding: 1.5rem 0; border-block: 1px solid }
 label { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem }
@@ -21,10 +22,13 @@ figcaption { font-size: .9rem }
 textarea, .sample { font-variation-settings: var(--axes) }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 </style>
+<link rel="stylesheet" href="tester/tester.css">
+<main class="study">
 <h1>Carved Study</h1>
+<a href="#try">Open type tester ↓</a>
 <form>
-<label>Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="100"></label>
-<label>Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="100"></label>
+<label for="flare">Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="100"></label>
+<label for="cut">Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="100"></label>
 </form>
 <textarea aria-label="Specimen text" rows="1" spellcheck="false">Ensor</textarea>
 <div class="profiles">
@@ -43,4 +47,27 @@ specimen.addEventListener("input", update);
 document.querySelector("form").addEventListener("input", update);
 update();
 </script>
+</main>
+<section id="try" aria-labelledby="tester-heading">
+  <div class="tester-wrap">
+    <header class="tester-head">
+      <div><p>Try it</p><h2 id="tester-heading">Type tester</h2></div>
+      <select aria-label="Typeface">
+        <option value="long">Carved Study · Long flare</option>
+        <option value="short">Carved Study · Short flare</option>
+        <option value="allo">Allo · Original</option>
+      </select>
+    </header>
+    <div class="dials"></div>
+    <div class="type-frame"><div class="type-text" contenteditable="plaintext-only" role="textbox"
+      aria-label="Type tester text" aria-multiline="true" spellcheck="false">Ensor</div></div>
+    <div class="tester-bar">
+      <div class="segments" role="group" aria-label="Sample">
+        <button aria-pressed="true">Headline</button><button>Pangram</button><button>Numbers</button><button>Body</button>
+      </div>
+      <div class="segments align" role="group" aria-label="Text alignment"></div>
+    </div>
+  </div>
+</section>
+<script src="tester/tester.bundle.js"></script>
 </html>

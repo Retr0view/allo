@@ -4,7 +4,7 @@ An experimental upright cut of Allo with two independent variable-font controls 
 
 ![Ensor with neutral stems, short curved flares, and long curved flares](glyphic/comparison.png)
 
-Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable specimen](glyphic/specimen.html) from a local checkout. Keep the HTML beside both TTF files. The specimen opens on “Ensor” with both controls at 100. Its short and long profiles share terminal widths and slider settings.
+Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable specimen](glyphic/specimen.html) from a local checkout. Open the HTML from the checkout so its fonts and bundled controls resolve locally. The specimen opens on “Ensor” with both controls at 100. Its short and long profiles share terminal widths and slider settings.
 
 | Axis | Range | Effect |
 |---|---|---|
@@ -13,7 +13,9 @@ Download [CarvedStudy.ttf](glyphic/CarvedStudy.ttf), or open [the editable speci
 
 Both default to zero. The base is Allo Regular at optical size 14, weight 400 and roundness 0. The controls affect exposed horizontal terminals on straight vertical stems, including those in H, I, l and n. The lowercase o retains its original bowl. Accented composites inherit their base letters’ changes.
 
-To rebuild, install `fonttools==4.60.2` and run `python glyphic/build.py`. The original Allo family and build instructions follow.
+The [type tester](glyphic/specimen.html#try) supports both Carved Study profiles and original Allo. Drag a dial vertically or focus it and use the arrow keys. The interaction code uses UI SDK. To rebuild its browser bundle, run `npm ci` and `npm run build` inside `glyphic/tester`.
+
+To rebuild the fonts, install `fonttools==4.60.2` and run `python glyphic/build.py`. The original Allo family and build instructions follow.
 
 # Allo
 

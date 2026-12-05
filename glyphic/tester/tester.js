@@ -1,0 +1,110 @@
+import { bindDrag } from "@ui-sdk/core";
+import { scrubTo, stepBy, stepFromKey } from "@ui-sdk/core/number";
+
+const section = document.querySelector("#try");
+const text = section.querySelector(".type-text");
+const font = section.querySelector("select");
+const values = {};
+const settings = [
+  ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
+  ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
+  ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
+  ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
+  ["size", "Size", 8, 240, 104, "px", "#45a4ff"],
+  ["height", "Line height", 80, 200, 98, "%", "#ff5376"],
+  ["space", "Spacing", -8, 20, 0, "%", "#ffdc46"],
+];
+
+function applyType() {
+  const original = font.value === "allo";
+  text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
+  text.style.fontWeight = original ? values.weight : 400;
+  text.style.fontVariationSettings = original ? '"ROND" ' + values.round :
+    '"FLAR" ' + values.flare + ', "CHSL" ' + values.cut;
+  text.style.fontSize = values.size + "px";
+  text.style.lineHeight = values.height / 100;
+  text.style.letterSpacing = values.space / 100 + "em";
+}
+
+for (const [id, label, min, max, initial, unit, color] of settings) {
+  const group = document.createElement("div");
+  group.className = "dial-group";
+  group.dataset.axis = id;
+  const dial = document.createElement("div");
+  dial.className = "dial";
+  dial.tabIndex = 0;
+  dial.setAttribute("role", "slider");
+  dial.setAttribute("aria-label", label);
+  dial.setAttribute("aria-valuemin", min);
+  dial.setAttribute("aria-valuemax", max);
+  dial.style.setProperty("--accent", color);
+  group.append(dial, label);
+  section.querySelector(".dials").append(group);
+  const range = { min, max, step: 1 };
+  function set(value) {
+    values[id] = value;
+    dial.textContent = value + (unit === "%" ? unit : "");
+    dial.setAttribute("aria-valuenow", value);
+    dial.setAttribute("aria-valuetext", value + unit);
+    dial.style.setProperty("--angle", (value - min) / (max - min) * 270 + "deg");
+  }
+  set(initial);
+  dial.onkeydown = event => {
+    const move = stepFromKey(event);
+    if (!move || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    set(stepBy(values[id], move, range));
+    applyType();
+  };
+  dial.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dial.focus();
+    const start = values[id];
+    bindDrag(dial, event, {
+      cancelOnEscape: true,
+      onMove({ y }) {
+        set(scrubTo(start + (event.clientY - y) * (max - min) / 160, range).value);
+        applyType();
+      },
+      onEnd(_, canceled) { if (canceled) { set(start); applyType(); } }
+    });
+  };
+}
+function switchFont() {
+  for (const group of section.querySelectorAll(".dial-group")) {
+    const axis = group.dataset.axis;
+    const excluded = font.value === "allo" ? ["flare", "cut"] : ["weight", "round"];
+    group.hidden = excluded.includes(axis);
+  }
+  applyType();
+}
+font.onchange = switchFont;
+switchFont();
+
+const samples = {
+  Headline: "Ensor",
+  Pangram: "Sphinx of black quartz, judge my vow.",
+  Numbers: "0123456789\n€128.50  ·  7/16",
+  Body: "In the soft light of the studio, every letter casts a different shadow. A curve widens, a corner catches the light, and the word takes shape."
+};
+const sampleGroup = section.querySelector('[aria-label="Sample"]');
+function mark(group, selected) {
+  for (const button of group.children) button.setAttribute("aria-pressed", button === selected);
+}
+mark(sampleGroup, sampleGroup.firstElementChild);
+sampleGroup.onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  text.textContent = samples[button.textContent];
+  mark(sampleGroup, button);
+};
+text.oninput = () => mark(sampleGroup, null);
+const align = section.querySelector(".align");
+for (const [direction, offset] of [["left", 2], ["center", 5], ["right", 8]]) {
+  const button = document.createElement("button");
+  button.setAttribute("aria-label", "Align " + direction);
+  button.setAttribute("aria-pressed", direction === "center");
+  button.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 3h14 M' + offset + ' 7h8 M2 11h14 M' + offset + ' 15h8"/></svg>';
+  button.onclick = () => { text.style.textAlign = direction; mark(align, button); };
+  align.append(button);
+}

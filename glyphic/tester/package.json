@@ -1,0 +1,1 @@
+{"name":"carved-study-tester","private":true,"scripts":{"build":"esbuild tester.js --bundle --outfile=tester.bundle.js --legal-comments=eof"},"dependencies":{"@ui-sdk/core":"0.1.0-beta.24"},"devDependencies":{"esbuild":"0.28.2"}}
