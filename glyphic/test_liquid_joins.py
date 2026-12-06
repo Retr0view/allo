@@ -21,27 +21,21 @@ def shape(font, text, exposure, viscosity, features=None, **location):
 
 
 class LiquidContactTest(unittest.TestCase):
-    def test_native_pair_pressure_and_tabular_cells(self):
+    def test_viscosity_preserves_kerning_and_advances(self):
         for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             font = hb.Font(hb.Face(Path(__file__).with_name(name).read_bytes()))
-            for text in ("oo", "::", "88", "o o"):
-                def change(exposure, value, features=None):
-                    a, b = [shape(font, text, exposure, v, features) for v in (0, value)]
-                    return sum(g[1] for g in b) - sum(g[1] for g in a)
-                with self.subTest(font=name, text=text):
-                    self.assertEqual(change(0, 100), 0)
-                    self.assertEqual(change(-100, 100, {"kern": False}), 0)
-                    full, half = [change(-100, v) for v in (100, 50)]
-                    self.assertAlmostEqual(half, full / 2, delta=1)
-                    if text == "oo":
-                        self.assertGreater(full, 0)
-                    elif text == "::":
-                        self.assertLess(full, 0)
-                    elif text == "88":
-                        self.assertGreater(full, 0)
-                        self.assertEqual(change(-100, 100, {"tnum": True}), 0)
-                    else:
-                        self.assertEqual(full, 0)
+            for text in ("Ensor", "AVATAR", "oo::88", "●•●", "£101.10 @8", "minimum"):
+                for features in ({}, {"kern": False}, {"tnum": True}):
+                    for exposure in (-100, -53, 0, 100):
+                        original = shape(font, text, exposure, 0, features)
+                        for viscosity in (25, 50, 75, 100):
+                            run = shape(font, text, exposure, viscosity, features)
+                            # Contact inserts zero-advance join glyphs between the bodies.
+                            bodies = [g for g in run if g[1] != 0]
+                            with self.subTest(font=name, text=text, exposure=exposure, viscosity=viscosity):
+                                self.assertEqual(original, bodies)
+            kerned = shape(font, "AV", -100, 100)
+            self.assertNotEqual(kerned, shape(font, "AV", -100, 100, {"kern": False}))
 
     def test_viscosity_keeps_en_in_contact(self):
         for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):

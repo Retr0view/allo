@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carved Study specimen</title>
 <style>
-@font-face { font-family: Carved; src: url("CarvedStudy.ttf?v=8658d8747bb0") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: Carved; src: url("CarvedStudy.ttf?v=1d2d4b52d744") format("truetype"); font-weight: 100 900; }
 * { box-sizing: border-box }
 body { margin: 0; background: #f5f2ea }
 .study { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
@@ -52,6 +52,18 @@ update();
 </script>
 </main>
 <section id="try" aria-labelledby="tester-heading">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="viscous-contact" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="1" intercept="0"/>
+        </feComponentTransfer>
+        <feComposite in2="SourceGraphic" operator="arithmetic" k2="1" k3="-1" result="addedInk"/>
+        <feComposite in="SourceGraphic" in2="addedInk" operator="arithmetic" k2="1" k3="1"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="tester-wrap">
     <header class="tester-head">
       <div><p>Try it</p><h2 id="tester-heading">Type tester</h2></div>
@@ -76,5 +88,5 @@ update();
     </div>
   </div>
 </section>
-<script src="tester/tester.bundle.js?viscosity=2"></script>
+<script src="tester/tester.bundle.js?viscosity=3"></script>
 </html>

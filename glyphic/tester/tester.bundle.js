@@ -66,17 +66,17 @@
         return end(event, false);
       }
       if (!started) {
-        const threshold = options.threshold ?? 0;
+        const threshold2 = options.threshold ?? 0;
         const dx = Math.abs(event.clientX - down.clientX);
         const dy = Math.abs(event.clientY - down.clientY);
-        if (threshold && dx < threshold && dy < threshold) {
+        if (threshold2 && dx < threshold2 && dy < threshold2) {
           return;
         }
         started = true;
         if (options.onStart?.(event) === false) {
           return stop();
         }
-        if (threshold) {
+        if (threshold2) {
           capture();
         }
         if (options.cancelOnEscape) {
@@ -301,12 +301,12 @@
     if (!snap || !range.snap) {
       return next;
     }
-    const { points, threshold } = range.snap;
+    const { points, threshold: threshold2 } = range.snap;
     const direction = move.direction;
     let stop;
     for (const point of points) {
       const ahead = (point - value) * direction > 0;
-      const reached = (next + direction * threshold - point) * direction >= 0;
+      const reached = (next + direction * threshold2 - point) * direction >= 0;
       if (ahead && reached && (stop === void 0 || (point - stop) * direction < 0)) {
         stop = point;
       }
@@ -318,10 +318,10 @@
     ease
   } = {}) {
     let nearest;
-    const threshold = range.snap?.threshold ?? 0;
+    const threshold2 = range.snap?.threshold ?? 0;
     if (snap && range.snap) {
       for (const point2 of range.snap.points) {
-        if (Math.abs(point2 - value) <= threshold && (nearest === void 0 || Math.abs(point2 - value) < Math.abs(nearest - value))) {
+        if (Math.abs(point2 - value) <= threshold2 && (nearest === void 0 || Math.abs(point2 - value) < Math.abs(nearest - value))) {
           nearest = point2;
         }
       }
@@ -330,10 +330,10 @@
       return { value: snapToStep(value, range), point: void 0 };
     }
     const point = clamp(nearest, range.min, range.max);
-    if (!ease || !(threshold > 0)) {
+    if (!ease || !(threshold2 > 0)) {
       return { value: point, point };
     }
-    const closeness = 1 - Math.abs(point - value) / threshold;
+    const closeness = 1 - Math.abs(point - value) / threshold2;
     const pull = ease === true ? closeness : ease(closeness);
     return {
       value: clamp(value + (point - value) * pull, range.min, range.max),
@@ -382,6 +382,10 @@
   var font = section.querySelector('[aria-label="Typeface"]');
   var figures = section.querySelector('[aria-label="Figure spacing"]');
   var autoOptical = section.querySelector(".optical-mode input");
+  var contact = section.querySelector("#viscous-contact");
+  var blur = contact.querySelector("feGaussianBlur");
+  var threshold = contact.querySelector("feFuncA");
+  var lastRadius;
   var values = {};
   var settings = [
     ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
@@ -412,7 +416,19 @@
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
-    text.style.fontFeatureSettings = original || values.space === 0 ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
+    text.style.fontKerning = "normal";
+    text.style.fontFeatureSettings = original ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
+    const dark = Math.max(0, (-values.exposure - 35) / 65);
+    const radius = original ? 0 : values.size * 0.08 * dark * values.viscosity / 100;
+    if (radius === lastRadius) return;
+    lastRadius = radius;
+    if (radius > 0) {
+      const slope = Math.max(1, 2.5 * radius);
+      blur.setAttribute("stdDeviation", radius);
+      threshold.setAttribute("slope", slope);
+      threshold.setAttribute("intercept", 0.5 - 0.5 * slope);
+    }
+    text.style.filter = radius > 0 ? "url(#viscous-contact)" : "none";
   }
   for (const [id, label, min, max, initial, unit, color] of settings) {
     let set = function(value) {

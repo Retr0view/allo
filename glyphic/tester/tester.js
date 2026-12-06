@@ -6,6 +6,10 @@ const text = section.querySelector(".type-text");
 const font = section.querySelector('[aria-label="Typeface"]');
 const figures = section.querySelector('[aria-label="Figure spacing"]');
 const autoOptical = section.querySelector(".optical-mode input");
+const contact = section.querySelector("#viscous-contact");
+const blur = contact.querySelector("feGaussianBlur");
+const threshold = contact.querySelector("feFuncA");
+let lastRadius;
 const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
@@ -40,8 +44,23 @@ function applyType() {
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
-  text.style.fontFeatureSettings = original || values.space === 0
+  text.style.fontKerning = "normal";
+  text.style.fontFeatureSettings = original
     ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
+
+  // Shape the actual laid-out ink once, including kerning and tracking.
+  // Increasing the alpha slope with the blur keeps the new edge narrow.
+  const dark = Math.max(0, (-values.exposure - 35) / 65);
+  const radius = original ? 0 : values.size * .08 * dark * values.viscosity / 100;
+  if (radius === lastRadius) return;
+  lastRadius = radius;
+  if (radius > 0) {
+    const slope = Math.max(1, 2.5 * radius);
+    blur.setAttribute("stdDeviation", radius);
+    threshold.setAttribute("slope", slope);
+    threshold.setAttribute("intercept", .5 - .5 * slope);
+  }
+  text.style.filter = radius > 0 ? "url(#viscous-contact)" : "none";
 }
 
 for (const [id, label, min, max, initial, unit, color] of settings) {

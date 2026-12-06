@@ -79,7 +79,7 @@ def joint(ys, left, right, radius):
     # A thin neck can reach across a small positive gap. At its outer limit
     # shrink the radius continuously, so distant outlines stay independent.
     radius = min(radius, .36 * (ys[-1] - ys[0]))
-    radius *= np.clip(1 - max(0, gap[closest]) / (.60 * radius), 0, 1)
+    radius *= np.clip(1 - max(0, gap[closest]) / (.70 * radius), 0, 1)
     step = ys[1] - ys[0]
     half = int(radius / step)
     if half < 2:
@@ -178,7 +178,7 @@ def add_liquid_joins(font):
     for w, op, rnd, expo, visc in product((100, 260, 400, 640, 900), (9, 14, 32),
                                            (0, 50, 100), (0, -50, -75, -90, -100), (0, 50, 75, 100)):
         loc = dict(wght=w, opsz=op, ROND=rnd, EXPO=expo, VISC=visc, FLAR=100, CHSL=100)
-        # Sample the kerning at the mapped VISC coordinate used by the
+        # Sample the outlines at the mapped VISC coordinate used by the
         # join. At intermediate Exposure only part of that axis is reachable.
         limit = font.normalizeLocation({**loc, "VISC": 100}).get("VISC", 0)
         loc["VISC"] = min(100, visc / limit) if limit else 0
