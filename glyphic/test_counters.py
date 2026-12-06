@@ -330,8 +330,7 @@ class CounterTensionTest(unittest.TestCase):
             axes = face.get_variation_info().axes
             with TTFont(path) as font:
                 visible = [(i, name) for i, name in enumerate(font.getGlyphOrder())
-                           if name != ".notdef" and not name.endswith(".roman")
-                           and font["glyf"][name].numberOfContours]
+                           if name != ".notdef" and font["glyf"][name].numberOfContours]
 
             def bitmaps(tension, balance):
                 location = {"wght": 400, "opsz": 14, "ROND": 50, "CNTR": tension, "CBAL": balance}

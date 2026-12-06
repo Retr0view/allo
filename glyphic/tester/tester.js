@@ -15,7 +15,6 @@ const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
   ["length", "Flare length", 0, 100, 100, "", "#f0bf74"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
-  ["contrast", "Contrast", 0, 100, 0, "", "#c6b1ff"],
   ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
   ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
   ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
@@ -34,14 +33,13 @@ function applyType() {
   const original = font.value === "allo";
   document.documentElement.style.setProperty("--exposure", values.exposure);
   document.documentElement.style.setProperty("--viscosity", values.viscosity);
-  document.documentElement.style.setProperty("--contrast", values.contrast);
   text.style.fontFamily = original ? "AlloTester" : "Carved";
   text.style.fontWeight = values.weight;
   text.style.fontVariantNumeric = figures.querySelector(":checked").value;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
-      ', "CTST" ' + values.contrast + ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
+      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
@@ -83,14 +81,10 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
     endpoints.textContent = "0 inner · 50 both · 100 outer";
     group.append(endpoints);
   }
-  const hintText = {
-    contrast: "Serif from 90 at Exposure 0",
-    viscosity: "Peaks at −100 Exposure",
-  }[id];
-  if (hintText) {
+  if (id === "viscosity") {
     const hint = document.createElement("small");
-    hint.id = id + "-range";
-    hint.textContent = hintText;
+    hint.id = "viscosity-range";
+    hint.textContent = "Peaks at −100 Exposure";
     group.append(hint);
     dial.setAttribute("aria-describedby", hint.id);
   }
@@ -130,7 +124,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "contrast", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
@@ -142,8 +136,6 @@ updateControls();
 
 const samples = {
   Headline: "Ensor",
-  Editorial: "Histogram",
-  Apertures: "G C c · Ensor\nGg QX · 3569\nś Ŝ ФЖ · § †",
   Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →\n@ © ® ¶ & § ∞",
   Joins: "corner · minimum · g æ ß\n12345 6789 · @ & § ∞\n$15.50 · €27 · ₹34 · ₿0.38\nQ ẞ Я я · бв · KMNWY",
   Contact: "●•●   oOo   )(\n::   ••   ..\n@8   88   ++",
