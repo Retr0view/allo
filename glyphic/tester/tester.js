@@ -1,3 +1,4 @@
+import { applyExposure } from "./exposure.js";
 import { bindDrag } from "@ui-sdk/core";
 import { scrubTo, stepBy, stepFromKey } from "@ui-sdk/core/number";
 
@@ -6,6 +7,7 @@ const text = section.querySelector(".type-text");
 const font = section.querySelector('[aria-label="Typeface"]');
 const figures = section.querySelector('[aria-label="Figure spacing"]');
 const autoOptical = section.querySelector(".optical-mode input");
+const exposureFilter = section.querySelector("#exposure-filter");
 const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
@@ -14,6 +16,7 @@ const settings = [
   ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
   ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
   ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
+  ["exposure", "Exposure", -100, 100, 0, "", "#f0ac86"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
   ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
   ["optical", "Optical size", 9, 32, 14, "", "#b19dff"],
@@ -32,6 +35,8 @@ function applyType() {
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
       ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
+  applyExposure(text, exposureFilter, original ? 0 : values.exposure, values.weight, values.size,
+    autoOptical.checked ? values.size : values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
@@ -91,7 +96,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "balance", "relief"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "balance", "relief", "exposure"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
