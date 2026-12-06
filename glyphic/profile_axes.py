@@ -7,6 +7,8 @@ import numpy as np
 
 from exposure_geometry import CurveProbe, compatible_spread
 from exposure_joins import curved_contours, exposed_joins
+from exposure_pool import pool_strength, viscosity_delta
+from exposure_shoulders import fit_dark_shoulder
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.builder import buildDeltaSetIndexMap
 from fontTools.varLib.iup import iup_delta
@@ -92,6 +94,7 @@ def dark_offset(name, glyph_set, weight, probe, curved):
     radius = {-1: 52, 0: 210, 1: 245}[weight] * min(1, extent / 1100)
     delta = fitted_offset(start, glyph, probe, radius, ((4, 1.4), (4, 2.4)))
     delta = exposed_joins(start, glyph, delta, radius, probe, curved)
+    delta = fit_dark_shoulder(name, start, delta, glyph.flags)
     if weight == -1:
         return delta
     scales = {E_EYES[name]: (0, 0)} if name in E_EYES else FIGURE_COUNTERS.get(name, {})
@@ -165,6 +168,18 @@ def finish_exposure_mapping(font):
                     deltas.append(amount)
             store.setSupports(supports)
             indices.append(store.storeDeltas(deltas))
+        elif tag == "VISC":
+            # Make the material response native for every client. It starts
+            # below dark Exposure and reaches the dial value at full spread.
+            store.setSupports([{"VISC": POSITIVE},
+                               {"VISC": POSITIVE, "EXPO": (-1, -1, -.35)}])
+            indices.append(store.storeDeltas([-16384, 16384]))
+        elif tag == "FLEN":
+            # Every reach tuple is linear in FLEN. Taper that coordinate
+            # once, instead of storing its positive Exposure inverse on every
+            # glyph. This also keeps dense gvar headers within 16 bits.
+            store.setSupports([{"FLEN": side, "EXPO": POSITIVE} for side in (NEGATIVE, POSITIVE)])
+            indices.append(store.storeDeltas([16384, -16384]))
         else:
             indices.append(0xFFFFFFFF)
     avar = font["avar"]
@@ -238,6 +253,13 @@ def add_profile_outlines(font, other, default_length):
         curved = curved_contours(target, glyph)
         dark = [dark_offset(name, gs, loc["wght"], probe, curved)
                 for loc, gs in zip(locations, dark_sets)]
+        viscous = []
+        for gs, loc, offset in zip(dark_sets, locations, dark):
+            source = gs[name]._getGlyphInstance()
+            neutral = np.asarray(source.coordinates, dtype=float)
+            strength = pool_strength(name, loc["wght"])
+            pool = viscosity_delta(name, source, neutral, offset, probe) if strength else np.zeros_like(neutral)
+            viscous.append(np.rint(strength * pool))
         original = outline_regions(font, name)
         opposite = outline_regions(other, name)
         tuples = font["gvar"].variations[name]
@@ -277,6 +299,9 @@ def add_profile_outlines(font, other, default_length):
         dark_masters = [np.floor(offset + .5) for offset in dark]
         for region, delta in zip(model.supports, model.getDeltas(dark_masters)):
             append_outline(tuples, {**region, "EXPO": NEGATIVE}, delta)
+        # avar activates VISC only as Exposure approaches its dark endpoint.
+        for region, delta in zip(model.supports, model.getDeltas(viscous)):
+            append_outline(tuples, {**region, "VISC": POSITIVE}, delta)
         if name in E_EYES:
             mids = [eye_intermediate(gs[name]._getGlyphInstance(), name, loc["wght"])
                     for loc, gs in zip(locations, dark_sets)]
@@ -293,6 +318,26 @@ def add_profile_outlines(font, other, default_length):
             delta = np.floor(delta + .5)
             axes = {**dict(region), "FLEN": length}
             append_outline(tuples, axes, delta)
-            append_outline(tuples, {**axes, "EXPO": POSITIVE}, -delta)
             if not DETAIL_AXES.intersection(dict(region)):
                 append_outline(tuples, {**axes, "EXPO": NEGATIVE}, -delta)
+
+
+def compact_large_glyphs(font):
+    # A gvar glyph has a 16-bit offset to its point data. In drawings close
+    # to this limit, combine complete delta arrays with identical support.
+    # Sparse arrays retain their own interpolation masks.
+    tags = [a.axisTag for a in font["fvar"].axes]
+    for tuples in font["gvar"].variations.values():
+        if sum(4 + len(v.compileIntermediateCoord(tags) or b"") for v in tuples) < 64000:
+            continue
+        dense, compact = {}, []
+        for v in tuples:
+            region = tuple(sorted(v.axes.items()))
+            if None in v.coordinates:
+                compact.append(v)
+            elif region in dense:
+                dense[region] += v
+            else:
+                dense[region] = v
+                compact.append(v)
+        tuples[:] = compact

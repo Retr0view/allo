@@ -1,4 +1,4 @@
-"""Check the two native axes in the distributed fonts."""
+"""Check the native profile axes in the distributed fonts."""
 from pathlib import Path
 import unittest
 
@@ -47,6 +47,48 @@ class ProfileAxisTest(unittest.TestCase):
                     self.assertTrue(all(a > b for a, b in zip(ink, ink[1:])))
                     self.assertEqual(ink[-1], 0)
                     self.assertTrue(all(widths == advances[0] for widths in advances))
+
+    def test_viscosity_pools_dark_joins_and_preserves_neutral(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(filename)))
+            face.set_pixel_sizes(0, 192)
+            axes = face.get_variation_info().axes
+            viscosity = next(a for a in axes if a.tag == "VISC")
+            self.assertEqual((viscosity.minimum, viscosity.default, viscosity.maximum), (0, 0, 100))
+            for exposure in (-100, -25, 0, 100):
+                drawings, advances = [], []
+                for value in (0, 50, 100):
+                    location = dict(EXPO=exposure, VISC=value)
+                    face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
+                    drawings.append(render(face, face.get_char_index(ord("H")))[2])
+                    advances.append(face.glyph.linearHoriAdvance)
+                with self.subTest(font=filename, exposure=exposure):
+                    self.assertEqual(len(set(advances)), 1)
+                    if exposure == -100:
+                        ink = [int(mask.sum()) for mask in drawings]
+                        self.assertLess(ink[0], ink[1])
+                        self.assertLess(ink[1], ink[2])
+                    else:
+                        for sample in drawings[1:]:
+                            np.testing.assert_array_equal(drawings[0], sample)
+
+    def test_dark_shoulder_tangents_in_the_tester(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(filename)))
+            face.set_pixel_sizes(0, face.units_per_EM)
+            axes = face.get_variation_info().axes
+            for value in (0, 50, 100):
+                location = dict(wght=640, opsz=32, ROND=33, FLAR=100, CHSL=100, EXPO=-100, VISC=value)
+                face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
+                for char, knots in (("h", [47]), ("u", [8, 51, 52])):
+                    face.load_char(char, freetype.FT_LOAD_NO_HINTING)
+                    points = np.asarray(face.glyph.outline.points)
+                    knots = np.asarray(knots)
+                    a, b = points[knots] - points[knots - 1], points[knots + 1] - points[knots]
+                    turn = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+                    angles = np.degrees(np.arctan2(np.abs(turn), (a * b).sum(axis=1)))
+                    with self.subTest(font=filename, glyph=char, viscosity=value):
+                        self.assertLess(angles.max(), 2)
 
     def test_dark_regular_stem_reaches_reference_range(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):

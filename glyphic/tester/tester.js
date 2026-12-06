@@ -16,6 +16,7 @@ const settings = [
   ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
   ["trap", "Ink traps", 0, 100, 0, "", "#dc9eff"],
   ["exposure", "Exposure", -100, 100, 0, "", "#f0ac86"],
+  ["viscosity", "Viscosity", 0, 100, 0, "", "#dc9284"],
   ["weight", "Weight", 100, 900, 640, "", "#ff9749"],
   ["round", "Roundness", 0, 100, 33, "", "#32dfbb"],
   ["optical", "Optical size", 9, 32, 14, "", "#b19dff"],
@@ -27,13 +28,14 @@ const settings = [
 function applyType() {
   const original = font.value === "allo";
   document.documentElement.style.setProperty("--exposure", values.exposure);
+  document.documentElement.style.setProperty("--viscosity", values.viscosity);
   text.style.fontFamily = original ? "AlloTester" : "Carved";
   text.style.fontWeight = values.weight;
   text.style.fontVariantNumeric = figures.querySelector(":checked").value;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
-      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
+      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
@@ -57,6 +59,13 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
     const endpoints = document.createElement("small");
     endpoints.textContent = "0 inner · 50 both · 100 outer";
     group.append(endpoints);
+  }
+  if (id === "viscosity") {
+    const hint = document.createElement("small");
+    hint.id = "viscosity-range";
+    hint.textContent = "Peaks at −100 Exposure";
+    group.append(hint);
+    dial.setAttribute("aria-describedby", hint.id);
   }
   section.querySelector(".dials").append(group);
   const range = { min, max, step: 1 };
@@ -94,7 +103,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
