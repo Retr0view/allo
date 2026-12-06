@@ -81,6 +81,44 @@ class ProfileAxisTest(unittest.TestCase):
                         with self.subTest(font=filename, glyph=name):
                             self.assertTrue(((a[edges] * b[edges]).sum(axis=1) >= 0).all())
 
+    def test_exposure_keeps_the_stem_and_softens_the_crossbar_join(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(filename)))
+            face.set_pixel_sizes(0, 256)
+            axes = face.get_variation_info().axes
+            widths = {}
+            heights = {}
+            for value in (-100, 0, 80, 99, 99.5, 99.9):
+                face.set_var_design_coords(tuple(value if a.tag == "EXPO" else a.default for a in axes))
+                _, _, ink = render(face, face.get_char_index(ord("H")))
+                middle = ink.shape[1] // 2
+                heights[value] = len(ink)
+                widths[value] = np.array([ink[round(len(ink) * .28), :middle].sum(),
+                                          ink[:, middle].sum()]) / 255
+                if value == -100:
+                    bar_top = np.flatnonzero(ink[:, middle] > 127)[0]
+                    # The counter turns into the bar. Moving toward it should
+                    # keep or gain ink at the inside edge of the left stem.
+                    near, far = (np.flatnonzero(ink[bar_top - d, :middle] > 127)[-1]
+                                 for d in (2, 15))
+                    self.assertGreaterEqual(near + 1, far)
+            upright, crossbar = widths[80] / widths[0]
+            self.assertGreater(upright - crossbar, .24)
+            for value in (99.5, 99.9):
+                self.assertAlmostEqual(heights[value], heights[99], delta=2)
+
+    def test_light_contrast_preserves_the_shape_of_geometric_signs(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                for name in ("period", "plus", "period.ss05"):
+                    ratios = []
+                    for value in (0, 80):
+                        glyph = font.getGlyphSet(location={"EXPO": value})[name]._getGlyphInstance()
+                        width, height = np.ptp(np.asarray(glyph.coordinates), axis=0)
+                        ratios.append(width / height)
+                    with self.subTest(font=filename, glyph=name):
+                        self.assertAlmostEqual(*ratios, delta=.04)
+
     def test_reference_counter_trajectory(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:

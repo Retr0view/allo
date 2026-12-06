@@ -1,10 +1,12 @@
 """Interpolate terminal reach and draw exposure masters on compatible Allo contours."""
 from collections import defaultdict
 from itertools import product
+from unicodedata import category
 
 import numpy as np
 
 from exposure_geometry import CurveProbe, compatible_spread
+from exposure_joins import curved_contours, exposed_joins
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.builder import buildDeltaSetIndexMap
 from fontTools.varLib.iup import iup_delta
@@ -13,8 +15,8 @@ from fontTools.varLib.models import VariationModel
 
 POSITIVE = (0, 1, 1)
 NEGATIVE = (-1, -1, 0)
-# Normalized coordinate for +99 after the Exposure segment map.
-BURN_OUT = (.987, 1, 1)
+# Only the terminal F2DOT14 coordinate clears the remaining ink.
+BURN_OUT = (1 - 1 / 16384, 1, 1)
 DETAIL_AXES = {"CNTR", "CBAL", "SHLD", "TRAP"}
 PHANTOMS = [(0, 0)] * 4
 
@@ -81,7 +83,7 @@ FIGURE_COUNTERS = {
 }
 
 
-def dark_offset(name, glyph_set, weight, probe):
+def dark_offset(name, glyph_set, weight, probe, curved):
     glyph = glyph_set[name]._getGlyphInstance()
     start = np.asarray(glyph.coordinates, dtype=float)
     # Raised figures, combining marks and small punctuation should spread in
@@ -89,6 +91,7 @@ def dark_offset(name, glyph_set, weight, probe):
     extent = np.ptp(start, axis=0).max()
     radius = {-1: 52, 0: 210, 1: 245}[weight] * min(1, extent / 1100)
     delta = fitted_offset(start, glyph, probe, radius, ((4, 1.4), (4, 2.4)))
+    delta = exposed_joins(start, glyph, delta, radius, probe, curved)
     if weight == -1:
         return delta
     scales = {E_EYES[name]: (0, 0)} if name in E_EYES else FIGURE_COUNTERS.get(name, {})
@@ -168,7 +171,7 @@ def finish_exposure_mapping(font):
     avar.majorVersion = 2
     avar.table.VarIdxMap = buildDeltaSetIndexMap(indices)
     avar.table.VarStore = store.finish()
-    avar.segments["EXPO"].update({-.75: -.753, -.5: -.508, -.25: -.258, .4: .19, .8: .74, .99: BURN_OUT[0]})
+    avar.segments["EXPO"].update({-.75: -.753, -.5: -.508, -.25: -.258, .4: .19, .8: .74, .99: .987})
 
 
 def keep_in_base(region, delta):
@@ -182,6 +185,26 @@ def keep_in_base(region, delta):
     return secondary and (len(region) > 2 or (len(region) == 2 and np.abs(delta).max() < 7))
 
 
+def add_light_contrast(tuples, base, ends, hairline, advance, sources, model):
+    # At +80 the reference still carries its uprights after its crossbars
+    # have gone fine. The last part of the range converges on a hairline.
+    # Compact detached marks retain their own proportions during thinning.
+    active = np.ones((len(base), 1))
+    first = 0
+    for end in ends:
+        section = slice(first, end + 1)
+        if np.ptp(base[section], axis=0).max() < 400:
+            active[section] = 0
+        first = end + 1
+    masters = []
+    for source in sources:
+        drawing = np.asarray(source._getGlyphInstance().coordinates)
+        centered = hairline + [(source.width - advance) / 2, 0]
+        masters.append(np.floor((centered - drawing) * [-.28, .09] * active + .5))
+    for region, delta in zip(model.supports, model.getDeltas(masters)):
+        append_outline(tuples, {**region, "EXPO": (0, .74, 1)}, delta)
+
+
 def add_profile_outlines(font, other, default_length):
     length = NEGATIVE if default_length == 100 else POSITIVE
     # The hand-drawn Thin master retains counters and joins at the light end.
@@ -192,6 +215,12 @@ def add_profile_outlines(font, other, default_length):
                  for w, r, o in product((-1, 0, 1), repeat=3)]
     dark_sets = [font.getGlyphSet(location=loc, normalized=True) for loc in locations]
     model = VariationModel(locations)
+    # Geometric signs retain their balance between horizontal and vertical
+    # strokes. Use the same treatment on case and stylistic alternates.
+    signs = {n.split(".")[0] for cp, n in font.getBestCmap().items()
+             if category(chr(cp))[0] in "PSM" and category(chr(cp)) != "Sc"}
+    signs -= {"at", "ampersand"}
+    signs.add("_zero_percent")
     for name in font.getGlyphOrder():
         glyph = font["glyf"][name]
         if glyph.numberOfContours <= 0:
@@ -206,7 +235,8 @@ def add_profile_outlines(font, other, default_length):
         probe = CurveProbe(glyph.flags, glyph.endPtsOfContours)
         erosion = fitted_offset(target, glyph, probe, -23, ((1, .05), (4, 1.4), (4, 2.4), (4, 4)))
         light = target + erosion + [center, 0] - base
-        dark = [dark_offset(name, gs, loc["wght"], probe)
+        curved = curved_contours(target, glyph)
+        dark = [dark_offset(name, gs, loc["wght"], probe, curved)
                 for loc, gs in zip(locations, dark_sets)]
         original = outline_regions(font, name)
         opposite = outline_regions(other, name)
@@ -239,6 +269,9 @@ def add_profile_outlines(font, other, default_length):
         hairline = base + np.floor(light + .5)
         anchor = np.floor((hairline.min(axis=0) + hairline.max(axis=0)) / 2 + .5)
         append_outline(tuples, {"EXPO": BURN_OUT}, anchor - hairline)
+        if name.split(".")[0] not in signs:
+            add_light_contrast(tuples, base, glyph.endPtsOfContours, hairline,
+                               font["hmtx"][name][0], (gs[name] for gs in dark_sets), model)
         # Quantize each complete master before differencing: rounding each
         # interaction separately can separate coincident cap points again.
         dark_masters = [np.floor(offset + .5) for offset in dark]
