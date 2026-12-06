@@ -50,7 +50,8 @@ class LiquidContactTest(unittest.TestCase):
                 for exposure in (-40, -53, -65, -100, 0):
                     positions = []
                     for viscosity in (0, 25, 50, 75, 100):
-                        first, second = shape(font, text, exposure, viscosity, wght=640, opsz=32, ROND=33)[:2]
+                        run = shape(font, text, exposure, viscosity, wght=640, opsz=32, ROND=33)
+                        first, second = [glyph for glyph in run if glyph[1]][:2]
                         positions.append(first[1] + second[2] - first[2])
                     with self.subTest(font=name, text=text, exposure=exposure):
                         self.assertLessEqual(max(positions), positions[0])
@@ -62,7 +63,8 @@ class LiquidContactTest(unittest.TestCase):
             # when a slit has opened halfway up the pair.
             rows = np.arange(572, 860, 4)
             for viscosity in (0, 25, 50, 75, 100):
-                first, second = shape(font, "En", -53, viscosity, wght=510, opsz=32, ROND=33)
+                run = shape(font, "En", -53, viscosity, wght=510, opsz=32, ROND=33)
+                first, second = [glyph for glyph in run if glyph[1]]
                 arm = edges(font, first[0], rows)[1] + first[2]
                 stem = edges(font, second[0], rows)[0] + first[1] + second[2]
                 with self.subTest(font=name, viscosity=viscosity):
@@ -71,7 +73,7 @@ class LiquidContactTest(unittest.TestCase):
     def test_fillet_is_contextual_and_preserves_original_positions(self):
         for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             font = hb.Font(hb.Face(Path(__file__).with_name(name).read_bytes()))
-            for text in ("ooo", "oOo", "OO", "...", "::", "••", "··", "●●●", "●•●", "·•·", ")("):
+            for text in ("Ensor", "en", "ooo", "oOo", "OO", "...", "::", "••", "··", "●●●", "●•●", "·•·", ")("):
                 with self.subTest(font=name, text=text):
                     plain = shape(font, text, -100, 100, {"rclt": False})
                     joined = shape(font, text, -100, 100)
@@ -108,3 +110,36 @@ class LiquidContactTest(unittest.TestCase):
             rows = np.flatnonzero(added.any(axis=1))
             self.assertGreater(len(rows), 4)
             self.assertGreater(np.diff(rows).max(), 5, "expected separate upper and lower fillets")
+
+    def test_ink_spans_an_open_gap_before_drops_overlap(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            path = Path(__file__).with_name(name)
+            font = hb.Font(hb.Face(path.read_bytes()))
+            face = freetype.Face(str(path))
+            face.set_pixel_sizes(0, 192)
+            settings = dict(wght=100, opsz=32, ROND=33, FLAR=100, CHSL=100, EXPO=-100)
+            rows = np.arange(-500, 2200, 4)
+            widths = []
+            for viscosity in (0, 50, 75, 100):
+                run = shape(font, "●●", -100, viscosity, wght=100, opsz=32, ROND=33)
+                left = edges(font, run[0][0], rows)[1].max()
+                right = run[0][1] + edges(font, run[-1][0], rows)[0].min()
+                with self.subTest(font=name, viscosity=viscosity):
+                    self.assertGreater(right - left, 20)
+                if len(run) == 2:
+                    widths.append(0)
+                    continue
+                face.set_var_design_coords(tuple(viscosity if a.tag == "VISC" else settings.get(a.tag, a.default)
+                                                 for a in face.get_variation_info().axes))
+                # Measure the narrowest column of ink through the white gap.
+                x, _, ink = render(face, run[1][0])
+                scale = 192 / face.units_per_EM
+                lo = int(np.ceil((left - run[0][1]) * scale)) - x
+                hi = int(np.floor((right - run[0][1]) * scale)) - x
+                widths.append(int((ink[:, lo:hi] > 127).sum(axis=0).min())
+                              if 0 <= lo < hi <= ink.shape[1] else 0)
+            self.assertEqual(widths[0], 0)
+            self.assertEqual(widths, sorted(widths))
+            self.assertGreater(widths[-2], 0)
+            self.assertGreater(widths[-1], widths[-2])
+            self.assertGreater(widths[-1], 10)
