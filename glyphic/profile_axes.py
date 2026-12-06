@@ -3,6 +3,8 @@ from collections import defaultdict
 from itertools import product
 
 import numpy as np
+
+from exposure_geometry import CurveProbe, compatible_spread
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.builder import buildDeltaSetIndexMap
 from fontTools.varLib.iup import iup_delta
@@ -35,7 +37,7 @@ def append_outline(tuples, axes, delta):
         tuples.append(TupleVariation(axes, list(map(tuple, delta.tolist())) + PHANTOMS))
 
 
-def normal_offset(points, ends, radius):
+def normal_offset(points, ends, radius, bandwidth=1.4):
     """Offset each outgoing tangent and intersect with the incoming tangent.
 
     Coincident corner copies share a direction. The miter limit keeps narrow
@@ -59,44 +61,105 @@ def normal_offset(points, ends, radius):
             a, b = normals[index - 1], normals[index % len(active)]
             shifts[start:end + 1] = radius * (a + b) / np.maximum(.8, 1 + (a * b).sum(axis=1))[:, None]
         start = end + 1
-    if radius <= 0:
-        return shifts
 
     # A corner and its Bézier handles must spread together. Normalize the
     # displacement field in design space, weighting by the represented edge
     # length so duplicated points at sharp corners cannot dominate the turn.
-    sigma = 1.4 * radius
+    sigma = bandwidth * abs(radius)
     distances = ((points[:, None] - points) ** 2).sum(axis=2)
     weights = np.exp(-distances / (2 * sigma ** 2)) * np.minimum(spans, sigma)
     total = weights.sum(axis=1, keepdims=True)
     return np.einsum("ij,jk->ik", weights, shifts) / np.maximum(total, 1e-10)
 
 
-def dark_offset(glyph, weight):
-    # Four small outward steps keep the field local as counters close. A
-    # single offset of this size would overshoot a tight shoulder or serif.
-    points = np.asarray(glyph.coordinates, dtype=float)
-    start = points.copy()
-    radius = {-1: 52, 0: 210, 1: 245}[weight]
-    for _ in range(4):
-        points += normal_offset(points, glyph.endPtsOfContours, radius / 4)
-    return points - start
+# Counter order follows the compatible source drawings, including rotated e.
+E_EYES = {"e": 1, "eogonek": 1, "eturn": 1, "ae": 2, "e.sups": 1}
+FIGURE_COUNTERS = {
+    "eight": {1: (.466, .480), 2: (.380, .433)},
+    "eight.sups": {1: (.466, .480), 2: (.380, .433)},
+    "zero": {1: (.478, .770)}, "zero.sups": {1: (.478, .770)},
+}
+
+
+def dark_offset(name, glyph_set, weight, probe):
+    glyph = glyph_set[name]._getGlyphInstance()
+    start = np.asarray(glyph.coordinates, dtype=float)
+    # Raised figures, combining marks and small punctuation should spread in
+    # proportion to their drawing. Keep the full range on full-size letters.
+    extent = np.ptp(start, axis=0).max()
+    radius = {-1: 52, 0: 210, 1: 245}[weight] * min(1, extent / 1100)
+    delta = fitted_offset(start, glyph, probe, radius, ((4, 1.4), (4, 2.4)))
+    if weight == -1:
+        return delta
+    scales = {E_EYES[name]: (0, 0)} if name in E_EYES else FIGURE_COUNTERS.get(name, {})
+    ends = glyph.endPtsOfContours
+    for index, scale in scales.items():
+        section = slice(ends[index - 1] + 1, ends[index] + 1)
+        neutral = start[section]
+        dark = neutral + delta[section]
+        center = (neutral.min(axis=0) + neutral.max(axis=0)) / 2
+        anchor = (dark.min(axis=0) + dark.max(axis=0)) / 2
+        delta[section] = anchor + (neutral - center) * scale - neutral
+    if name in ("_part.zerodot", "_part.zerodot.ss05"):
+        # Keep a corridor on each side of the dot inside the closing zero.
+        zero = glyph_set["zero"]._getGlyphInstance()
+        hole = np.asarray(zero.coordinates)[zero.endPtsOfContours[0] + 1:]
+        width = .66 * FIGURE_COUNTERS["zero"][1][0] * np.ptp(hole[:, 0])
+        dark = start + delta
+        center = (dark.min(axis=0) + dark.max(axis=0)) / 2
+        delta = center + (dark - center) * min(1, width / np.ptp(dark[:, 0])) - start
+    return delta
+
+
+def fitted_offset(start, glyph, probe, radius, candidates):
+    # Try a more local field first. If a tight return folds, a wider field
+    # can keep the neighboring points together and preserve more stroke.
+    best = np.zeros_like(start)
+    best_size = 0
+    for steps, bandwidth in candidates:
+        points = start.astype(float)
+        for _ in range(steps):
+            points += normal_offset(points, glyph.endPtsOfContours, radius / steps, bandwidth)
+        offset = points - start
+        accepted = compatible_spread(start, offset, probe, inward=radius < 0)
+        size = np.linalg.norm(accepted)
+        if size > best_size:
+            best, best_size = accepted, size
+        if np.array_equal(accepted, np.floor(offset + .5)):
+            break
+    return best
+
+
+def eye_intermediate(glyph, name, weight):
+    # The reference eye is still about 41% wide and 27% tall at -75.
+    # A straight line to the closed endpoint would leave 25% on both axes.
+    points = np.asarray(glyph.coordinates)
+    adjustment = np.zeros_like(points, dtype=float)
+    if weight != -1:
+        index = E_EYES[name]
+        ends = glyph.endPtsOfContours
+        section = slice(ends[index - 1] + 1, ends[index] + 1)
+        eye = points[section]
+        center = (eye.min(axis=0) + eye.max(axis=0)) / 2
+        adjustment[section] = (eye - center) * (.163, .023)
+    return adjustment
 
 
 def finish_exposure_mapping(font):
-    """Let outline-only refinements reach their defaults as the last ink goes."""
+    """Taper small details as the spread fills a join or the stroke vanishes."""
     axes = [a.axisTag for a in font["fvar"].axes]
     store = OnlineVarStoreBuilder(axes)
     indices = []
     for tag in axes:
         if tag in DETAIL_AXES:
-            supports = [{tag: side, "EXPO": BURN_OUT} for side in (NEGATIVE, POSITIVE)]
-            deltas = [16384, -16384]
-            if tag == "TRAP":
-                # Strong negative exposure fills the tight joins. Close the
-                # well with the spreading strokes before its lips overlap.
-                supports.append({tag: POSITIVE, "EXPO": (-1, -1, -.35)})
-                deltas.append(-16384)
+            # By the hairline, independent cuts can be wider than the stroke.
+            # At the dark end the spread fills their relief. Both treatments
+            # taper in outline space while the source metrics stay in effect.
+            supports, deltas = [], []
+            for side, amount in ((NEGATIVE, 16384), (POSITIVE, -16384)):
+                for exposure in ((0, .74, 1), (.74, 1, 1), NEGATIVE):
+                    supports.append({tag: side, "EXPO": exposure})
+                    deltas.append(amount)
             store.setSupports(supports)
             indices.append(store.storeDeltas(deltas))
         else:
@@ -140,8 +203,10 @@ def add_profile_outlines(font, other, default_length):
         target = np.asarray(thin[name]._getGlyphInstance().coordinates)
         # Keep the light outline centered in the original advance cell.
         center = (font["hmtx"][name][0] - thin[name].width) / 2
-        light = target + normal_offset(target, glyph.endPtsOfContours, -22) + [center, 0] - base
-        dark = [dark_offset(gs[name]._getGlyphInstance(), loc["wght"])
+        probe = CurveProbe(glyph.flags, glyph.endPtsOfContours)
+        erosion = fitted_offset(target, glyph, probe, -23, ((1, .05), (4, 1.4), (4, 2.4), (4, 4)))
+        light = target + erosion + [center, 0] - base
+        dark = [dark_offset(name, gs, loc["wght"], probe)
                 for loc, gs in zip(locations, dark_sets)]
         original = outline_regions(font, name)
         opposite = outline_regions(other, name)
@@ -166,6 +231,8 @@ def add_profile_outlines(font, other, default_length):
                            for pair in variation.coordinates[:-4]]
                 tuples.append(TupleVariation(support, flipped + PHANTOMS))
             append_outline(tuples, support, inverse)
+            if set(dict(region)).intersection(("FLAR", "CHSL")) and not DETAIL_AXES.intersection(dict(region)):
+                append_outline(tuples, {**dict(region), "EXPO": NEGATIVE}, -deltas[:-4])
         append_outline(tuples, {"EXPO": POSITIVE}, light)
         # Pull the final hairline into one point. Use the already rounded
         # endpoint so all contours (including counters) arrive together.
@@ -177,6 +244,11 @@ def add_profile_outlines(font, other, default_length):
         dark_masters = [np.floor(offset + .5) for offset in dark]
         for region, delta in zip(model.supports, model.getDeltas(dark_masters)):
             append_outline(tuples, {**region, "EXPO": NEGATIVE}, delta)
+        if name in E_EYES:
+            mids = [eye_intermediate(gs[name]._getGlyphInstance(), name, loc["wght"])
+                    for loc, gs in zip(locations, dark_sets)]
+            for region, delta in zip(model.supports, model.getDeltas(mids)):
+                append_outline(tuples, {**region, "EXPO": (-1, -.753, 0)}, delta)
         # Reach changes both inserted shoulder points and how the existing
         # variation masters bend them. Keep the two endpoint drawings aligned.
         reach = {(): np.asarray(alternate.coordinates) - base}
@@ -189,3 +261,5 @@ def add_profile_outlines(font, other, default_length):
             axes = {**dict(region), "FLEN": length}
             append_outline(tuples, axes, delta)
             append_outline(tuples, {**axes, "EXPO": POSITIVE}, -delta)
+            if not DETAIL_AXES.intersection(dict(region)):
+                append_outline(tuples, {**axes, "EXPO": NEGATIVE}, -delta)

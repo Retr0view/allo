@@ -12,6 +12,7 @@ from construction_counters import tune_construction_counters
 from balance_strength import calibrate_balance
 from join_traps import add_join_traps
 from spacing import tune_spacing
+from exposure_components import add_component_clearance
 from profile_axes import add_profile_outlines, finish_exposure_mapping
 
 from fontTools.misc.fixedTools import otRound
@@ -571,6 +572,7 @@ def finish_profiles(long_path, short_path, output):
             extend_axes(font, [("FLEN", 0, default, 100, "Flare length"),
                                ("EXPO", -100, 0, 100, "Exposure")])
             finish_exposure_mapping(font)
+            add_component_clearance(font)
             font.recalcTimestamp = False
             font.save(output / source.name)
 
