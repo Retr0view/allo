@@ -53,6 +53,62 @@ class ProfileAxisTest(unittest.TestCase):
                                     self.assertGreater(np.abs(a - b).max(), 8)
                                 self.assertEqual(plain[glyph].width, carved[glyph].width)
 
+    def test_editorial_cuts_hold_between_source_masters(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(name)) as font:
+                for weight, optical, roundness in ((400, 14, 100), (580, 20, 33), (640, 32, 33)):
+                    axes = dict(wght=weight, opsz=optical, ROND=roundness, FLAR=100, CHSL=100)
+                    glyphs = font.getGlyphSet(location=dict(axes, CTST=100))
+                    faces = (("s", ((8, 19), (41, 54))), ("S", ((8, 20), (43, 57))))
+                    for glyph, ranges in faces:
+                        drawing = glyphs[glyph]._getGlyphInstance()
+                        outline = np.asarray(drawing.coordinates)
+                        probe = CurveProbe(drawing.flags, drawing.endPtsOfContours)
+                        for start, end in ranges:
+                            inside = ((probe.indices >= start) & (probe.indices <= end)).all(axis=1)
+                            points = (outline[probe.indices[inside]] * probe.weights[inside]).sum(axis=1)
+                            dx, dy = outline[end] - outline[start]
+                            depth = np.abs((points - outline[start]) @ [-dy, dx]) / np.hypot(dx, dy)
+                            with self.subTest(font=name, glyph=glyph, weight=weight, optical=optical):
+                                self.assertLess(depth.max(), 3.5)
+
+
+    def test_editorial_aperture_rounds_the_upper_g_terminal(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(name)) as font:
+                location = dict(wght=640, opsz=32, ROND=33, FLAR=100, CHSL=100)
+                plain, editorial = [
+                    font.getGlyphSet(location=dict(location, CTST=value))["G"] for value in (0, 100)
+                ]
+                outline = np.asarray(editorial._getGlyphInstance().coordinates)
+                self.assertGreater(min(outline[19, 1], outline[33, 1]) - outline[19:34, 1].min(), 40)
+                self.assertGreater(outline[19:34, 1].min() - outline[50:63, 1].max(), 200)
+                self.assertEqual(plain.width, editorial.width)
+
+    def test_editorial_joins_keep_clearance_with_other_axes_active(self):
+        cases = (
+            (("five", "six", "nine"), dict(wght=640, opsz=32, ROND=33)),
+            (("g",), dict(wght=900, opsz=32, ROND=100)),
+            (
+                ("afii10038", "Zhe-cy", "southEastArrow", "southWestArrow"),
+                dict(wght=400, opsz=14, ROND=33),
+            ),
+            (
+                ("bar", "brokenbar", "dagger", "daggerdbl"),
+                dict(wght=640, opsz=32, ROND=33, EXPO=45),
+            ),
+        )
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(name)) as font:
+                for glyph_names, axes in cases:
+                    for contrast in (50, 75, 100):
+                        face = font.getGlyphSet(location=dict(axes, FLAR=100, CHSL=100, CTST=contrast))
+                        for glyph_name in glyph_names:
+                            glyph = face[glyph_name]._getGlyphInstance()
+                            probe = CurveProbe(glyph.flags, glyph.endPtsOfContours)
+                            with self.subTest(font=name, glyph=glyph_name, contrast=contrast):
+                                self.assertEqual(probe.crossings(np.round(glyph.coordinates, 5)), 0)
+
     def test_length_interpolates_between_distinct_outlines(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:

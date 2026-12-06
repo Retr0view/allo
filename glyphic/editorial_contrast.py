@@ -6,6 +6,17 @@ import numpy as np
 from fontTools.varLib.iup import iup_delta
 from fontTools.varLib.models import VariationModel, supportScalar
 
+from editorial_repairs import (
+    CLEAN_CUTS,
+    REPLACED_TERMINALS,
+    STRUCTURAL_MARKS,
+    align_join,
+    capital_finishes,
+    cut_faces,
+    eye_crossbar,
+    retain_clean_faces,
+    rounded_aperture,
+)
 from exposure_geometry import CurveProbe
 from profile_axes import POSITIVE, append_outline
 
@@ -49,7 +60,7 @@ def bracket(caps, sharp, drawing, result):
     for face, neighbors, inward, across in caps:
         x0, x1 = target[face[[0, -1]], 0]
         width = abs(x1 - x0)
-        reach = min(110, 30 + 0.21 * width)
+        reach = min(137, 40 + 0.24 * width)
         height = min(132, 71 + 0.21 * width)
         y = sharp[face, 1].mean()
         entry = inward < 0 and 900 < y < 1240
@@ -74,7 +85,13 @@ def bracket(caps, sharp, drawing, result):
             # even on short turns and at maximum optical sizing.
             room = (target[neighbor, 1] - y) * inward
             depth = max(8, min(height, room - 20))
-            return [(x, y + inward * depth), (x, y + inward * 0.22 * depth), (lip, y), (lip, y)]
+            lip_depth = min(18, depth * 0.18)
+            return [
+                (x, y + inward * depth),
+                (x, y + inward * 0.22 * depth),
+                (lip, y + inward * lip_depth),
+                (lip, y),
+            ]
 
         middle = np.linspace((lip0, y0), (lip1, y1), 7)[1:-1]
         target[face] = np.vstack(
@@ -83,46 +100,33 @@ def bracket(caps, sharp, drawing, result):
     result[:] = target - drawing
 
 
-def straighten_terminals(name, drawing, shift):
-    # Compatible point ranges from the outside shoulder to the inside
-    # shoulder. At full contrast paint a single clean face across each tip.
-    terminals = {
-        "s": ((8, 19), (41, 54)),
-        "S": ((8, 20), (43, 57)),
-        "E": ((14, 26), (39, 51), (64, 76)),
-    }
+def draw_e_terminals(drawing, shift):
     target = drawing + shift
-    for start, stop in terminals[name]:
-        if name == "E":
-            # End the thin bars with a sloped face. Turn the corner on each
-            # rail with one small radius, leaving the span of the bar intact.
-            a, b = target[[start, stop]].copy()
-            sign = np.sign(b[1] - a[1])
-            r = min(12, abs(a[1] - b[1]) / 5)
-            outer = max(a[0], b[0])
-            # Top and bottom arms turn out on the exposed tips. The center
-            # bar has a subtler slope to match the horizontal stroke.
-            lean = {14: 28, 39: 9, 64: -28}[start]
-            a[0], b[0] = outer - max(lean, 0), outer + min(lean, 0)
-            arc_start = a + [0, r * sign]
-            arc_end = b - [0, r * sign]
-            target[start : stop + 1] = [
-                a - [r, 0],
-                a,
-                arc_start,
-                *np.linspace(arc_start, arc_end, 9)[1:-1],
-                arc_end,
-                b,
-                b - [r, 0],
-            ]
-        else:
-            a, b = target[[start, stop]]
-            target[start : stop + 1] = np.linspace(a, b, stop - start + 1)
-    if name == "E":
-        for end, neighbor, inward in (([0, 1, 2, 3], 4, 1), ([11, 10, 9, 8], 7, -1)):
-            x = target[neighbor, 0]
-            y = target[end[0], 1]
-            target[end] = [(x - 85, y), (x - 85, y), (x, y + inward * 24), (x, y + inward * 78)]
+    for start, stop, lean in ((14, 26, 28), (39, 51, 9), (64, 76, -28)):
+        # End the thin bars with a sloped face. Turn the corner on each
+        # rail with one small radius, leaving the span of the bar intact.
+        a, b = target[[start, stop]].copy()
+        sign = np.sign(b[1] - a[1])
+        r = min(12, abs(a[1] - b[1]) / 5)
+        outer = max(a[0], b[0])
+        # Top and bottom arms turn out on the exposed tips. The center
+        # bar has a subtler slope to match the horizontal stroke.
+        a[0], b[0] = outer - max(lean, 0), outer + min(lean, 0)
+        arc_start = a + [0, r * sign]
+        arc_end = b - [0, r * sign]
+        target[start : stop + 1] = [
+            a - [r, 0],
+            a,
+            arc_start,
+            *np.linspace(arc_start, arc_end, 9)[1:-1],
+            arc_end,
+            b,
+            b - [r, 0],
+        ]
+    for end, neighbor, inward in (([0, 1, 2, 3], 4, 1), ([11, 10, 9, 8], 7, -1)):
+        x = target[neighbor, 0]
+        y = target[end[0], 1]
+        target[end] = [(x - 85, y), (x - 85, y), (x, y + inward * 24), (x, y + inward * 78)]
     shift[:] = target - drawing
 
 
@@ -146,11 +150,12 @@ def add_editorial_contrast(font):
         proofs.append((font.getGlyphSet(location=loc), model.getMasterScalars(point)))
     for name in font.getGlyphOrder():
         glyph = font["glyf"][name]
-        if glyph.numberOfContours <= 0 or name.startswith("_join."):
+        if glyph.numberOfContours <= 0 or name.startswith("_join.") or name in STRUCTURAL_MARKS:
             continue
         coords, ctrl = font["glyf"]._getCoordinatesAndControls(name, font["hmtx"].metrics)
         base = np.asarray(coords, dtype=float)
         tuples = font["gvar"].variations[name]
+        source_count = len(tuples)
         sources = []
         for v in tuples:
             if v.axes.keys() <= {"wght", "ROND", "opsz"}:
@@ -178,6 +183,7 @@ def add_editorial_contrast(font):
                 active[first : end + 1] = 0
             first = end + 1
         deltas = []
+        trap_relief = []
         for w, r, o in masters:
             d = masters[w, r, o]
             thin = masters[-1, r, o] - d
@@ -193,8 +199,24 @@ def add_editorial_contrast(font):
             shift = np.column_stack((0.13 * fine + 0.17 * heavy[:-4, 0], thinning * fine))
             shift *= active
             bracket(caps, masters[w, -1, o][:-4], d[:-4], shift)
-            if name in {"E", "s", "S"}:
-                straighten_terminals(name, d[:-4], shift)
+            if name == "E":
+                draw_e_terminals(d[:-4], shift)
+            target = d[:-4] + shift
+            if name in CLEAN_CUTS:
+                target = cut_faces(name, target)
+            if name in {"G", "C", "c"}:
+                rounded_aperture(name, target)
+            if name in {"A", "X", "Z", "Q"}:
+                capital_finishes(name, target)
+            if name == "e":
+                eye_crossbar(target)
+            if name in {"Zhe-cy", "zhecyrillic"}:
+                open_join = target.copy()
+                align_join(name, target)
+                trap_relief.append(open_join - target)
+            else:
+                align_join(name, target)
+            shift = target - d[:-4]
             # The r's shoulder turns into a small droplet. Keep its narrow
             # neck where the arch springs from the stem.
             if name == "r":
@@ -234,16 +256,33 @@ def add_editorial_contrast(font):
         ):
             append_outline(tuples, {"CTST": POSITIVE, **support}, delta)
 
-        if caps or name in {"E", "r"}:
+        # Open traps have their own tangents; blend back to those where
+        # the narrow corner is fully opened by the Ink traps dial.
+        if trap_relief:
+            for support, delta in zip(model.supports, model.getDeltas(trap_relief)):
+                append_outline(
+                    tuples, {"CTST": POSITIVE, "TRAP": POSITIVE, **support}, scale * delta
+                )
+
+        if name in CLEAN_CUTS:
+            retain_clean_faces(name, coords, ctrl.endPts, tuples, source_count)
+
+        if caps or name in {"E", "A", "X", "Z", "r"} or name in REPLACED_TERMINALS:
             # At full Contrast the new terminal replaces the carved shape.
             # Remove its outline contribution while preserving pair spacing.
-            for v in tuples[:]:
+            for v in tuples[:source_count]:
                 if not {"CHSL", "FLAR"}.intersection(v.axes):
                     continue
                 change = v.coordinates
                 if None in change:
                     change = iup_delta(change, coords, ctrl.endPts)
-                append_outline(tuples, {**v.axes, "CTST": POSITIVE}, -np.asarray(change[:-4]))
+                change = np.asarray(change[:-4])
+                if name in REPLACED_TERMINALS:
+                    local = np.zeros_like(change)
+                    part = REPLACED_TERMINALS[name]
+                    local[part] = change[part]
+                    change = local
+                append_outline(tuples, {**v.axes, "CTST": POSITIVE}, -change)
 
 
 def pack_balance_knots(font):

@@ -139,6 +139,7 @@ updateControls();
 const samples = {
   Headline: "Ensor",
   Editorial: "Histogram",
+  Apertures: "G C c · Ensor\nGg QX · 3569\nś Ŝ ФЖ · § †",
   Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →\n@ © ® ¶ & § ∞",
   Joins: "corner · minimum · g æ ß\n12345 6789 · @ & § ∞\n$15.50 · €27 · ₹34 · ₿0.38\nQ ẞ Я я · бв · KMNWY",
   Contact: "●•●   oOo   )(\n::   ••   ..\n@8   88   ++",
