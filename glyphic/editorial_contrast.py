@@ -24,7 +24,7 @@ def stem_caps(points, ends):
             run = np.roll(ring, -start)
             y = points[run[0], 1]
             stop = np.flatnonzero(abs(points[run, 1] - y) > 2)
-            if not len(stop) or stop[0] < 6:
+            if not len(stop) or stop[0] != 13:
                 continue
             face = run[: stop[0]]
             left, right = points[face[[0, -1]], 0]
@@ -38,41 +38,92 @@ def stem_caps(points, ends):
                 abs(before[1] - y), abs(after[1] - y)
             ) < 38:
                 continue
-            caps.append((face, np.sign(before[1] - y), np.sign(right - left)))
+            caps.append(
+                (face, (run[-1], run[stop[0]]), np.sign(before[1] - y), np.sign(right - left))
+            )
     return caps
 
 
 def bracket(caps, sharp, drawing, result):
-    for face, inward, across in caps:
-        # Compatible rounded masters already have a run of controls at each
-        # corner. Use them for a concave bracket and a thin, flat serif lip.
-        side0, side1 = sharp[face[[0, -1]], 0]
-        width = abs(side1 - side0)
-        reach = min(132, 64 + 0.28 * width)
-        height = min(98, 50 + 0.18 * width)
-        position = (sharp[face, 0] - side0) / (side1 - side0)
-        x = sharp[face, 0] + across * (2 * position - 1) * reach
-        y = sharp[face, 1].copy()
-        for start, direction in ((True, -across), (False, across)):
-            part = (
-                np.flatnonzero(position < 0.012)
-                if start
-                else np.flatnonzero(position > 0.988)[::-1]
-            )
-            if len(part) < 3:
-                continue
-            t = np.linspace(0, 1, len(part))
-            x[part] = (side0 if start else side1) + direction * reach * np.interp(
-                t, [0, 0.28, 0.66, 1], [0, 0, 0.92, 1]
-            )
-            y[part] += inward * height * np.interp(t, [0, 0.28, 0.66, 1], [1, 0.23, 0.10, 0])
-        # The x-height entry of a lowercase stem receives the angled nib.
-        # Leave cap-height serifs level and give the entry a shorter right lip.
-        if inward < 0 and 900 < sharp[face, 1].mean() < 1240:
-            left_share = position if across < 0 else 1 - position
-            y -= 42 * left_share
-            x -= (1 - left_share) * (x - sharp[face, 0]) * 0.60
-        result[face] = np.column_stack((x, y)) - drawing[face]
+    target = drawing + result
+    for face, neighbors, inward, across in caps:
+        x0, x1 = target[face[[0, -1]], 0]
+        width = abs(x1 - x0)
+        reach = min(110, 30 + 0.21 * width)
+        height = min(132, 71 + 0.21 * width)
+        y = sharp[face, 1].mean()
+        entry = inward < 0 and 900 < y < 1240
+        # The x-height entry keeps its inner edge in line with the stem.
+        # Its outer side receives a slanted, single-sided nib.
+        y0, y1 = y, y
+        reach0 = reach1 = reach
+        if entry:
+            if across > 0:
+                y0 -= 48
+                reach1 = 0
+            else:
+                y1 -= 48
+                reach0 = 0
+        lip0, lip1 = x0 - across * reach0, x1 + across * reach1
+
+        # On each side the first handle follows the stem. The second runs
+        # into the serif at its baseline tangent. The intermediate on-curve
+        # between them is implied by TrueType.
+        def side(x, lip, y, neighbor):
+            # Leave room between the bracket and the next stem handle,
+            # even on short turns and at maximum optical sizing.
+            room = (target[neighbor, 1] - y) * inward
+            depth = max(8, min(height, room - 20))
+            return [(x, y + inward * depth), (x, y + inward * 0.22 * depth), (lip, y), (lip, y)]
+
+        middle = np.linspace((lip0, y0), (lip1, y1), 7)[1:-1]
+        target[face] = np.vstack(
+            (side(x0, lip0, y0, neighbors[0]), middle, side(x1, lip1, y1, neighbors[1])[::-1])
+        )
+    result[:] = target - drawing
+
+
+def straighten_terminals(name, drawing, shift):
+    # Compatible point ranges from the outside shoulder to the inside
+    # shoulder. At full contrast paint a single clean face across each tip.
+    terminals = {
+        "s": ((8, 19), (41, 54)),
+        "S": ((8, 20), (43, 57)),
+        "E": ((14, 26), (39, 51), (64, 76)),
+    }
+    target = drawing + shift
+    for start, stop in terminals[name]:
+        if name == "E":
+            # End the thin bars with a sloped face. Turn the corner on each
+            # rail with one small radius, leaving the span of the bar intact.
+            a, b = target[[start, stop]].copy()
+            sign = np.sign(b[1] - a[1])
+            r = min(12, abs(a[1] - b[1]) / 5)
+            outer = max(a[0], b[0])
+            # Top and bottom arms turn out on the exposed tips. The center
+            # bar has a subtler slope to match the horizontal stroke.
+            lean = {14: 28, 39: 9, 64: -28}[start]
+            a[0], b[0] = outer - max(lean, 0), outer + min(lean, 0)
+            arc_start = a + [0, r * sign]
+            arc_end = b - [0, r * sign]
+            target[start : stop + 1] = [
+                a - [r, 0],
+                a,
+                arc_start,
+                *np.linspace(arc_start, arc_end, 9)[1:-1],
+                arc_end,
+                b,
+                b - [r, 0],
+            ]
+        else:
+            a, b = target[[start, stop]]
+            target[start : stop + 1] = np.linspace(a, b, stop - start + 1)
+    if name == "E":
+        for end, neighbor, inward in (([0, 1, 2, 3], 4, 1), ([11, 10, 9, 8], 7, -1)):
+            x = target[neighbor, 0]
+            y = target[end[0], 1]
+            target[end] = [(x - 85, y), (x - 85, y), (x, y + inward * 24), (x, y + inward * 78)]
+    shift[:] = target - drawing
 
 
 def add_editorial_contrast(font):
@@ -80,11 +131,16 @@ def add_editorial_contrast(font):
     # size and roundness of its own thin and heavy pen strokes.
     locations = [dict(wght=w, ROND=r, opsz=o) for w, r, o in product((-1, 0, 1), repeat=3)]
     model = VariationModel(locations)
-    # Check crossings at the specimen's carved settings. In particular, the
-    # inside shoulder of g and the diagonal junction of k have little room.
+    # Check crossings through the new terminal and where it meets an ink trap.
     proofs = []
-    for weight, rounding in ((400, 33), (640, 33), (900, 100)):
-        loc = dict(wght=weight, ROND=rounding, opsz=32, FLAR=100, CHSL=100)
+    for weight, rounding, traps in (
+        (400, 33, 0),
+        (640, 33, 0),
+        (900, 100, 0),
+        (640, 0, 100),
+        (640, 100, 100),
+    ):
+        loc = dict(wght=weight, ROND=rounding, opsz=32, TRAP=traps)
         mapped = font.normalizeLocation(loc)
         point = {tag: mapped.get(tag, 0) for tag in ("wght", "ROND", "opsz")}
         proofs.append((font.getGlyphSet(location=loc), model.getMasterScalars(point)))
@@ -132,14 +188,13 @@ def add_editorial_contrast(font):
                 change[:-4, 0] -= (change[-3, 0] + change[-4, 0]) / 2
             stress = 0 if name in {"H", "I", "E", "F", "T", "plus", "equal", "minus"} else 0.10
             fine = thin[:-4, 1] + stress * thin[:-4, 0]
-            shift = np.column_stack((0.13 * fine + 0.17 * heavy[:-4, 0], 0.94 * fine))
+            # Keep fine strokes printable at the text optical sizes.
+            thinning = {-1: 0.68, 0: 0.80, 1: 0.94}[o]
+            shift = np.column_stack((0.13 * fine + 0.17 * heavy[:-4, 0], thinning * fine))
             shift *= active
             bracket(caps, masters[w, -1, o][:-4], d[:-4], shift)
-            if w == -1:
-                for face, _, _ in caps:
-                    # Follow the thickening of an otherwise hairline stem
-                    # through its bracket so the stem never pinches shut.
-                    shift[face, 0] += 0.17 * heavy[face, 0]
+            if name in {"E", "s", "S"}:
+                straighten_terminals(name, d[:-4], shift)
             # The r's shoulder turns into a small droplet. Keep its narrow
             # neck where the arch springs from the stem.
             if name == "r":
@@ -170,12 +225,25 @@ def add_editorial_contrast(font):
             drawing = np.asarray(glyphs[name]._getGlyphInstance().coordinates)
             shift = np.einsum("i,ijk->jk", scalars, deltas)
             limit = probe.crossings(drawing)
-            while scale > 0 and probe.crossings(drawing + scale * shift) > limit:
+            while scale > 0 and any(
+                probe.crossings(drawing + fraction * scale * shift) > limit for fraction in (1, 0.5)
+            ):
                 scale = round(scale - 0.1, 1)
         for support, delta in zip(
             model.supports, model.getDeltas([np.rint(d * scale) for d in deltas])
         ):
             append_outline(tuples, {"CTST": POSITIVE, **support}, delta)
+
+        if caps or name in {"E", "r"}:
+            # At full Contrast the new terminal replaces the carved shape.
+            # Remove its outline contribution while preserving pair spacing.
+            for v in tuples[:]:
+                if not {"CHSL", "FLAR"}.intersection(v.axes):
+                    continue
+                change = v.coordinates
+                if None in change:
+                    change = iup_delta(change, coords, ctrl.endPts)
+                append_outline(tuples, {**v.axes, "CTST": POSITIVE}, -np.asarray(change[:-4]))
 
 
 def pack_balance_knots(font):

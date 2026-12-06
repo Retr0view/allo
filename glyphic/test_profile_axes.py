@@ -33,6 +33,26 @@ class ProfileAxisTest(unittest.TestCase):
                 face.set_var_design_coords(tuple(loc.get(a.tag, a.default) for a in axes))
                 self.assertFalse(render(face, gid)[2].any())
 
+    def test_editorial_terminals_blend_from_flare_without_stacking(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(name)) as font:
+                for weight in (400, 640, 900):
+                    location = dict(wght=weight, opsz=32, ROND=33)
+                    for contrast in (0, 100):
+                        plain, carved = (
+                            font.getGlyphSet(location=dict(location, CTST=contrast, FLAR=flare, CHSL=flare))
+                            for flare in (0, 100)
+                        )
+                        for glyph in "EnrH":
+                            a = np.asarray(plain[glyph]._getGlyphInstance().coordinates)
+                            b = np.asarray(carved[glyph]._getGlyphInstance().coordinates)
+                            with self.subTest(font=name, weight=weight, contrast=contrast, glyph=glyph):
+                                if contrast:
+                                    np.testing.assert_allclose(a, b, atol=1)
+                                else:
+                                    self.assertGreater(np.abs(a - b).max(), 8)
+                                self.assertEqual(plain[glyph].width, carved[glyph].width)
+
     def test_length_interpolates_between_distinct_outlines(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:
