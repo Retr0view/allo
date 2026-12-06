@@ -22,7 +22,7 @@ figcaption { font-size: .9rem }
 textarea, .sample { font-variation-settings: "opsz" 14, "ROND" 0, "FLAR" var(--flare, 100), "FLEN" var(--length, 100), "CHSL" var(--cut, 100), "EXPO" var(--exposure, 0), "VISC" var(--viscosity, 0) }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 </style>
-<link rel="stylesheet" href="tester/tester.css">
+<link rel="stylesheet" href="tester/tester.css?v=4">
 <main class="study">
 <h1>Carved Study</h1>
 <a href="#try">Open type tester ↓</a>
@@ -72,7 +72,27 @@ update();
         <option value="allo">Allo · Original</option>
       </select>
     </header>
-    <label class="optical-mode"><input type="checkbox" checked> Auto optical size</label>
+    <div class="tester-settings">
+      <label class="optical-mode"><input type="checkbox" checked> Auto optical size</label>
+      <div class="material-settings">
+        <label>
+          Exposure style
+          <select id="exposure-style">
+            <option value="manual">Manual</option>
+            <option value="0">Clean · Viscosity 0</option>
+            <option value="50">Liquid · Viscosity 50</option>
+          </select>
+        </label>
+        <label>
+          Letter joins
+          <select id="letter-joins">
+            <option value="spacing">Spacing-aware</option>
+            <option value="native">Native font</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+      </div>
+    </div>
     <div class="dials"></div>
     <div class="type-frame"><div class="type-text" contenteditable="plaintext-only" role="textbox"
       aria-label="Type tester text" aria-multiline="true" spellcheck="false">Ensor</div></div>
@@ -88,5 +108,5 @@ update();
     </div>
   </div>
 </section>
-<script src="tester/tester.bundle.js?viscosity=3"></script>
+<script src="tester/tester.bundle.js?v=4"></script>
 </html>

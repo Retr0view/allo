@@ -382,6 +382,9 @@
   var font = section.querySelector('[aria-label="Typeface"]');
   var figures = section.querySelector('[aria-label="Figure spacing"]');
   var autoOptical = section.querySelector(".optical-mode input");
+  var materialSettings = section.querySelector(".material-settings");
+  var exposureStyle = section.querySelector("#exposure-style");
+  var letterJoins = section.querySelector("#letter-joins");
   var contact = section.querySelector("#viscous-contact");
   var blur = contact.querySelector("feGaussianBlur");
   var threshold = contact.querySelector("feFuncA");
@@ -406,20 +409,21 @@
   ];
   function applyType() {
     const original = font.value === "allo";
+    const viscosity = exposureStyle.value === "manual" ? values.viscosity : Number(exposureStyle.value);
     document.documentElement.style.setProperty("--exposure", values.exposure);
-    document.documentElement.style.setProperty("--viscosity", values.viscosity);
+    document.documentElement.style.setProperty("--viscosity", viscosity);
     text.style.fontFamily = original ? "AlloTester" : "Carved";
     text.style.fontWeight = values.weight;
     text.style.fontVariantNumeric = figures.querySelector(":checked").value;
     text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
-    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
+    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
     text.style.fontKerning = "normal";
-    text.style.fontFeatureSettings = original ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
+    text.style.fontFeatureSettings = original || letterJoins.value === "native" ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
     const dark = Math.max(0, (-values.exposure - 35) / 65);
-    const radius = original ? 0 : values.size * 0.08 * dark * values.viscosity / 100;
+    const radius = !original && letterJoins.value === "spacing" ? values.size * 0.08 * dark * viscosity / 100 : 0;
     if (radius === lastRadius) return;
     lastRadius = radius;
     if (radius > 0) {
@@ -492,15 +496,19 @@
     };
   }
   function updateControls() {
+    const original = font.value === "allo";
+    materialSettings.hidden = original;
     for (const group of section.querySelectorAll(".dial-group")) {
       const axis = group.dataset.axis;
-      group.hidden = font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis) || axis === "optical" && autoOptical.checked;
+      group.hidden = original && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis) || axis === "viscosity" && exposureStyle.value !== "manual" || axis === "optical" && autoOptical.checked;
     }
     applyType();
   }
   font.onchange = updateControls;
   figures.onchange = applyType;
   autoOptical.onchange = updateControls;
+  exposureStyle.onchange = updateControls;
+  letterJoins.onchange = applyType;
   updateControls();
   var samples = {
     Headline: "Ensor",

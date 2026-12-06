@@ -6,6 +6,9 @@ const text = section.querySelector(".type-text");
 const font = section.querySelector('[aria-label="Typeface"]');
 const figures = section.querySelector('[aria-label="Figure spacing"]');
 const autoOptical = section.querySelector(".optical-mode input");
+const materialSettings = section.querySelector(".material-settings");
+const exposureStyle = section.querySelector("#exposure-style");
+const letterJoins = section.querySelector("#letter-joins");
 const contact = section.querySelector("#viscous-contact");
 const blur = contact.querySelector("feGaussianBlur");
 const threshold = contact.querySelector("feFuncA");
@@ -31,27 +34,28 @@ const settings = [
 
 function applyType() {
   const original = font.value === "allo";
+  const viscosity = exposureStyle.value === "manual" ? values.viscosity : Number(exposureStyle.value);
   document.documentElement.style.setProperty("--exposure", values.exposure);
-  document.documentElement.style.setProperty("--viscosity", values.viscosity);
+  document.documentElement.style.setProperty("--viscosity", viscosity);
   text.style.fontFamily = original ? "AlloTester" : "Carved";
   text.style.fontWeight = values.weight;
   text.style.fontVariantNumeric = figures.querySelector(":checked").value;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
-      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
+      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
   text.style.fontKerning = "normal";
-  text.style.fontFeatureSettings = original
+  text.style.fontFeatureSettings = original || letterJoins.value === "native"
     ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
 
   // Shape the actual laid-out ink once, including kerning and tracking.
   // Increasing the alpha slope with the blur keeps the new edge narrow.
   const dark = Math.max(0, (-values.exposure - 35) / 65);
-  const radius = original ? 0 : values.size * .08 * dark * values.viscosity / 100;
+  const radius = !original && letterJoins.value === "spacing" ? values.size * .08 * dark * viscosity / 100 : 0;
   if (radius === lastRadius) return;
   lastRadius = radius;
   if (radius > 0) {
@@ -122,9 +126,12 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
   };
 }
 function updateControls() {
+  const original = font.value === "allo";
+  materialSettings.hidden = original;
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis)) ||
+    group.hidden = (original && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis)) ||
+      (axis === "viscosity" && exposureStyle.value !== "manual") ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();
@@ -132,6 +139,8 @@ function updateControls() {
 font.onchange = updateControls;
 figures.onchange = applyType;
 autoOptical.onchange = updateControls;
+exposureStyle.onchange = updateControls;
+letterJoins.onchange = applyType;
 updateControls();
 
 const samples = {
