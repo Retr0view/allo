@@ -12,6 +12,8 @@ from construction_counters import tune_construction_counters
 from balance_strength import calibrate_balance
 from join_traps import add_join_traps
 from spacing import tune_spacing
+from viscous_spacing import tune_viscous_pairs
+from liquid_joins import add_liquid_joins
 from exposure_components import add_component_clearance
 from profile_axes import add_profile_outlines, compact_large_glyphs, finish_exposure_mapping
 
@@ -576,6 +578,8 @@ def finish_profiles(long_path, short_path, output):
             add_component_clearance(font)
             compact_large_glyphs(font)
             font.recalcTimestamp = False
+            tune_viscous_pairs(font)
+            add_liquid_joins(font)
             font.save(output / source.name)
 
 

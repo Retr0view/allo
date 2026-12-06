@@ -412,6 +412,7 @@
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
+    text.style.fontFeatureSettings = original || values.space === 0 ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
   }
   for (const [id, label, min, max, initial, unit, color] of settings) {
     let set = function(value) {
@@ -489,6 +490,7 @@
     Headline: "Ensor",
     Counters: "Ensor \xB7 minimum \xB7 success\nOMEGA \xB7 \u0424\u043E\u0440\u043C\u0430 \xB7 14:47\n8088 \xB7 \u215C \xB7 \u20AC68 \xB7 [\xB1] \u2192\n@ \xA9 \xAE \xB6 & \xA7 \u221E",
     Joins: "corner \xB7 minimum \xB7 g \xE6 \xDF\n12345 6789 \xB7 @ & \xA7 \u221E\n$15.50 \xB7 \u20AC27 \xB7 \u20B934 \xB7 \u20BF0.38\nQ \u1E9E \u042F \u044F \xB7 \u0431\u0432 \xB7 KMNWY",
+    Contact: "\u25CF\u2022\u25CF   oOo   )(\n::   \u2022\u2022   ..\n@8   88   ++",
     Pangram: "Sphinx of black quartz, judge my vow.",
     Numbers: "0123456789\n147.25  \xB7  2 + 2 = 4",
     Clock: "11:11\n08:08\n\xA3101.10",

@@ -344,8 +344,11 @@ class CounterTensionTest(unittest.TestCase):
                 return result
 
             base = bitmaps(0, 0)
+            # The contextual join glyphs have zero area while Viscosity is dormant.
+            dormant = {name for name in base if name.startswith("_join.")}
+            self.assertTrue(all(not any(base[name][2]) for name in dormant))
             for balance in (0, 50, 100):
                 with self.subTest(font=filename, balance=balance):
                     self.assertTrue(bitmaps(0, balance) == base, "balance changed a neutral raster")
                     shaped = bitmaps(100, balance)
-                    self.assertEqual([name for name in base if base[name] == shaped[name]], [])
+                    self.assertEqual({name for name in base if base[name] == shaped[name]}, dormant)

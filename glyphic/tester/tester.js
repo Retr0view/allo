@@ -40,6 +40,8 @@ function applyType() {
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
+  text.style.fontFeatureSettings = original || values.space === 0
+    ? '"calt", "liga"' : '"calt", "liga", "rclt" 0';
 }
 
 for (const [id, label, min, max, initial, unit, color] of settings) {
@@ -117,6 +119,7 @@ const samples = {
   Headline: "Ensor",
   Counters: "Ensor · minimum · success\nOMEGA · Форма · 14:47\n8088 · ⅜ · €68 · [±] →\n@ © ® ¶ & § ∞",
   Joins: "corner · minimum · g æ ß\n12345 6789 · @ & § ∞\n$15.50 · €27 · ₹34 · ₿0.38\nQ ẞ Я я · бв · KMNWY",
+  Contact: "●•●   oOo   )(\n::   ••   ..\n@8   88   ++",
   Pangram: "Sphinx of black quartz, judge my vow.",
   Numbers: "0123456789\n147.25  ·  2 + 2 = 4",
   Clock: "11:11\n08:08\n£101.10",

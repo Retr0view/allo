@@ -15,7 +15,7 @@ PPEM = 192
 QUANTUM = 4
 
 
-def ink_gaps(face, ids, location):
+def ink_edges(face, ids, location):
     face.set_var_design_coords(location)
     profiles = []
     for gid in ids:
@@ -43,6 +43,11 @@ def ink_gaps(face, ids, location):
         if len(rows):
             left[top - origin + rows, i] = l
             right[top - origin + rows, i] = r
+    return left, right
+
+
+def ink_gaps(face, ids, location):
+    left, right = ink_edges(face, ids, location)
     gaps = np.full((len(ids), len(ids)), 10000, np.float32)
     for l, r in zip(left, right):
         np.minimum(gaps, r[:, None] + l, out=gaps)
@@ -56,7 +61,7 @@ def kern_matrix(font, names, location, lookups):
     def advance(record):
         value = record.Value1
         device = getattr(value, 'XAdvDevice', None)
-        return value.XAdvance + (store[device.StartSize << 16 | device.EndSize] if device else 0)
+        return getattr(value, 'XAdvance', 0) + (store[device.StartSize << 16 | device.EndSize] if device else 0)
 
     result = np.zeros((len(names), len(names)), np.float32)
     for lookup in lookups:
