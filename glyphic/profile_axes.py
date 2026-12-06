@@ -157,7 +157,7 @@ def finish_exposure_mapping(font):
     store = OnlineVarStoreBuilder(axes)
     indices = []
     for tag in axes:
-        if tag in DETAIL_AXES:
+        if tag in DETAIL_AXES or tag == "CTST":
             # By the hairline, independent cuts can be wider than the stroke.
             # At the dark end the spread fills their relief. Both treatments
             # taper in outline space while the source metrics stay in effect.

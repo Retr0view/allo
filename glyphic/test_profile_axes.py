@@ -11,6 +11,28 @@ from scan_counter_visibility import render
 
 
 class ProfileAxisTest(unittest.TestCase):
+    def test_editorial_contrast_thins_crossbars_at_fixed_advances(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(name)))
+            face.set_pixel_sizes(0, 200)
+            axes = face.get_variation_info().axes
+            for char in "Ho":
+                gid = face.get_char_index(ord(char))
+                bars, advances = [], []
+                for value in (0, 50, 100):
+                    loc = dict(wght=640, opsz=32, ROND=33, CTST=value, FLAR=100, CHSL=100)
+                    face.set_var_design_coords(tuple(loc.get(a.tag, a.default) for a in axes))
+                    mask = render(face, gid)[2] > 127
+                    bars.append(mask[:, mask.shape[1] // 2].sum())
+                    advances.append(face.glyph.linearHoriAdvance)
+                self.assertGreater(bars[0], bars[1])
+                self.assertGreater(bars[1], bars[2])
+                self.assertLess(bars[2], bars[0] / 2)
+                self.assertEqual(len(set(advances)), 1)
+                loc["EXPO"] = 100
+                face.set_var_design_coords(tuple(loc.get(a.tag, a.default) for a in axes))
+                self.assertFalse(render(face, gid)[2].any())
+
     def test_length_interpolates_between_distinct_outlines(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:

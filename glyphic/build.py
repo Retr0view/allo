@@ -13,6 +13,7 @@ from balance_strength import calibrate_balance
 from join_traps import add_join_traps
 from spacing import tune_spacing
 from liquid_joins import add_liquid_joins
+from editorial_contrast import add_editorial_contrast, pack_balance_knots
 from exposure_components import add_component_clearance
 from profile_axes import add_profile_outlines, compact_large_glyphs, finish_exposure_mapping
 
@@ -578,7 +579,16 @@ def finish_profiles(long_path, short_path, output):
             compact_large_glyphs(font)
             font.recalcTimestamp = False
             add_liquid_joins(font)
+            finish_contrast(font)
             font.save(output / source.name)
+
+
+def finish_contrast(font):
+    add_editorial_contrast(font)
+    extend_axes(font, [("CTST", 0, 0, 100, "Contrast")])
+    finish_exposure_mapping(font)
+    pack_balance_knots(font)
+    compact_large_glyphs(font)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carved Study specimen</title>
 <style>
-@font-face { font-family: Carved; src: url("CarvedStudy.ttf?v=1d2d4b52d744") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: Carved; src: url("CarvedStudy.ttf?v=a0011e89731f") format("truetype"); font-weight: 100 900; }
 * { box-sizing: border-box }
 body { margin: 0; background: #f5f2ea }
 .study { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
@@ -19,7 +19,7 @@ figcaption { font-size: .9rem }
 .sample { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: clamp(2.5rem,6vw,5rem)/1.25 Carved,sans-serif; color: #10188e }
 .sample { --length: 100 }
 .short { --length: 0 }
-textarea, .sample { font-variation-settings: "opsz" 14, "ROND" 0, "FLAR" var(--flare, 100), "FLEN" var(--length, 100), "CHSL" var(--cut, 100), "EXPO" var(--exposure, 0), "VISC" var(--viscosity, 0) }
+textarea, .sample { font-variation-settings: "opsz" 14, "ROND" 0, "FLAR" var(--flare, 100), "FLEN" var(--length, 100), "CHSL" var(--cut, 100), "CTST" var(--contrast, 0), "EXPO" var(--exposure, 0), "VISC" var(--viscosity, 0) }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 </style>
 <link rel="stylesheet" href="tester/tester.css">
@@ -78,7 +78,7 @@ update();
       aria-label="Type tester text" aria-multiline="true" spellcheck="false">Ensor</div></div>
     <div class="tester-bar">
       <div class="segments" role="group" aria-label="Sample">
-        <button aria-pressed="true">Headline</button><button>Joins</button><button>Contact</button><button>Counters</button><button>Pangram</button><button>Numbers</button><button>Clock</button><button>Symbols</button><button>Body</button>
+        <button aria-pressed="true">Headline</button><button>Editorial</button><button>Joins</button><button>Contact</button><button>Counters</button><button>Pangram</button><button>Numbers</button><button>Clock</button><button>Symbols</button><button>Body</button>
       </div>
       <div class="figure-spacing" role="radiogroup" aria-label="Figure spacing">
         <label><input type="radio" name="figures" value="proportional-nums" checked> Proportional figures</label>
@@ -88,5 +88,5 @@ update();
     </div>
   </div>
 </section>
-<script src="tester/tester.bundle.js?viscosity=3"></script>
+<script src="tester/tester.bundle.js?contrast=1"></script>
 </html>

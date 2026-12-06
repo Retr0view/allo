@@ -391,6 +391,7 @@
     ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
     ["length", "Flare length", 0, 100, 100, "", "#f0bf74"],
     ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
+    ["contrast", "Contrast", 0, 100, 0, "", "#c6b1ff"],
     ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
     ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
     ["relief", "Shoulder relief", 0, 100, 50, "", "#95d4cb"],
@@ -408,11 +409,12 @@
     const original = font.value === "allo";
     document.documentElement.style.setProperty("--exposure", values.exposure);
     document.documentElement.style.setProperty("--viscosity", values.viscosity);
+    document.documentElement.style.setProperty("--contrast", values.contrast);
     text.style.fontFamily = original ? "AlloTester" : "Carved";
     text.style.fontWeight = values.weight;
     text.style.fontVariantNumeric = figures.querySelector(":checked").value;
     text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
-    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
+    text.style.fontVariationSettings = '"ROND" ' + values.round + (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap + ', "CTST" ' + values.contrast + ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "VISC" ' + values.viscosity + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) + (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
     text.style.fontSize = values.size + "px";
     text.style.lineHeight = values.height / 100;
     text.style.letterSpacing = values.space / 100 + "em";
@@ -494,7 +496,7 @@
   function updateControls() {
     for (const group of section.querySelectorAll(".dial-group")) {
       const axis = group.dataset.axis;
-      group.hidden = font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis) || axis === "optical" && autoOptical.checked;
+      group.hidden = font.value === "allo" && ["flare", "length", "cut", "contrast", "trap", "counter", "balance", "relief", "exposure", "viscosity"].includes(axis) || axis === "optical" && autoOptical.checked;
     }
     applyType();
   }
@@ -504,6 +506,7 @@
   updateControls();
   var samples = {
     Headline: "Ensor",
+    Editorial: "Histogram",
     Counters: "Ensor \xB7 minimum \xB7 success\nOMEGA \xB7 \u0424\u043E\u0440\u043C\u0430 \xB7 14:47\n8088 \xB7 \u215C \xB7 \u20AC68 \xB7 [\xB1] \u2192\n@ \xA9 \xAE \xB6 & \xA7 \u221E",
     Joins: "corner \xB7 minimum \xB7 g \xE6 \xDF\n12345 6789 \xB7 @ & \xA7 \u221E\n$15.50 \xB7 \u20AC27 \xB7 \u20B934 \xB7 \u20BF0.38\nQ \u1E9E \u042F \u044F \xB7 \u0431\u0432 \xB7 KMNWY",
     Contact: "\u25CF\u2022\u25CF   oOo   )(\n::   \u2022\u2022   ..\n@8   88   ++",
