@@ -399,7 +399,6 @@
   ];
   function applyType() {
     const original = font.value === "allo";
-    section.querySelector("#relief-hint").hidden = original || values.trap > 0;
     text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
     text.style.fontWeight = values.weight;
     text.style.fontVariantNumeric = figures.querySelector(":checked").value;
@@ -425,7 +424,6 @@
     dial.tabIndex = 0;
     dial.setAttribute("role", "slider");
     dial.setAttribute("aria-label", label);
-    if (id === "relief") dial.setAttribute("aria-describedby", "relief-hint");
     dial.setAttribute("aria-valuemin", min);
     dial.setAttribute("aria-valuemax", max);
     dial.style.setProperty("--accent", color);
