@@ -242,7 +242,9 @@ class CounterTensionTest(unittest.TestCase):
 
     def test_ink_traps_open_both_at_joins_and_reach_alternates(self):
         names = ("at", "at.case", "h", "dcaron", "eight", "eight.tf", "six.sups",
-                 "ampersand", "registered", "section", "becyrillic", "O", "copyright")
+                 "ampersand", "registered", "section", "becyrillic", "three", "five", "seven",
+                 "four.tf", "two.sups", "ae", "germandbls", "afii10049", "dollar", "euro",
+                 "bitcoin", "uni20B9", "O", "copyright")
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             path = Path(__file__).with_name(filename)
             face = freetype.Face(str(path))

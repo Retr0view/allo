@@ -12,6 +12,14 @@ from fontTools.varLib.models import VariationModel
 # sharp junction) and its regular-weight depth in the 2048-unit design.
 # These are the finished outlines, after the other axes have been built.
 SITES = {
+    'g': ((30, 31, 34), (48, 49, 26)),
+    'ae': ((42, 43, 30), (85, 85, 32)),
+    'germandbls': ((17, 18, 29),), 'Germandbls': ((21, 21, 24),),
+    'iacyrillic': ((30, 30, 27),), 'afii10049': ((30, 30, 31),),
+    'Q': ((52, 53, 22),),
+    'dollar': ((105, 97, 13), (106, 107, 13)),
+    'bitcoin': ((58, 59, 26),), 'euro': ((35, 35, 12), (128, 128, 12)),
+    'uni20B9': ((18, 19, 29),),
     'at': ((28, 29, 48), (44, 45, 28)),
     'ampersand': ((30, 30, 32),),
     'registered': ((74, 74, 13),),
@@ -37,6 +45,28 @@ SITES = {
     'eight': ((12, 13, 26), (29, 30, 26)),
     'eight.sups': ((11, 12, 14), (26, 27, 14)),
 }
+
+
+# Terminals on long straight limbs open along the stroke tangent.
+FIGURE_SITES = {
+    'one': ((24, 31, 26),),
+    'one.foot': ((19, 26, 26),),
+    'one.sups': ((22, 30, 14),),
+    'two': ((57, 58, 28),),
+    'two.sups': ((46, 48, 15),),
+    'three': ((90, 91, 32),),
+    'three.sups': ((76, 77, 18),),
+    'four': ((86, 93, 24),),
+    'four.tf': ((86, 93, 24),),
+    'four.ss01': ((32, 40, 25),),
+    'four.sups': ((81, 88, 14),),
+    'five': ((78, 79, 33),),
+    'five.sups': ((68, 69, 18),),
+    'seven': ((7, 14, 26),),
+    'seven.tf': ((7, 14, 26),),
+    'seven.sups': ((6, 13, 14),),
+}
+SITES.update(FIGURE_SITES)
 
 
 def well(coords, ends, first, last, depth, roundness):
@@ -93,6 +123,9 @@ def add_join_traps(font):
         # coincide with the old endpoints, including through every other axis.
         groups = [[i] for i in range(len(glyph.coordinates))]
         for first, last, _ in sites:
+            # Two rounded corners on an angular shelf already supply the lips and floor.
+            if last - first >= 7:
+                continue
             groups[first] = [first] * 3
             groups[last] = [last] * (6 if first == last else 3)
         mapping, starts = [], []
@@ -102,11 +135,17 @@ def add_join_traps(font):
         flags = bytearray(glyph.flags[i] for i in mapping)
         indices = []
         for first, last, _ in sites:
+            if last - first >= 7:
+                indices.append(list(range(starts[first], starts[last] + 1)))
+                continue
             a = starts[first]
             b = a + 3 if first == last else starts[last]
             points = [a, a+1, a+2, b, b+1, b+2]
             for i, flag in zip(points, (1, 0, 0, 0, 0, 1)):
                 flags[i] = flag
+            # Small 2 has a third, on-curve point in its ledge.
+            if last == first + 2:
+                points.insert(3, starts[first+1])
             indices.append(points)
         flags[0] |= glyph.flags[0] & flagOverlapSimple
 
@@ -117,6 +156,28 @@ def add_join_traps(font):
             shifts = GlyphCoordinates.zeros(len(mapping))
             for (first, last, depth), points in zip(sites, indices):
                 offsets = well(coords, glyph.endPtsOfContours, first, last, depth * weight, loc['ROND'] / 100)
+                # Preserve the line from a distant straight limb to its lip.
+                # Lift the mouth along its tangent; relief occurs within the well.
+                if name in FIGURE_SITES:
+                    for side, vertex, neighbor in ((0, first, first - 1), (-1, last, last + 1)):
+                        if not glyph.flags[neighbor] & 1:
+                            continue
+                        x, y = coords[vertex]
+                        nx, ny = coords[neighbor]
+                        dx, dy = nx - x, ny - y
+                        length = hypot(dx, dy)
+                        if length < 1:
+                            continue
+                        dx, dy = dx / length, dy / length
+                        movement = offsets[side][0]*dx + offsets[side][1]*dy
+                        offsets[side] = (otRound(movement * dx), otRound(movement * dy))
+                if len(points) > 6:
+                    left, right = offsets[2:4]
+                    count = len(points) - 6
+                    fractions = (i / (count + 1) for i in range(1, count + 1))
+                    middle = [tuple(otRound(a + (b - a) * t) for a, b in zip(left, right))
+                              for t in fractions]
+                    offsets[3:3] = middle
                 for i, delta in zip(points, offsets):
                     shifts[i] = delta
             masters.append(shifts)
