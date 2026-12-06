@@ -1,7 +1,7 @@
 """Variable kerning from the clearance and facing length of exposed glyph pairs."""
 from io import BytesIO
 from itertools import product
-from unicodedata import category
+from unicodedata import category, normalize
 
 import freetype
 import numpy as np
@@ -43,6 +43,12 @@ def tune_viscous_pairs(font):
              if (n in mapped or n.split(".")[0] in mapped)
              and not protected.intersection(n.split(".")[1:])
              and font["hmtx"][n][0] and font["glyf"][n].numberOfContours]
+    # A close E/e terminal can touch the upright of n while the rest of the
+    # pair stays open. Relieving this local contact breaks the middle join.
+    base_letters = {name: normalize("NFD", chr(cp))[0] for cp, name in cmap.items()}
+    letters = [base_letters.get(name.split(".")[0]) for name in names]
+    en_pairs = np.ix_([i for i, ch in enumerate(letters) if ch in ("E", "e")],
+                      [i for i, ch in enumerate(letters) if ch == "n"])
     ids = [font.getGlyphID(n) for n in names]
     data = BytesIO()
     font.save(data)
@@ -58,7 +64,9 @@ def tune_viscous_pairs(font):
             settings = dict(wght=weight, opsz=optical, EXPO=exposure, VISC=100, FLAR=100, CHSL=100)
             normalized = font.normalizeLocation(settings)
             kern = kern_matrix(font, names, normalized, existing)
-            samples.append(pair_pressure(face, ids, settings, kern))
+            pressure = pair_pressure(face, ids, settings, kern)
+            pressure[en_pairs] = np.minimum(pressure[en_pairs], 0)
+            samples.append(pressure)
         locations.append({tag: normalized.get(tag, 0) for tag in ("wght", "opsz")})
         masters.append(samples)
     model = VariationModel(locations)

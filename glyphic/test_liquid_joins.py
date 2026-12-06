@@ -6,11 +6,12 @@ import freetype
 import numpy as np
 import uharfbuzz as hb
 
+from liquid_joins import edges
 from scan_counter_visibility import render
 
 
-def shape(font, text, exposure, viscosity, features=None):
-    font.set_variations(dict(wght=400, opsz=14, EXPO=exposure, VISC=viscosity, FLAR=100, CHSL=100))
+def shape(font, text, exposure, viscosity, features=None, **location):
+    font.set_variations(dict(wght=400, opsz=14, EXPO=exposure, VISC=viscosity, FLAR=100, CHSL=100) | location)
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
@@ -41,6 +42,31 @@ class LiquidContactTest(unittest.TestCase):
                         self.assertEqual(change(-100, 100, {"tnum": True}), 0)
                     else:
                         self.assertEqual(full, 0)
+
+    def test_viscosity_keeps_en_in_contact(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            font = hb.Font(hb.Face(Path(__file__).with_name(name).read_bytes()))
+            for text in ("Ensor", "en", "Éñ", "éń"):
+                for exposure in (-40, -53, -65, -100, 0):
+                    positions = []
+                    for viscosity in (0, 25, 50, 75, 100):
+                        first, second = shape(font, text, exposure, viscosity, wght=640, opsz=32, ROND=33)[:2]
+                        positions.append(first[1] + second[2] - first[2])
+                    with self.subTest(font=name, text=text, exposure=exposure):
+                        self.assertLessEqual(max(positions), positions[0])
+                        if exposure == 0:
+                            self.assertEqual(len(set(positions)), 1)
+
+            # At this weight the E's middle arm just touches the n at −53.
+            # Sample that arm alone: the bottom arm can still overlap even
+            # when a slit has opened halfway up the pair.
+            rows = np.arange(572, 860, 4)
+            for viscosity in (0, 25, 50, 75, 100):
+                first, second = shape(font, "En", -53, viscosity, wght=510, opsz=32, ROND=33)
+                arm = edges(font, first[0], rows)[1] + first[2]
+                stem = edges(font, second[0], rows)[0] + first[1] + second[2]
+                with self.subTest(font=name, viscosity=viscosity):
+                    self.assertLessEqual((stem - arm).min(), 0)
 
     def test_fillet_is_contextual_and_preserves_original_positions(self):
         for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
