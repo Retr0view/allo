@@ -12,7 +12,7 @@ from construction_counters import tune_construction_counters
 from balance_strength import calibrate_balance
 from join_traps import add_join_traps
 from spacing import tune_spacing
-from profile_axes import add_profile_outlines
+from profile_axes import add_profile_outlines, finish_exposure_mapping
 
 from fontTools.misc.fixedTools import otRound
 from fontTools.ttLib.tables import otTables
@@ -425,6 +425,12 @@ def add_ink_traps(font):
                 # gains width across the stroke and loses depth into it.
                 for level, relief in profiles:
                     across, along = {0: (.80, 1.04), 50: (1, 1), 100: (1.55, .78)}[level]
+                    if name == "k" and uy < 0:
+                        # The lower diagonal return runs out of straight stem
+                        # at maximum roundness. Keep its lip on the limb.
+                        clearance = {0: 1., 50: .40, 100: 0.}[level]
+                        across *= clearance
+                        along *= clearance
                     shaped = []
                     for dx, dy in curve:
                         axial = dx * ux + dy * uy
@@ -564,8 +570,7 @@ def finish_profiles(long_path, short_path, output):
             add_profile_outlines(font, opposite, default)
             extend_axes(font, [("FLEN", 0, default, 100, "Flare length"),
                                ("EXPO", -100, 0, 100, "Exposure")])
-            # Leave more travel around the unexposed drawing for text work.
-            font["avar"].segments["EXPO"].update({-.4: -.17, .4: .19, .8: .74})
+            finish_exposure_mapping(font)
             font.recalcTimestamp = False
             font.save(output / source.name)
 

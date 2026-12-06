@@ -69,7 +69,10 @@ FIGURE_SITES = {
 SITES.update(FIGURE_SITES)
 
 
-def well(coords, ends, first, last, depth, roundness):
+STEM_RETURNS = {('g', 48), ('q', 32), ('a.1', 12)}
+
+
+def well(coords, ends, first, last, depth, roundness, *, stem_return=False, short_handle=False):
     contour = next(i for i, end in enumerate(ends) if end >= first)
     start = ends[contour - 1] + 1 if contour else 0
     end = ends[contour]
@@ -90,11 +93,16 @@ def well(coords, ends, first, last, depth, roundness):
     ux, uy = ux / length, uy / length
     # The shoulders sit on the adjacent tangents. The two middle controls
     # straddle the bottom, so the opening widens smoothly with Roundness.
-    reach = min(depth, .90 * min(al, bl))
+    if stem_return:
+        # The upper return in g, q and single-storey a can turn past the
+        # stem as it rounds. Ease out its well before the lips trade sides.
+        depth *= min(1., max(0., (ay * bx - ax * by - .12) / .30))
+    available = min(al, bl)
+    reach = min(depth, max(.90 * available, .55 * depth if short_handle else 0))
     # A shorter well collapses when its handles are rounded to font units.
     if reach < 4:
         return [(0, 0)] * 6
-    mouth = reach * (.30 + .18 * roundness)
+    mouth = min(reach * (.30 + .18 * roundness), .5 * available)
     opening = reach * (.20 + .19 * roundness)
     floor = reach * (1.08 - .29 * roundness)
     nx, ny = uy, -ux
@@ -150,12 +158,18 @@ def add_join_traps(font):
         flags[0] |= glyph.flags[0] & flagOverlapSimple
 
         masters = []
+        chisel_corrections = []
+        upper = [i for (first, _, _), points in zip(sites, indices)
+                 if (name, first) in STEM_RETURNS for i in points]
         for loc, gs in zip(locations, sets):
             coords = gs[name]._getGlyphInstance().coordinates
-            weight = {100: .06, 400: 1., 900: 1.40}[loc['wght']]
+            w = gs.location.get('wght', 0)
+            weight = 1 + w * (.94 if w < 0 else .40)
             shifts = GlyphCoordinates.zeros(len(mapping))
             for (first, last, depth), points in zip(sites, indices):
-                offsets = well(coords, glyph.endPtsOfContours, first, last, depth * weight, loc['ROND'] / 100)
+                offsets = well(coords, glyph.endPtsOfContours, first, last, depth * weight, loc['ROND'] / 100,
+                               stem_return=(name, first) in STEM_RETURNS,
+                               short_handle=name in {'Q', 'a.sups', 'u.sups'})
                 # Preserve the line from a distant straight limb to its lip.
                 # Lift the mouth along its tangent; relief occurs within the well.
                 if name in FIGURE_SITES:
@@ -181,6 +195,15 @@ def add_join_traps(font):
                 for i, delta in zip(points, offsets):
                     shifts[i] = delta
             masters.append(shifts)
+            if upper:
+                # The chiseled, rounded upper return curls back under the
+                # stem. Withdraw just this well and keep the lower one live.
+                correction = GlyphCoordinates.zeros(len(mapping))
+                if loc['ROND'] >= 50:
+                    for i in upper:
+                        x, y = shifts[i]
+                        correction[i] = -x, -y
+                chisel_corrections.append(correction)
 
         variations = font['gvar'].variations[name]
         for variation in variations:
@@ -193,3 +216,10 @@ def add_join_traps(font):
             delta.toInt()
             if any(x or y for x, y in delta):
                 variations.append(TupleVariation({**support, 'TRAP': (0, 1, 1)}, list(delta) + [(0, 0)] * 4))
+        if upper:
+            for support, delta in zip(model.supports, model.getDeltas(chisel_corrections)):
+                delta.toInt()
+                if any(x or y for x, y in delta):
+                    for chisel in ((0, .5, 1), (.5, 1, 1)):
+                        variations.append(TupleVariation({**support, 'CHSL': chisel, 'TRAP': (0, 1, 1)},
+                                                         list(delta) + [(0, 0)] * 4))

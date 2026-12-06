@@ -31,7 +31,7 @@ class ProfileAxisTest(unittest.TestCase):
             self.assertEqual((exposure.minimum, exposure.default, exposure.maximum), (-100, 0, 100))
             for weight in (100, 400, 900):
                 ink, advances = [], []
-                for value in (-100, -50, 0, 50, 100):
+                for value in (-100, -50, 0, 50, 99, 100):
                     location = dict(wght=weight, FLAR=100, CHSL=100, EXPO=value)
                     face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
                     area = 0
@@ -44,5 +44,51 @@ class ProfileAxisTest(unittest.TestCase):
                     advances.append(widths)
                 with self.subTest(font=filename, weight=weight):
                     self.assertTrue(all(a > b for a, b in zip(ink, ink[1:])))
-                    self.assertLess(ink[-1], ink[2] * .12)
+                    self.assertEqual(ink[-1], 0)
                     self.assertTrue(all(widths == advances[0] for widths in advances))
+
+    def test_dark_regular_stem_reaches_reference_range(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(filename)))
+            face.set_pixel_sizes(0, 240)
+            axes = face.get_variation_info().axes
+            widths = []
+            for exposure in (0, -50, -100):
+                location = dict(wght=400, opsz=14, ROND=50, EXPO=exposure)
+                face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
+                _, _, ink = render(face, face.get_char_index(ord("H")))
+                row = ink[len(ink) // 4] > 127
+                edges = np.flatnonzero(np.diff(np.r_[False, row, False]))
+                widths.append(edges[1] - edges[0])
+            self.assertTrue(1.9 < widths[1] / widths[0] < 2.3)
+            self.assertTrue(2.9 < widths[2] / widths[0] < 3.4)
+
+    def test_dark_display_master_preserves_stroke_direction(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                loc = dict(wght=900, ROND=100, opsz=32)
+                base = font.getGlyphSet(location=loc)
+                dark = font.getGlyphSet(location={**loc, "EXPO": -100})
+                for name in ("E", "H", "at", "s", "euro"):
+                    g = base[name]._getGlyphInstance()
+                    before = np.asarray(g.coordinates)
+                    after = np.asarray(dark[name]._getGlyphInstance().coordinates)
+                    for contour in np.split(np.arange(len(before)), np.asarray(g.endPtsOfContours[:-1], int) + 1):
+                        a = np.roll(before[contour], 1, axis=0) - before[contour]
+                        b = np.roll(after[contour], 1, axis=0) - after[contour]
+                        edges = np.linalg.norm(a, axis=1) > 2
+                        with self.subTest(font=filename, glyph=name):
+                            self.assertTrue(((a[edges] * b[edges]).sum(axis=1) >= 0).all())
+
+    def test_blank_endpoint_includes_marks_and_composites(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            face = freetype.Face(str(Path(__file__).with_name(filename)))
+            face.set_pixel_sizes(0, 240)
+            axes = face.get_variation_info().axes
+            for weight, optical in ((171, 10), (900, 32)):
+                location = dict(wght=weight, opsz=optical, ROND=33, FLAR=100, CHSL=100,
+                                TRAP=75, SHLD=85, CNTR=90, CBAL=17, FLEN=35, EXPO=100)
+                face.set_var_design_coords(tuple(location.get(a.tag, a.default) for a in axes))
+                for gid in range(face.num_glyphs):
+                    with self.subTest(font=filename, weight=weight, glyph=gid):
+                        self.assertFalse(render(face, gid)[2].any())

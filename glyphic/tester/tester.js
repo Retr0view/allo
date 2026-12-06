@@ -26,6 +26,7 @@ const settings = [
 
 function applyType() {
   const original = font.value === "allo";
+  document.documentElement.style.setProperty("--exposure", values.exposure);
   text.style.fontFamily = original ? "AlloTester" : "Carved";
   text.style.fontWeight = values.weight;
   text.style.fontVariantNumeric = figures.querySelector(":checked").value;

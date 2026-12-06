@@ -282,6 +282,20 @@ class CounterTensionTest(unittest.TestCase):
                     self.assertGreater(new, old)
                 previous = current
 
+    def test_rounded_stem_returns_keep_the_lower_well_open(self):
+        for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            with TTFont(Path(__file__).with_name(filename)) as font:
+                for chisel, roundness, upper_open in ((0, 100, True), (100, 0, True), (100, 75, False)):
+                    loc = dict(wght=900, opsz=32, FLAR=100, CHSL=chisel, ROND=roundness)
+                    closed = font.getGlyphSet(location=loc)
+                    opened = font.getGlyphSet(location={**loc, "TRAP": 100})
+                    for name in ("g", "q", "a.1"):
+                        points = np.asarray(closed[name]._getGlyphInstance().coordinates)
+                        motion = np.abs(np.asarray(opened[name]._getGlyphInstance().coordinates) - points)
+                        with self.subTest(font=filename, glyph=name, chisel=chisel, roundness=roundness):
+                            self.assertEqual(motion[points[:, 1] > 660].max() > 1, upper_open)
+                            self.assertGreater(motion[points[:, 1] < 550].max(), 5)
+
     def test_prominent_shapes_survive_rasterization(self):
         # A few shifted handles on an inset letter can leave the whole frame
         # looking static. Exercise the drawn marks and actual substituted forms.
