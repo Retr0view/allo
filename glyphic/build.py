@@ -3,6 +3,7 @@ from copy import deepcopy
 from math import exp, hypot
 from unicodedata import category
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from counters import tune_counters
 from counter_balance import add_counter_balance
@@ -11,6 +12,7 @@ from construction_counters import tune_construction_counters
 from balance_strength import calibrate_balance
 from join_traps import add_join_traps
 from spacing import tune_spacing
+from profile_axes import add_profile_outlines
 
 from fontTools.misc.fixedTools import otRound
 from fontTools.ttLib.tables import otTables
@@ -538,7 +540,7 @@ def build(reach, filename):
              17: "Regular", 25: "CarvedStudy"}
     for record in font["name"].names:
         if record.nameID in names:
-            record.string = names[record.nameID].replace("Study", "Study Short") if filename.endswith("Short.ttf") else names[record.nameID]
+            record.string = names[record.nameID].replace("Study", "Study Short") if str(filename).endswith("Short.ttf") else names[record.nameID]
             if record.nameID in (6, 25):
                 record.string = record.string.replace(" ", "")
     font.recalcTimestamp = False
@@ -556,6 +558,22 @@ def build(reach, filename):
     print(f"Added terminal variations to {count} base outlines.")
 
 
+def finish_profiles(long_path, short_path, output):
+    for source, other, default in ((long_path, short_path, 100), (short_path, long_path, 0)):
+        with TTFont(source) as font, TTFont(other) as opposite:
+            add_profile_outlines(font, opposite, default)
+            extend_axes(font, [("FLEN", 0, default, 100, "Flare length"),
+                               ("EXPO", -100, 0, 100, "Exposure")])
+            # Leave more travel around the unexposed drawing for text work.
+            font["avar"].segments["EXPO"].update({-.4: -.17, .4: .19, .8: .74})
+            font.recalcTimestamp = False
+            font.save(output / source.name)
+
+
 if __name__ == "__main__":
-    build(310, "CarvedStudy.ttf")
-    build(145, "CarvedStudyShort.ttf")
+    with TemporaryDirectory() as work:
+        long = Path(work) / "CarvedStudy.ttf"
+        short = Path(work) / "CarvedStudyShort.ttf"
+        build(310, long)
+        build(145, short)
+        finish_profiles(long, short, HERE)

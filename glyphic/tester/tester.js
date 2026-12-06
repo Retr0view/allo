@@ -1,4 +1,3 @@
-import { applyExposure } from "./exposure.js";
 import { bindDrag } from "@ui-sdk/core";
 import { scrubTo, stepBy, stepFromKey } from "@ui-sdk/core/number";
 
@@ -7,10 +6,10 @@ const text = section.querySelector(".type-text");
 const font = section.querySelector('[aria-label="Typeface"]');
 const figures = section.querySelector('[aria-label="Figure spacing"]');
 const autoOptical = section.querySelector(".optical-mode input");
-const exposureFilter = section.querySelector("#exposure-filter");
 const values = {};
 const settings = [
   ["flare", "Flare", 0, 100, 100, "", "#ff9749"],
+  ["length", "Flare length", 0, 100, 100, "", "#f0bf74"],
   ["cut", "Chisel", 0, 100, 100, "", "#32dfbb"],
   ["counter", "Counter tension", 0, 100, 50, "", "#dcab70"],
   ["balance", "Counter balance", 0, 100, 50, "", "#c6a9ec"],
@@ -27,16 +26,14 @@ const settings = [
 
 function applyType() {
   const original = font.value === "allo";
-  text.style.fontFamily = { allo: "AlloTester", short: "CarvedShort", long: "Carved" }[font.value];
+  text.style.fontFamily = original ? "AlloTester" : "Carved";
   text.style.fontWeight = values.weight;
   text.style.fontVariantNumeric = figures.querySelector(":checked").value;
   text.style.fontOpticalSizing = autoOptical.checked ? "auto" : "none";
   text.style.fontVariationSettings = '"ROND" ' + values.round +
     (original ? "" : ', "FLAR" ' + values.flare + ', "CHSL" ' + values.cut + ', "TRAP" ' + values.trap +
-      ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
+      ', "FLEN" ' + values.length + ', "EXPO" ' + values.exposure + ', "CNTR" ' + values.counter + ', "CBAL" ' + values.balance + ', "SHLD" ' + values.relief) +
     (autoOptical.checked ? "" : ', "opsz" ' + values.optical);
-  applyExposure(text, exposureFilter, original ? 0 : values.exposure, values.weight, values.size,
-    autoOptical.checked ? values.size : values.optical);
   text.style.fontSize = values.size + "px";
   text.style.lineHeight = values.height / 100;
   text.style.letterSpacing = values.space / 100 + "em";
@@ -96,7 +93,7 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
 function updateControls() {
   for (const group of section.querySelectorAll(".dial-group")) {
     const axis = group.dataset.axis;
-    group.hidden = (font.value === "allo" && ["flare", "cut", "trap", "counter", "balance", "relief", "exposure"].includes(axis)) ||
+    group.hidden = (font.value === "allo" && ["flare", "length", "cut", "trap", "counter", "balance", "relief", "exposure"].includes(axis)) ||
       (axis === "optical" && autoOptical.checked);
   }
   applyType();

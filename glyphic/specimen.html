@@ -5,7 +5,6 @@
 <title>Carved Study specimen</title>
 <style>
 @font-face { font-family: Carved; src: url("CarvedStudy.ttf") format("truetype"); font-weight: 100 900; }
-@font-face { font-family: CarvedShort; src: url("CarvedStudyShort.ttf") format("truetype"); font-weight: 100 900; }
 * { box-sizing: border-box }
 body { margin: 0; background: #f5f2ea }
 .study { margin: 8vh auto; padding: 0 5vw; max-width: 76rem; background: #f5f2ea; color: #24211d; font: 1rem/1.5 system-ui, sans-serif }
@@ -18,8 +17,9 @@ textarea { width: 100%; min-height: 1.6em; margin-top: .4em; border: 0; color: #
 figure { margin: 0; min-inline-size: 0 }
 figcaption { font-size: .9rem }
 .sample { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: clamp(2.5rem,6vw,5rem)/1.25 Carved,sans-serif; color: #10188e }
-.short { font-family: CarvedShort,sans-serif }
-textarea, .sample { font-variation-settings: var(--axes) }
+.sample { --length: 100 }
+.short { --length: 0 }
+textarea, .sample { font-variation-settings: "opsz" 14, "ROND" 0, "FLAR" var(--flare, 100), "FLEN" var(--length, 100), "CHSL" var(--cut, 100) }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 </style>
 <link rel="stylesheet" href="tester/tester.css">
@@ -28,6 +28,7 @@ textarea, .sample { font-variation-settings: var(--axes) }
 <a href="#try">Open type tester ↓</a>
 <form>
 <label for="flare">Terminal flare <output for="flare"></output><input id="flare" type="range" min="0" max="100" value="100"></label>
+<label for="length">Flare length <output for="length"></output><input id="length" type="range" min="0" max="100" value="100"></label>
 <label for="cut">Chisel cut <output for="cut"></output><input id="cut" type="range" min="0" max="100" value="100"></label>
 </form>
 <textarea aria-label="Specimen text" rows="1" spellcheck="false">Ensor</textarea>
@@ -37,10 +38,12 @@ textarea, .sample { font-variation-settings: var(--axes) }
 </div>
 <script>
 const specimen = document.querySelector("textarea");
-const sliders = document.querySelectorAll("input");
+const sliders = document.querySelectorAll("form input");
 function update() {
-  for (const slider of sliders) slider.labels[0].querySelector("output").value = slider.value;
-  document.documentElement.style.setProperty("--axes", '"opsz" 14, "ROND" 0, "FLAR" ' + sliders[0].value + ', "CHSL" ' + sliders[1].value);
+  for (const slider of sliders) {
+    slider.labels[0].querySelector("output").value = slider.value;
+    document.documentElement.style.setProperty("--" + slider.id, slider.value);
+  }
   for (const sample of document.querySelectorAll('.sample')) sample.textContent = specimen.value;
 }
 specimen.addEventListener("input", update);
@@ -53,24 +56,12 @@ update();
     <header class="tester-head">
       <div><p>Try it</p><h2 id="tester-heading">Type tester</h2></div>
       <select aria-label="Typeface">
-        <option value="long">Carved Study · Long flare</option>
-        <option value="short">Carved Study · Short flare</option>
+        <option value="carved">Carved Study</option>
         <option value="allo">Allo · Original</option>
       </select>
     </header>
     <label class="optical-mode"><input type="checkbox" checked> Auto optical size</label>
     <div class="dials"></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="exposure-filter" x="-35%" y="-50%" width="170%" height="200%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="0"/>
-          <feComponentTransfer result="exposed"><feFuncA type="linear" slope="1" intercept="0"/></feComponentTransfer>
-          <feComposite in="SourceAlpha" in2="exposed" operator="arithmetic" k3="1" result="ink"/>
-          <feFlood flood-color="currentColor"/>
-          <feComposite in2="ink" operator="in"/>
-        </filter>
-      </defs>
-    </svg>
     <div class="type-frame"><div class="type-text" contenteditable="plaintext-only" role="textbox"
       aria-label="Type tester text" aria-multiline="true" spellcheck="false">Ensor</div></div>
     <div class="tester-bar">

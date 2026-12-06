@@ -152,7 +152,7 @@ class CounterTensionTest(unittest.TestCase):
     def test_balance_transfers_tension(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
             with TTFont(Path(__file__).with_name(filename)) as font:
-                axis = font["fvar"].axes[-1]
+                axis = next(axis for axis in font["fvar"].axes if axis.axisTag == "CBAL")
                 self.assertEqual((axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue),
                                  ("CBAL", 0, 50, 100))
                 for instance in font["fvar"].instances:
