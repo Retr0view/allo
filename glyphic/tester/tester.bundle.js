@@ -457,10 +457,14 @@
       endpoints.textContent = "0 inner \xB7 50 both \xB7 100 outer";
       group.append(endpoints);
     }
-    if (id === "viscosity") {
+    const hintText = {
+      contrast: "Serif from 90 at Exposure 0",
+      viscosity: "Peaks at \u2212100 Exposure"
+    }[id];
+    if (hintText) {
       const hint = document.createElement("small");
-      hint.id = "viscosity-range";
-      hint.textContent = "Peaks at \u2212100 Exposure";
+      hint.id = id + "-range";
+      hint.textContent = hintText;
       group.append(hint);
       dial.setAttribute("aria-describedby", hint.id);
     }

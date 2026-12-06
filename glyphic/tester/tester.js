@@ -83,10 +83,14 @@ for (const [id, label, min, max, initial, unit, color] of settings) {
     endpoints.textContent = "0 inner · 50 both · 100 outer";
     group.append(endpoints);
   }
-  if (id === "viscosity") {
+  const hintText = {
+    contrast: "Serif from 90 at Exposure 0",
+    viscosity: "Peaks at −100 Exposure",
+  }[id];
+  if (hintText) {
     const hint = document.createElement("small");
-    hint.id = "viscosity-range";
-    hint.textContent = "Peaks at −100 Exposure";
+    hint.id = id + "-range";
+    hint.textContent = hintText;
     group.append(hint);
     dial.setAttribute("aria-describedby", hint.id);
   }

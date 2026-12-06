@@ -4,6 +4,7 @@ import unittest
 
 import freetype
 import numpy as np
+import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 from exposure_geometry import CurveProbe
@@ -108,6 +109,36 @@ class ProfileAxisTest(unittest.TestCase):
                             probe = CurveProbe(glyph.flags, glyph.endPtsOfContours)
                             with self.subTest(font=name, glyph=glyph_name, contrast=contrast):
                                 self.assertEqual(probe.crossings(np.round(glyph.coordinates, 5)), 0)
+
+    def test_native_roman_endpoint_preserves_layout(self):
+        for name in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
+            path = Path(__file__).with_name(name)
+            with TTFont(path) as tt:
+                font = hb.Font(hb.Face(path.read_bytes()))
+
+                def shape(text, contrast, features):
+                    font.set_variations(dict(CTST=contrast, wght=400, opsz=32))
+                    buffer = hb.Buffer()
+                    buffer.add_str(text)
+                    buffer.guess_segment_properties()
+                    hb.shape(font, buffer, features)
+                    names = [tt.getGlyphName(info.codepoint) for info in buffer.glyph_infos]
+                    return names, [pos.x_advance for pos in buffer.glyph_positions]
+
+                samples = (("Histogram Gg 58 QX", {}), ("AVATAR Vo To", {}),
+                           ("office", {}), ("0058", {"tnum": True}))
+                for text, features in samples:
+                    carved, original = shape(text, 85, features)
+                    roman, final = shape(text, 100, features)
+                    self.assertEqual(original, final)
+                    self.assertEqual([g.removesuffix(".roman") for g in roman], carved)
+                    self.assertTrue(any(g.endswith(".roman") for g in roman))
+                plain = tt.getGlyphSet(location=dict(CTST=100, wght=400, opsz=32))
+                self.assertGreater(plain["g.roman"]._getGlyphInstance().numberOfContours,
+                                   plain["g"]._getGlyphInstance().numberOfContours)
+                entry = tt.getGlyphSet(location=dict(CTST=90, wght=400, opsz=32))
+                self.assertNotEqual(entry["H.roman"]._getGlyphInstance().coordinates,
+                                    plain["H.roman"]._getGlyphInstance().coordinates)
 
     def test_length_interpolates_between_distinct_outlines(self):
         for filename in ("CarvedStudy.ttf", "CarvedStudyShort.ttf"):
